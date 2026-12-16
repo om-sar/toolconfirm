@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>機器リスト</title>
+  <meta name="apple-mobile-web-app-title" content="道具チェックリスト" />
+  <meta name="application-name" content="道具チェックリスト" />
+  <title>道具チェックリスト</title>
   <style>
     :root {
       --primary: #1e40af;
+      --primary-dark: #1e3a8a;
       --primary-light: #dbeafe;
       --bg: #f1f5f9;
       --card: #ffffff;
@@ -15,7 +18,10 @@
       --border: #e2e8f0;
       --edit: #0284c7;
       --delete: #dc2626;
+      --charge: #d97706;
+      --charge-bg: #fef3c7;
       --success: #16a34a;
+      --success-bg: #dcfce7;
     }
 
     * {
@@ -28,7 +34,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
     header {
@@ -37,43 +43,115 @@
       z-index: 30;
       background: var(--primary);
       color: #fff;
-      padding: 14px 16px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
     }
 
     header h1 {
       margin: 0;
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
     }
 
     .header-btn {
       background: rgba(255, 255, 255, 0.18);
       border: 1px solid rgba(255, 255, 255, 0.35);
       color: #fff;
-      padding: 6px 12px;
+      padding: 6px 10px;
       border-radius: 6px;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .container {
-      max-width: 640px;
+      max-width: 680px;
       margin: 0 auto;
-      padding: 16px;
-      padding-bottom: 96px;
+      padding: 14px;
+      padding-bottom: 100px;
     }
 
     .section-title {
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--muted);
-      margin: 0 0 12px;
+      margin: 0 0 10px;
+    }
+
+    /* Common & Conditional Toggles */
+    .common-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .common-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .common-main-row label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .common-main-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+    }
+
+    .cond-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 10px 0 6px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .cond-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cond-chip {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .cond-chip.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
     /* Industry Selection Grid */
@@ -87,23 +165,35 @@
       background: var(--card);
       border: 2px solid var(--border);
       border-radius: 10px;
-      padding: 14px 12px;
-      font-size: 0.95rem;
-      font-weight: 600;
+      padding: 12px 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
       text-align: center;
       cursor: pointer;
       user-select: none;
-      transition: all 0.15s ease;
+      transition: all 0.12s ease;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 54px;
+      min-height: 60px;
+      gap: 2px;
+    }
+
+    .industry-card .sub-count {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
     }
 
     .industry-card.selected {
       background: var(--primary-light);
       border-color: var(--primary);
       color: var(--primary);
+    }
+
+    .industry-card.selected .sub-count {
+      color: var(--primary-dark);
     }
 
     .sticky-footer {
@@ -121,13 +211,13 @@
 
     .primary-btn {
       width: 100%;
-      max-width: 608px;
+      max-width: 648px;
       background: var(--primary);
       color: #fff;
       border: none;
       border-radius: 10px;
-      padding: 14px;
-      font-size: 1rem;
+      padding: 13px;
+      font-size: 0.98rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -156,39 +246,115 @@
     .tag {
       background: var(--primary-light);
       color: var(--primary);
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 999px;
+    }
+
+    .tag.cond {
+      background: #e0f2fe;
+      color: #0369a1;
     }
 
     .progress-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--muted);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .pill {
+      font-weight: 700;
+      color: var(--text);
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+    }
+
+    .pill.charge-pill {
+      background: var(--charge-bg);
+      color: #92400e;
+    }
+
+    .toolbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.charge-filter.active {
+      background: var(--charge-bg);
+      border-color: var(--charge);
+      color: #92400e;
     }
 
     .hint-text {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       color: var(--muted);
-      margin: 0 0 8px;
-      text-align: right;
+      margin: 0;
     }
 
     .add-bar {
       display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 6px;
+      margin-bottom: 10px;
     }
 
-    .add-bar input {
+    .add-bar input[type="text"] {
       flex: 1;
-      padding: 10px 12px;
+      min-width: 0;
+      padding: 10px 10px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+
+    .add-bar input[type="number"] {
+      width: 64px;
+      padding: 10px 6px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      text-align: center;
       background: #fff;
     }
 
@@ -197,13 +363,14 @@
       color: #fff;
       border: none;
       border-radius: 8px;
-      padding: 0 16px;
+      padding: 0 14px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
+      white-space: nowrap;
     }
 
-    /* Swipeable Row */
+    /* Left-Swipe Row */
     .checklist {
       background: var(--card);
       border-radius: 10px;
@@ -223,13 +390,12 @@
       border-bottom: none;
     }
 
-    /* Left-side action buttons revealed on right-swipe */
     .swipe-actions {
       position: absolute;
       top: 0;
       bottom: 0;
-      left: 0;
-      width: 144px;
+      right: 0;
+      width: 136px;
       display: flex;
       z-index: 1;
     }
@@ -238,7 +404,7 @@
       flex: 1;
       border: none;
       color: #fff;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -260,8 +426,8 @@
       background: var(--card);
       display: flex;
       align-items: center;
-      padding: 14px 14px;
-      gap: 12px;
+      padding: 11px 10px 11px 12px;
+      gap: 9px;
       transition: transform 0.2s ease-out;
       user-select: none;
     }
@@ -278,11 +444,27 @@
       flex-shrink: 0;
     }
 
-    .item-label {
+    .item-main {
       flex: 1;
-      font-size: 0.98rem;
-      font-weight: 500;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .item-label {
+      font-size: 0.94rem;
+      font-weight: 600;
       word-break: break-word;
+      display: block;
+    }
+
+    .item-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+      align-items: center;
     }
 
     .swipe-row.checked .item-label {
@@ -290,16 +472,185 @@
       color: var(--muted);
     }
 
-    .item-badge {
-      font-size: 0.7rem;
-      color: var(--muted);
-      background: #f1f5f9;
-      padding: 2px 6px;
-      border-radius: 4px;
+    /* Selectable Model / Variant Dropdown on Checklist Row */
+    .variant-select {
+      margin-top: 5px;
+      width: 100%;
+      max-width: 280px;
+      padding: 5px 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* 2-Stage Charge Badge Button */
+    .charge-btn {
+      border: 1.5px solid #fcd34d;
+      background: var(--charge-bg);
+      color: #92400e;
+      border-radius: 6px;
+      padding: 4px 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .charge-btn.done {
+      border-color: #86efac;
+      background: var(--success-bg);
+      color: #166534;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
       flex-shrink: 0;
     }
 
-    /* Modal for Edit */
+    .qty-btn {
+      background: none;
+      border: none;
+      width: 26px;
+      height: 28px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .qty-val {
+      min-width: 24px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .more-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding: 4px 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Master Management View */
+    .master-tabs {
+      display: flex;
+      overflow-x: auto;
+      gap: 6px;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .master-tab {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .master-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .master-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .master-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    .master-item-row:last-child {
+      border-bottom: none;
+    }
+
+    .badge-mini {
+      display: inline-block;
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+
+    .badge-charge {
+      background: var(--charge-bg);
+      color: #92400e;
+    }
+
+    .badge-opt {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+
+    .io-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 16px;
+    }
+
+    .io-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .secondary-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .danger-btn {
+      background: #fff;
+      border: 1px solid #fecaca;
+      color: var(--delete);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -320,7 +671,9 @@
       border-radius: 12px;
       padding: 18px;
       width: 100%;
-      max-width: 400px;
+      max-width: 430px;
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     .modal h2 {
@@ -328,19 +681,47 @@
       font-size: 1.05rem;
     }
 
-    .modal input {
+    .field-group {
+      margin-bottom: 11px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field-group input[type="text"],
+    .field-group input[type="number"] {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 10px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 1rem;
-      margin-bottom: 14px;
+      font-size: 0.95rem;
+    }
+
+    .checkbox-inline {
+      display: flex !important;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem !important;
+      color: var(--text) !important;
+      cursor: pointer;
+    }
+
+    .checkbox-inline input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
     }
 
     .modal-actions {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
+      margin-top: 14px;
     }
 
     .modal-actions button {
@@ -366,17 +747,31 @@
 <body>
 
 <header>
-  <h1>機器リスト</h1>
-  <button id="backBtn" class="header-btn hidden" type="button">業種変更</button>
+  <h1>道具チェックリスト</h1>
+  <div class="header-actions">
+    <button id="masterBtn" class="header-btn" type="button">マスタ編集</button>
+    <button id="backBtn" class="header-btn hidden" type="button">業種選択へ</button>
+  </div>
 </header>
 
-<!-- Step 1: Industry Selection -->
+<!-- Step 1: Industry & Condition Selection -->
 <main id="selectView" class="container">
-  <p class="section-title">実施する業種を選択してください（複数選択可）</p>
+  <div class="common-panel">
+    <div class="common-main-row">
+      <label>
+        <input type="checkbox" id="includeCommonChk" checked />
+        <span>「共通（必須）」の基本装備を含める</span>
+      </label>
+    </div>
+    <div class="cond-label">条件付き装備（必要な現場のみON）</div>
+    <div id="condChips" class="cond-chips"></div>
+  </div>
+
+  <p class="section-title">実施する業種・工種を選択してください（複数選択可）</p>
   <div id="industryGrid" class="industry-grid"></div>
 
   <div class="sticky-footer">
-    <button id="startBtn" class="primary-btn" type="button" disabled>リストを作成（0件選択中）</button>
+    <button id="startBtn" class="primary-btn" type="button" disabled>リストを作成（0業種選択中）</button>
   </div>
 </main>
 
@@ -385,25 +780,86 @@
   <div class="summary-bar">
     <div id="selectedTags" class="selected-tags"></div>
     <div class="progress-row">
-      <span id="progressText">完了: 0 / 0</span>
-      <button id="uncheckAllBtn" type="button" style="background:none;border:none;color:var(--primary);font-weight:600;cursor:pointer;padding:0;">チェック全解除</button>
+      <span id="progressText">積載完了: 0 / 0</span>
+      <div class="stat-pills">
+        <span id="chargeProgressText" class="pill charge-pill">充電確認: 0 / 0</span>
+        <span id="weightText" class="pill">総重量目安: 0.0 kg</span>
+      </div>
+      <button id="uncheckAllBtn" type="button" style="background:none;border:none;color:var(--primary);font-weight:700;cursor:pointer;padding:0;">全解除</button>
     </div>
   </div>
 
   <div class="add-bar">
-    <input id="newItemInput" type="text" placeholder="道具を追加..." />
+    <input id="newItemInput" type="text" placeholder="現場追加の道具名..." />
+    <input id="newItemQty" type="number" min="1" value="1" title="数量" />
     <button id="addItemBtn" type="button">追加</button>
   </div>
 
-  <p class="hint-text">※行を右へスワイプで「編集・削除」</p>
+  <div class="toolbar-row">
+    <div class="filter-group">
+      <button id="hideCheckedBtn" class="filter-btn" type="button">未積載のみ</button>
+      <button id="onlyChargeBtn" class="filter-btn charge-filter" type="button">要充電のみ</button>
+    </div>
+    <p class="hint-text">※左スワイプ / 「⋮」で編集・削除</p>
+  </div>
+
   <div id="checklist" class="checklist"></div>
+</main>
+
+<!-- Step 3: Master Data Editor View -->
+<main id="masterView" class="container hidden">
+  <p class="section-title">業種・条件ごとの標準マスタ編集（永続保存）</p>
+  <div id="masterTabs" class="master-tabs"></div>
+
+  <div class="master-card">
+    <div class="add-bar" style="margin-bottom: 8px;">
+      <input id="masterNewName" type="text" placeholder="マスタに道具を追加..." />
+      <input id="masterNewQty" type="number" min="1" value="1" placeholder="数" />
+      <button id="masterAddBtn" type="button">登録</button>
+    </div>
+    <div id="masterItemList"></div>
+  </div>
+
+  <div class="io-box">
+    <div style="font-weight:700;font-size:0.9rem;">マスタデータの共有・バックアップ</div>
+    <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">
+      JSONファイルで書き出して他の端末やメンバーに共有できます。
+    </div>
+    <div class="io-buttons">
+      <button id="exportJsonBtn" class="secondary-btn" type="button">JSON書き出し</button>
+      <button id="importJsonBtn" class="secondary-btn" type="button">JSON読み込み</button>
+      <input id="importFileInput" type="file" accept=".json,application/json" class="hidden" />
+      <button id="resetMasterBtn" class="danger-btn" type="button">初期マスタに戻す</button>
+    </div>
+  </div>
 </main>
 
 <!-- Edit Modal -->
 <div id="editModal" class="modal-backdrop">
   <div class="modal">
-    <h2>道具名を編集</h2>
-    <input id="editInput" type="text" />
+    <h2 id="modalTitle">道具を編集</h2>
+    <div class="field-group">
+      <label>道具名</label>
+      <input id="editNameInput" type="text" />
+    </div>
+    <div class="field-group">
+      <label>数量</label>
+      <input id="editQtyInput" type="number" min="1" value="1" />
+    </div>
+    <div class="field-group">
+      <label>単体重量 (kg) ※任意</label>
+      <input id="editWeightInput" type="number" min="0" step="0.1" placeholder="例: 4.8" />
+    </div>
+    <div class="field-group">
+      <label>機種・レンズ等の選択肢（カンマ区切り・任意）</label>
+      <input id="editOptionsInput" type="text" placeholder="例: Inspire2, Matrice210 RTK, Matrice300 RTK" />
+    </div>
+    <div class="field-group">
+      <label class="checkbox-inline">
+        <input type="checkbox" id="editNeedsChargeInput" />
+        <span>前日充電確認の対象にする（⚡要充電フラグ）</span>
+      </label>
+    </div>
     <div class="modal-actions">
       <button id="cancelEditBtn" type="button">キャンセル</button>
       <button id="saveEditBtn" class="save-btn" type="button">保存</button>
@@ -412,128 +868,316 @@
 </div>
 
 <script>
-  // 業種ごとの初期道具マスタ（重複名は自動統合）
-  const MASTER_DATA = {
+  // 共通（必須）＋条件付き共通＋10工種＋選択式機種＋要充電フラグを網羅した初期マスタ
+  const DEFAULT_MASTER_DATA = {
+    "共通（必須）": [
+      { name: "ヘルメット", qty: 1, weight: 0, needsCharge: false },
+      { name: "反射ベスト", qty: 1, weight: 0, needsCharge: false },
+      { name: "コンベックス", qty: 1, weight: 0, needsCharge: false },
+      { name: "脚立", qty: 1, weight: 0, needsCharge: false },
+      { name: "安全帯（フルハーネス）", qty: 1, weight: 0, needsCharge: false },
+      { name: "野帳・裏紙等", qty: 1, weight: 0, needsCharge: false },
+      { name: "計算機", qty: 1, weight: 0, needsCharge: false },
+      { name: "資料一式", qty: 1, weight: 0, needsCharge: false },
+      { name: "ペン・マーカー", qty: 1, weight: 0, needsCharge: false },
+      { name: "黒板（マーカーも）", qty: 1, weight: 0, needsCharge: false },
+      { name: "デジカメ", qty: 1, weight: 0, needsCharge: true },
+      { name: "無線機（充電器）", qty: 1, weight: 0, needsCharge: true },
+      { name: "巻き尺", qty: 1, weight: 0, needsCharge: false },
+      { name: "ガムテープ", qty: 1, weight: 0, needsCharge: false },
+      { name: "電池（単3・単4各種）", qty: 1, weight: 0, needsCharge: false },
+      { name: "ロープ", qty: 1, weight: 0, needsCharge: false },
+      { name: "iPad", qty: 1, weight: 0, needsCharge: true },
+      { name: "名刺", qty: 1, weight: 0, needsCharge: false },
+      { name: "インパクト", qty: 1, weight: 0, needsCharge: true }
+    ],
+    "条件：水上・河川": [
+      { name: "ライフジャケット", qty: 1, weight: 0, needsCharge: false },
+      { name: "水中ライト（計4台あり）", qty: 1, weight: 0, needsCharge: true }
+    ],
+    "条件：雨天・ぬかるみ": [
+      { name: "カッパ", qty: 1, weight: 0, needsCharge: false },
+      { name: "雨靴", qty: 1, weight: 0, needsCharge: false }
+    ],
+    "条件：高速・特殊施設": [
+      { name: "ETCカード", qty: 1, weight: 0, needsCharge: false },
+      { name: "ゲート通行証（車、個人）", qty: 1, weight: 0, needsCharge: false }
+    ],
     "ICT出来形計測": [
-      "地上型レーザースキャナー（TLS）",
-      "三脚・整準台",
-      "ターゲット（標定点）",
-      "GNSSローバー",
-      "コントローラー・タブレット",
-      "予備バッテリー・充電器",
-      "SDカード・USBメモリ",
-      "メジャー・スタッフ",
-      "ヘルメット・安全ベスト"
+      { name: "SX10", qty: 1, weight: 14.0, needsCharge: true },
+      { name: "タフパッド", qty: 1, weight: 0, needsCharge: true },
+      { name: "バッテリー", qty: 2, weight: 0, needsCharge: true },
+      { name: "ピンポール", qty: 1, weight: 0, needsCharge: false },
+      { name: "三脚", qty: 1, weight: 6.7, needsCharge: false },
+      { name: "プリズム（大）", qty: 1, weight: 4.8, needsCharge: false },
+      { name: "プリズム（大）用三脚", qty: 1, weight: 4.3, needsCharge: false },
+      { name: "Stencil（手持棒・バッテリー）", qty: 1, weight: 7.0, needsCharge: true },
+      { name: "X7", qty: 1, weight: 11.5, needsCharge: true },
+      { name: "X7用タブレット", qty: 1, weight: 0, needsCharge: true },
+      { name: "X7用三脚", qty: 1, weight: 2.3, needsCharge: false },
+      { name: "X7用ターゲット", qty: 1, weight: 0, needsCharge: false }
     ],
     "調査": [
-      "野帳・筆記用具",
-      "黒板・チョーク（マーカー）",
-      "デジタルカメラ（工事用）",
-      "スタッフ・ロッド",
-      "コンベックス（スケール）",
-      "図面ファイル",
-      "タブレット端末",
-      "ヘルメット・安全ベスト"
+      {
+        name: "SONY α7R",
+        qty: 1,
+        weight: 0,
+        needsCharge: true,
+        options: ["R2", "R4", "R2 + R4（2台）"],
+        selectedOption: "R4"
+      },
+      {
+        name: "カメラレンズ",
+        qty: 1,
+        weight: 0,
+        needsCharge: false,
+        options: ["20mm", "28mm", "70-100mm", "85mm", "100-400mm", "複数持参"],
+        selectedOption: "28mm"
+      },
+      { name: "SDカード", qty: 2, weight: 0, needsCharge: false },
+      { name: "三脚", qty: 1, weight: 0, needsCharge: false },
+      { name: "ビデオカメラ", qty: 1, weight: 0, needsCharge: true },
+      { name: "予備バッテリー", qty: 2, weight: 0, needsCharge: true },
+      { name: "レーザー式距離計", qty: 1, weight: 0, needsCharge: false },
+      { name: "DJI Pocket 2", qty: 1, weight: 0, needsCharge: true },
+      { name: "モバイルバッテリー", qty: 1, weight: 0, needsCharge: true },
+      {
+        name: "USB-C ケーブル",
+        qty: 1,
+        weight: 0,
+        needsCharge: false,
+        options: ["ロング", "ショート", "ロング・ショート両方"],
+        selectedOption: "ロング・ショート両方"
+      },
+      {
+        name: "一脚",
+        qty: 1,
+        weight: 0,
+        needsCharge: false,
+        options: ["ポール", "ショート", "幌延用"],
+        selectedOption: "ポール"
+      },
+      { name: "INSTA360 X4", qty: 1, weight: 0, needsCharge: true },
+      { name: "INSTA360 水中ケース", qty: 1, weight: 0, needsCharge: false },
+      { name: "INSTA360用 吊るし機材", qty: 1, weight: 0, needsCharge: false },
+      { name: "充電式地上ライト（計8台あり）", qty: 1, weight: 0, needsCharge: true }
     ],
     "GS8000": [
-      "GS8000本体（地中レーダ）",
-      "タブレット（iPad等・専用アプリ）",
-      "予備バッテリー・充電器",
-      "マーキングスプレー・チョーク",
-      "メジャー・巻尺",
-      "ヘルメット・安全ベスト"
+      { name: "GS8000本体（地中レーダ）", qty: 1, weight: 0, needsCharge: true },
+      { name: "iPad", qty: 1, weight: 0, needsCharge: true },
+      { name: "予備バッテリー・充電器", qty: 2, weight: 0, needsCharge: true },
+      {
+        name: "チョーク",
+        qty: 1,
+        weight: 0,
+        needsCharge: false,
+        options: ["赤", "白", "赤・白"],
+        selectedOption: "赤・白"
+      },
+      { name: "マーキングスプレー", qty: 1, weight: 0, needsCharge: false },
+      { name: "コンベックス", qty: 1, weight: 0, needsCharge: false }
     ],
     "非破壊検査": [
-      "非破壊検査装置本体",
-      "プローブ・センサー類",
-      "接触媒質（カプラント）・ウエス",
-      "試験片（校正用）",
-      "マーキングチョーク",
-      "デジタルカメラ（工事用）",
-      "予備バッテリー・充電器",
-      "ヘルメット・安全ベスト"
+      { name: "おんどりくん（温度計）", qty: 1, weight: 0, needsCharge: false },
+      { name: "プロフォメーター（上部工用）", qty: 1, weight: 0, needsCharge: true },
+      { name: "ロッド（1m）", qty: 1, weight: 0, needsCharge: false },
+      {
+        name: "チョーク",
+        qty: 1,
+        weight: 0,
+        needsCharge: false,
+        options: ["赤", "白", "赤・白"],
+        selectedOption: "赤・白"
+      },
+      { name: "ストラクチャースキャン（下部工用）", qty: 1, weight: 0, needsCharge: true },
+      { name: "さしがね", qty: 1, weight: 0, needsCharge: false },
+      { name: "コンベックス", qty: 1, weight: 0, needsCharge: false },
+      { name: "赤外線カメラ（FLIR）", qty: 1, weight: 0, needsCharge: true }
     ],
     "点検業務": [
-      "点検ハンマー（打音検査用）",
-      "クラックスケール",
-      "双眼鏡",
-      "LEDライト（懐中電灯）",
-      "デジタルカメラ（工事用）",
-      "黒板・チョーク（マーカー）",
-      "野帳・筆記用具",
-      "ヘルメット・安全ベスト"
+      { name: "LEDライト", qty: 1, weight: 0, needsCharge: true },
+      { name: "チョーク棒", qty: 1, weight: 0, needsCharge: false },
+      { name: "コロコロ棒（延長）", qty: 1, weight: 0, needsCharge: false },
+      { name: "クラックスケール", qty: 1, weight: 0, needsCharge: false },
+      { name: "ヘッドライト", qty: 1, weight: 0, needsCharge: true },
+      { name: "ヘッドライト予備電池", qty: 1, weight: 0, needsCharge: false },
+      { name: "チョークケース", qty: 1, weight: 0, needsCharge: false },
+      { name: "油性マーカー", qty: 1, weight: 0, needsCharge: false },
+      { name: "デジカメ・予備バッテリー", qty: 1, weight: 0, needsCharge: true },
+      { name: "ローバル", qty: 1, weight: 0, needsCharge: false },
+      { name: "土のう袋", qty: 1, weight: 0, needsCharge: false },
+      { name: "石頭ハンマー", qty: 1, weight: 0, needsCharge: false }
     ],
     "BIMCIM": [
-      "高性能ノートPC・マウス",
-      "タブレット端末",
-      "モバイルWi-Fiルーター",
-      "電源タップ・ACアダプター",
-      "USBメモリ・外付けSSD",
-      "レーザー距離計"
+      { name: "AR本体", qty: 1, weight: 0, needsCharge: true },
+      { name: "AR用スマホ", qty: 1, weight: 0, needsCharge: true },
+      { name: "iPad", qty: 1, weight: 0, needsCharge: true },
+      { name: "ノートPC・マウス", qty: 1, weight: 0, needsCharge: true },
+      { name: "モバイルWi-Fiルーター", qty: 1, weight: 0, needsCharge: true },
+      { name: "レーザー式距離計", qty: 1, weight: 0, needsCharge: false }
     ],
     "実験": [
-      "測定器・データロガー",
-      "センサー・ケーブル一式",
-      "ノートPC（計測ソフト入）",
-      "デジタルカメラ（工事用）",
-      "養生テープ・結束バンド",
-      "工具セット",
-      "野帳・筆記用具"
+      { name: "穿孔ドリルセット（ハンマードリル・ハツリ用ピック・穿孔用ドリル各種）", qty: 1, weight: 0, needsCharge: true },
+      { name: "防塵マスク", qty: 1, weight: 0, needsCharge: false },
+      { name: "防塵メガネ", qty: 1, weight: 0, needsCharge: false },
+      { name: "コア抜きセット（コアマシーン・水ポンプ・アンカーボルト・ハンマー・マイナスドライバー・さしがね）", qty: 1, weight: 0, needsCharge: false },
+      { name: "発電機", qty: 1, weight: 0, needsCharge: false },
+      { name: "電工ドラム", qty: 1, weight: 0, needsCharge: false },
+      { name: "コンクリートミキサー", qty: 1, weight: 0, needsCharge: false },
+      { name: "バケツセット（練り混ぜ用・水用）", qty: 1, weight: 0, needsCharge: false },
+      {
+        name: "モルタル練り混ぜセット（コテ・洗い用ブラシ・ゴム手袋）",
+        qty: 1,
+        weight: 0,
+        needsCharge: false,
+        options: ["鋼製ブラシ", "普通ブラシ", "両方"],
+        selectedOption: "鋼製ブラシ"
+      },
+      { name: "フェノールフタレイン", qty: 1, weight: 0, needsCharge: false },
+      { name: "フィルターペーパー", qty: 1, weight: 0, needsCharge: false },
+      { name: "霧吹き", qty: 1, weight: 0, needsCharge: false },
+      { name: "集塵用ビニール・集塵型枠（ハンガー手作り）", qty: 1, weight: 0, needsCharge: false },
+      { name: "デジタルノギス", qty: 1, weight: 0, needsCharge: false },
+      { name: "ローバル・ボカシ剤", qty: 1, weight: 0, needsCharge: false },
+      { name: "養生テープ", qty: 1, weight: 0, needsCharge: false },
+      { name: "土のう袋", qty: 1, weight: 0, needsCharge: false }
     ],
     "ドローン": [
-      "ドローン機体",
-      "送信機（プロポ）",
-      "フライトバッテリー（複数本）",
-      "充電器・充電ハブ",
-      "予備プロペラ",
-      "microSDカード",
-      "風速計",
-      "離着陸マット（ランディングパッド）",
-      "対空標識",
-      "飛行許可書・操縦ライセンス"
+      {
+        name: "ドローン機体",
+        qty: 1,
+        weight: 9.0,
+        needsCharge: false,
+        options: ["Matrice300 RTK", "Matrice210 RTK (9kg)", "Matrice600 Pro", "Inspire2", "Phantom4 Pro"],
+        selectedOption: "Matrice300 RTK"
+      },
+      {
+        name: "カメラ",
+        qty: 1,
+        weight: 0,
+        needsCharge: false,
+        options: ["H20T", "P1", "X5S (25mm)", "X5S (45mm)", "X4S", "X3 (M600用)"],
+        selectedOption: "H20T"
+      },
+      { name: "国交省 飛行許可書", qty: 1, weight: 0, needsCharge: false },
+      { name: "Cendence / 送信機", qty: 1, weight: 0, needsCharge: true },
+      { name: "CrystalSky", qty: 1, weight: 0, needsCharge: true },
+      { name: "ドローンバッテリー", qty: 4, weight: 0, needsCharge: true },
+      { name: "WB37 バッテリー", qty: 2, weight: 0, needsCharge: true },
+      { name: "離着陸マット", qty: 1, weight: 3.9, needsCharge: false },
+      { name: "microSD", qty: 2, weight: 0, needsCharge: false },
+      { name: "とばーん（重さ1枚0.2kg）", qty: 4, weight: 0.2, needsCharge: false },
+      { name: "対空標識（テラドローン）", qty: 4, weight: 0, needsCharge: false },
+      { name: "対空標識用三脚", qty: 1, weight: 0, needsCharge: false },
+      { name: "下げ振り", qty: 1, weight: 0, needsCharge: false },
+      { name: "バッテリー充電器（3口電源コード・変換タップ）", qty: 1, weight: 4.5, needsCharge: false },
+      { name: "サングラス", qty: 1, weight: 0, needsCharge: false },
+      { name: "iPhone用充電ケーブル", qty: 1, weight: 0, needsCharge: false },
+      { name: "RTK基地局とバッテリー", qty: 1, weight: 3.9, needsCharge: true },
+      { name: "RTK用の三脚", qty: 1, weight: 0, needsCharge: false },
+      { name: "プロポ用ストラップ", qty: 1, weight: 8.5, needsCharge: false },
+      { name: "バッテリーステーション", qty: 1, weight: 0, needsCharge: true },
+      { name: "レーザーポインター", qty: 1, weight: 0, needsCharge: false },
+      {
+        name: "レーザー搭載機",
+        qty: 1,
+        weight: 0,
+        needsCharge: false,
+        options: ["使用しない", "TDOT", "yellowScan Vx-20"],
+        selectedOption: "使用しない"
+      },
+      { name: "Ys liveStation パソコン", qty: 1, weight: 4.3, needsCharge: true },
+      { name: "R10用 整準台と三脚", qty: 1, weight: 0, needsCharge: false },
+      { name: "飛行範囲システム入力", qty: 1, weight: 0, needsCharge: false }
     ],
     "測量": [
-      "トータルステーション（TS）",
-      "GNSS受信機",
-      "三脚・整準台",
-      "プリズム・ピンポール",
-      "レベル・スタッフ",
-      "杭・木杭・鋲・ハンマー",
-      "野帳・筆記用具",
-      "ヘルメット・安全ベスト"
+      { name: "Trimble C5", qty: 1, weight: 0, needsCharge: true },
+      { name: "R10（GPS）", qty: 1, weight: 8.0, needsCharge: true },
+      { name: "R10（GPS）用三脚", qty: 1, weight: 3.3, needsCharge: false },
+      { name: "C5三脚", qty: 1, weight: 4.3, needsCharge: false },
+      { name: "レベル", qty: 1, weight: 5.2, needsCharge: false },
+      { name: "レベル用三脚", qty: 1, weight: 0, needsCharge: false },
+      { name: "ピンポール", qty: 1, weight: 0, needsCharge: false },
+      { name: "測量鋲セット（ハンマー、釘）", qty: 1, weight: 0, needsCharge: false },
+      { name: "ドリル（コンクリート用）", qty: 1, weight: 0, needsCharge: true },
+      { name: "スタッフ", qty: 2, weight: 0, needsCharge: false },
+      { name: "プリズム（大）", qty: 1, weight: 4.8, needsCharge: false },
+      { name: "プリズム（大）用三脚", qty: 1, weight: 4.3, needsCharge: false },
+      { name: "さしがね", qty: 1, weight: 0, needsCharge: false },
+      { name: "スプレー", qty: 1, weight: 0, needsCharge: false },
+      { name: "墨つぼ・墨つぼ用の水", qty: 1, weight: 0, needsCharge: false },
+      { name: "クリアー", qty: 1, weight: 0, needsCharge: false },
+      { name: "ポール", qty: 1, weight: 0, needsCharge: false },
+      { name: "整準台", qty: 1, weight: 0, needsCharge: false },
+      {
+        name: "墨出しレーザー",
+        qty: 1,
+        weight: 0,
+        needsCharge: true,
+        options: ["赤", "緑", "赤・緑両方"],
+        selectedOption: "緑"
+      }
     ],
     "モノレール": [
-      "モノレール動力車・台車",
-      "レール・支柱・ブラケット部材",
-      "締結ボルト・ナット類",
-      "インパクトレンチ・ソケット",
-      "モンキーレンチ・スパナ",
-      "燃料（混合油）・携行缶",
-      "無線機・トランシーバー",
-      "フルハーネス安全帯",
-      "ヘルメット・安全ベスト"
+      { name: "モノレール動力車・台車", qty: 1, weight: 0, needsCharge: false },
+      { name: "レール・支柱・ブラケット部材", qty: 1, weight: 0, needsCharge: false },
+      { name: "締結ボルト・ナット類", qty: 1, weight: 0, needsCharge: false },
+      { name: "インパクト", qty: 1, weight: 0, needsCharge: true },
+      { name: "ソケット・スパナ・モンキーレンチ", qty: 1, weight: 0, needsCharge: false },
+      { name: "燃料（混合油）・携行缶", qty: 1, weight: 0, needsCharge: false },
+      { name: "無線機（充電器）", qty: 1, weight: 0, needsCharge: true },
+      { name: "安全帯（フルハーネス）", qty: 1, weight: 0, needsCharge: false },
+      { name: "石頭ハンマー", qty: 1, weight: 0, needsCharge: false }
     ]
   };
 
-  const INDUSTRIES = Object.keys(MASTER_DATA);
-  const STORAGE_KEY = "kiki_list_app_v1";
-  const ACTION_WIDTH = 144;
+  const CONDITIONAL_GROUPS = [
+    "条件：水上・河川",
+    "条件：雨天・ぬかるみ",
+    "条件：高速・特殊施設"
+  ];
+
+  const WORK_INDUSTRIES = [
+    "ICT出来形計測",
+    "調査",
+    "GS8000",
+    "非破壊検査",
+    "点検業務",
+    "BIMCIM",
+    "実験",
+    "ドローン",
+    "測量",
+    "モノレール"
+  ];
+
+  const STORAGE_KEY = "dougu_checklist_app_v3";
+  const ACTION_WIDTH = 136;
 
   let state = {
+    masterData: JSON.parse(JSON.stringify(DEFAULT_MASTER_DATA)),
+    includeCommon: true,
+    selectedConditions: [],
     selectedIndustries: [],
-    items: [], // { id, name, checked, sources: [] }
-    view: "select"
+    items: [], // { id, name, qty, weight, checked, needsCharge, charged, options, selectedOption, sources }
+    view: "select",
+    hideChecked: false,
+    onlyCharge: false,
+    activeMasterTab: "共通（必須）"
   };
 
-  let editingItemId = null;
+  let modalContext = null;
   let openRowEl = null;
 
-  // Load saved state
   function loadState() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        state = JSON.parse(saved);
+        const parsed = JSON.parse(saved);
+        state = {
+          ...state,
+          ...parsed,
+          masterData: parsed.masterData || JSON.parse(JSON.stringify(DEFAULT_MASTER_DATA))
+        };
       }
     } catch (e) {
       console.error(e);
@@ -548,14 +1192,79 @@
     }
   }
 
-  // Render Industry Selection
-  function renderIndustries() {
+  function switchView(nextView) {
+    if (nextView) state.view = nextView;
+    const selectView = document.getElementById("selectView");
+    const listView = document.getElementById("listView");
+    const masterView = document.getElementById("masterView");
+    const backBtn = document.getElementById("backBtn");
+    const masterBtn = document.getElementById("masterBtn");
+
+    selectView.classList.add("hidden");
+    listView.classList.add("hidden");
+    masterView.classList.add("hidden");
+
+    if (state.view === "list" && state.selectedIndustries.length > 0) {
+      listView.classList.remove("hidden");
+      backBtn.classList.remove("hidden");
+      masterBtn.classList.remove("hidden");
+      renderChecklist();
+    } else if (state.view === "master") {
+      masterView.classList.remove("hidden");
+      backBtn.classList.remove("hidden");
+      masterBtn.classList.add("hidden");
+      renderMasterEditor();
+    } else {
+      state.view = "select";
+      selectView.classList.remove("hidden");
+      backBtn.classList.add("hidden");
+      masterBtn.classList.remove("hidden");
+      renderSelectView();
+    }
+    saveState();
+  }
+
+  // Step 1: Render Industries & Conditional Chips
+  function renderSelectView() {
+    document.getElementById("includeCommonChk").checked = state.includeCommon;
+
+    const condChipsEl = document.getElementById("condChips");
+    condChipsEl.innerHTML = "";
+    CONDITIONAL_GROUPS.forEach((cond) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      const isActive = state.selectedConditions.includes(cond);
+      chip.className = "cond-chip" + (isActive ? " active" : "");
+      chip.textContent = (isActive ? "✓ " : "+ ") + cond.replace("条件：", "");
+      chip.addEventListener("click", () => {
+        if (state.selectedConditions.includes(cond)) {
+          state.selectedConditions = state.selectedConditions.filter((x) => x !== cond);
+        } else {
+          state.selectedConditions.push(cond);
+        }
+        saveState();
+        renderSelectView();
+      });
+      condChipsEl.appendChild(chip);
+    });
+
     const grid = document.getElementById("industryGrid");
     grid.innerHTML = "";
-    INDUSTRIES.forEach((ind) => {
+    WORK_INDUSTRIES.forEach((ind) => {
       const card = document.createElement("div");
-      card.className = "industry-card" + (state.selectedIndustries.includes(ind) ? " selected" : "");
-      card.textContent = ind;
+      const isSel = state.selectedIndustries.includes(ind);
+      card.className = "industry-card" + (isSel ? " selected" : "");
+      const count = (state.masterData[ind] || []).length;
+
+      const title = document.createElement("span");
+      title.textContent = ind;
+      const sub = document.createElement("span");
+      sub.className = "sub-count";
+      sub.textContent = `登録 ${count}品目`;
+
+      card.appendChild(title);
+      card.appendChild(sub);
+
       card.addEventListener("click", () => {
         if (state.selectedIndustries.includes(ind)) {
           state.selectedIndustries = state.selectedIndustries.filter((x) => x !== ind);
@@ -563,63 +1272,76 @@
           state.selectedIndustries.push(ind);
         }
         saveState();
-        renderIndustries();
+        renderSelectView();
       });
       grid.appendChild(card);
     });
 
     const startBtn = document.getElementById("startBtn");
-    const count = state.selectedIndustries.length;
-    startBtn.disabled = count === 0;
-    startBtn.textContent = `リストを作成（${count}業種選択中）`;
+    const n = state.selectedIndustries.length;
+    startBtn.disabled = n === 0;
+    startBtn.textContent = `リストを作成（${n}業種選択中）`;
   }
 
-  // Build deduplicated checklist from selected industries
+  // Build Deduplicated Checklist
   function buildChecklist() {
-    const map = new Map();
+    const targetGroups = [];
+    if (state.includeCommon && state.masterData["共通（必須）"]) {
+      targetGroups.push("共通（必須）");
+    }
+    state.selectedConditions.forEach((cond) => {
+      if (state.masterData[cond] && !targetGroups.includes(cond)) {
+        targetGroups.push(cond);
+      }
+    });
     state.selectedIndustries.forEach((ind) => {
-      const tools = MASTER_DATA[ind] || [];
-      tools.forEach((toolName) => {
-        const normalized = toolName.trim();
-        if (map.has(normalized)) {
-          const entry = map.get(normalized);
-          if (!entry.sources.includes(ind)) {
-            entry.sources.push(ind);
+      if (!targetGroups.includes(ind)) targetGroups.push(ind);
+    });
+
+    const map = new Map();
+    targetGroups.forEach((grp) => {
+      const list = state.masterData[grp] || [];
+      list.forEach((entry) => {
+        const key = entry.name.trim();
+        const qty = Number(entry.qty) || 1;
+        const weight = Number(entry.weight) || 0;
+        const needsCharge = Boolean(entry.needsCharge);
+        const options = Array.isArray(entry.options) ? [...entry.options] : [];
+        const selectedOption = entry.selectedOption || (options[0] || "");
+
+        if (map.has(key)) {
+          const existing = map.get(key);
+          existing.qty = Math.max(existing.qty, qty);
+          if (weight > 0) existing.weight = weight;
+          if (needsCharge) existing.needsCharge = true;
+          if (options.length > 0 && existing.options.length === 0) {
+            existing.options = options;
+            existing.selectedOption = selectedOption;
+          }
+          if (!existing.sources.includes(grp)) {
+            existing.sources.push(grp);
           }
         } else {
-          map.set(normalized, {
+          map.set(key, {
             id: "item_" + Math.random().toString(36).slice(2, 10),
-            name: normalized,
+            name: key,
+            qty,
+            weight,
             checked: false,
-            sources: [ind]
+            needsCharge,
+            charged: false,
+            options,
+            selectedOption,
+            sources: [grp]
           });
         }
       });
     });
 
     state.items = Array.from(map.values());
-    state.view = "list";
-    saveState();
-    switchView();
-  }
-
-  function switchView() {
-    const selectView = document.getElementById("selectView");
-    const listView = document.getElementById("listView");
-    const backBtn = document.getElementById("backBtn");
-
-    if (state.view === "list" && state.selectedIndustries.length > 0) {
-      selectView.classList.add("hidden");
-      listView.classList.remove("hidden");
-      backBtn.classList.remove("hidden");
-      renderChecklist();
-    } else {
-      state.view = "select";
-      selectView.classList.remove("hidden");
-      listView.classList.add("hidden");
-      backBtn.classList.add("hidden");
-      renderIndustries();
-    }
+    state.hideChecked = false;
+    state.onlyCharge = false;
+    switchView("list");
   }
 
   function closeOpenRow(exceptContent = null) {
@@ -630,7 +1352,7 @@
     }
   }
 
-  function attachRightSwipe(rowEl, contentEl) {
+  function attachLeftSwipe(contentEl) {
     let startX = 0;
     let startY = 0;
     let currentX = 0;
@@ -658,11 +1380,10 @@
       }
       if (!isHorizontal) return;
 
-      const baseOffset = contentEl.dataset.open === "true" ? ACTION_WIDTH : 0;
+      const baseOffset = contentEl.dataset.open === "true" ? -ACTION_WIDTH : 0;
       let nextX = baseOffset + dx;
-      // Only allow swiping right (0 to ACTION_WIDTH)
-      if (nextX < 0) nextX = 0;
-      if (nextX > ACTION_WIDTH) nextX = ACTION_WIDTH + (nextX - ACTION_WIDTH) * 0.2;
+      if (nextX > 0) nextX = 0;
+      if (nextX < -ACTION_WIDTH) nextX = -ACTION_WIDTH + (nextX + ACTION_WIDTH) * 0.2;
       currentX = nextX;
       contentEl.style.transform = `translateX(${nextX}px)`;
     };
@@ -673,8 +1394,8 @@
       contentEl.classList.remove("dragging");
 
       if (isHorizontal) {
-        if (currentX >= ACTION_WIDTH * 0.45) {
-          contentEl.style.transform = `translateX(${ACTION_WIDTH}px)`;
+        if (currentX <= -ACTION_WIDTH * 0.4) {
+          contentEl.style.transform = `translateX(-${ACTION_WIDTH}px)`;
           contentEl.dataset.open = "true";
           openRowEl = contentEl;
         } else {
@@ -687,24 +1408,19 @@
       isHorizontal = null;
     };
 
-    // Touch events
     contentEl.addEventListener("touchstart", (e) => {
-      if (e.touches.length === 1) {
-        onStart(e.touches[0].clientX, e.touches[0].clientY);
-      }
+      if (["SELECT", "OPTION"].includes(e.target.tagName)) return;
+      if (e.touches.length === 1) onStart(e.touches[0].clientX, e.touches[0].clientY);
     }, { passive: true });
 
     contentEl.addEventListener("touchmove", (e) => {
-      if (e.touches.length === 1) {
-        onMove(e.touches[0].clientX, e.touches[0].clientY);
-      }
+      if (e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY);
     }, { passive: true });
 
     contentEl.addEventListener("touchend", onEnd);
 
-    // Mouse drag support for PC testing
     contentEl.addEventListener("mousedown", (e) => {
-      if (e.target.tagName === "INPUT") return;
+      if (["INPUT", "BUTTON", "SELECT", "OPTION"].includes(e.target.tagName)) return;
       onStart(e.clientX, e.clientY);
     });
     window.addEventListener("mousemove", (e) => {
@@ -716,9 +1432,20 @@
   }
 
   function renderChecklist() {
-    // Tags
     const tagsEl = document.getElementById("selectedTags");
     tagsEl.innerHTML = "";
+    if (state.includeCommon) {
+      const span = document.createElement("span");
+      span.className = "tag";
+      span.textContent = "共通（必須）";
+      tagsEl.appendChild(span);
+    }
+    state.selectedConditions.forEach((cond) => {
+      const span = document.createElement("span");
+      span.className = "tag cond";
+      span.textContent = cond.replace("条件：", "");
+      tagsEl.appendChild(span);
+    });
     state.selectedIndustries.forEach((ind) => {
       const span = document.createElement("span");
       span.className = "tag";
@@ -726,25 +1453,49 @@
       tagsEl.appendChild(span);
     });
 
-    // Progress
+    // Progress, Charge Progress, Weight
     const done = state.items.filter((i) => i.checked).length;
-    document.getElementById("progressText").textContent = `完了: ${done} / ${state.items.length}`;
+    document.getElementById("progressText").textContent = `積載完了: ${done} / ${state.items.length}`;
 
-    // List
+    const chargeItems = state.items.filter((i) => i.needsCharge);
+    const chargeDone = chargeItems.filter((i) => i.charged).length;
+    document.getElementById("chargeProgressText").textContent = `⚡充電確認: ${chargeDone} / ${chargeItems.length}`;
+
+    const totalWeight = state.items.reduce((acc, item) => {
+      return acc + (Number(item.weight) || 0) * (Number(item.qty) || 1);
+    }, 0);
+    document.getElementById("weightText").textContent = `総重量目安: ${totalWeight.toFixed(1)} kg`;
+
+    // Filter Buttons
+    const hideCheckedBtn = document.getElementById("hideCheckedBtn");
+    hideCheckedBtn.classList.toggle("active", state.hideChecked);
+    hideCheckedBtn.textContent = state.hideChecked ? "全項目表示" : "未積載のみ";
+
+    const onlyChargeBtn = document.getElementById("onlyChargeBtn");
+    onlyChargeBtn.classList.toggle("active", state.onlyCharge);
+
+    // Filter Items
+    let visibleItems = state.items;
+    if (state.hideChecked) {
+      visibleItems = visibleItems.filter((i) => !i.checked);
+    }
+    if (state.onlyCharge) {
+      visibleItems = visibleItems.filter((i) => i.needsCharge);
+    }
+
     const listEl = document.getElementById("checklist");
     listEl.innerHTML = "";
     openRowEl = null;
 
-    if (state.items.length === 0) {
-      listEl.innerHTML = `<div style="padding:24px;text-align:center;color:var(--muted);">項目がありません</div>`;
+    if (visibleItems.length === 0) {
+      listEl.innerHTML = `<div style="padding:24px;text-align:center;color:var(--muted);">該当する項目がありません</div>`;
       return;
     }
 
-    state.items.forEach((item) => {
+    visibleItems.forEach((item) => {
       const row = document.createElement("div");
       row.className = "swipe-row" + (item.checked ? " checked" : "");
 
-      // Left hidden buttons (revealed on right swipe)
       const actions = document.createElement("div");
       actions.className = "swipe-actions";
 
@@ -752,7 +1503,7 @@
       editBtn.type = "button";
       editBtn.className = "action-btn action-edit";
       editBtn.textContent = "編集";
-      editBtn.addEventListener("click", () => openEditModal(item.id));
+      editBtn.addEventListener("click", () => openEditModal("list", item.id));
 
       const delBtn = document.createElement("button");
       delBtn.type = "button";
@@ -767,7 +1518,6 @@
       actions.appendChild(editBtn);
       actions.appendChild(delBtn);
 
-      // Foreground row
       const content = document.createElement("div");
       content.className = "swipe-content";
       content.dataset.open = "false";
@@ -781,10 +1531,10 @@
         renderChecklist();
       });
 
-      const label = document.createElement("span");
-      label.className = "item-label";
-      label.textContent = item.name;
-      label.addEventListener("click", () => {
+      const main = document.createElement("div");
+      main.className = "item-main";
+      main.addEventListener("click", (e) => {
+        if (["SELECT", "OPTION"].includes(e.target.tagName)) return;
         if (content.dataset.open === "true") {
           closeOpenRow();
           return;
@@ -794,89 +1544,413 @@
         renderChecklist();
       });
 
-      content.appendChild(checkbox);
-      content.appendChild(label);
+      const label = document.createElement("span");
+      label.className = "item-label";
+      label.textContent = item.name;
+      main.appendChild(label);
 
-      if (item.sources && item.sources.length > 1) {
-        const badge = document.createElement("span");
-        badge.className = "item-badge";
-        badge.textContent = `${item.sources.length}業種共通`;
-        content.appendChild(badge);
+      // Selectable Model / Variant Dropdown (for choice equipment)
+      if (item.options && item.options.length > 0) {
+        const sel = document.createElement("select");
+        sel.className = "variant-select";
+        item.options.forEach((opt) => {
+          const optionEl = document.createElement("option");
+          optionEl.value = opt;
+          optionEl.textContent = `使用機種: ${opt}`;
+          if (item.selectedOption === opt) optionEl.selected = true;
+          sel.appendChild(optionEl);
+        });
+        sel.addEventListener("click", (e) => e.stopPropagation());
+        sel.addEventListener("change", (e) => {
+          item.selectedOption = e.target.value;
+          saveState();
+        });
+        main.appendChild(sel);
       }
+
+      const sub = document.createElement("div");
+      sub.className = "item-sub";
+      if (item.sources && item.sources.length > 0) {
+        const cleanSources = item.sources.map((s) => s.replace("条件：", ""));
+        const srcText = cleanSources.length > 1
+          ? `重複統合 (${cleanSources.join("・")})`
+          : cleanSources[0];
+        const sSpan = document.createElement("span");
+        sSpan.textContent = srcText;
+        sub.appendChild(sSpan);
+      }
+      if (item.weight > 0) {
+        const wSpan = document.createElement("span");
+        wSpan.textContent = `・${(item.weight * item.qty).toFixed(1)}kg`;
+        sub.appendChild(wSpan);
+      }
+      main.appendChild(sub);
+
+      content.appendChild(checkbox);
+      content.appendChild(main);
+
+      // 2-Stage Charge Check Button
+      if (item.needsCharge) {
+        const cBtn = document.createElement("button");
+        cBtn.type = "button";
+        cBtn.className = "charge-btn" + (item.charged ? " done" : "");
+        cBtn.textContent = item.charged ? "⚡充電済" : "⚡要充電";
+        cBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          item.charged = !item.charged;
+          saveState();
+          renderChecklist();
+        });
+        content.appendChild(cBtn);
+      }
+
+      // Quantity Stepper
+      const qtyBox = document.createElement("div");
+      qtyBox.className = "qty-control";
+
+      const minusBtn = document.createElement("button");
+      minusBtn.type = "button";
+      minusBtn.className = "qty-btn";
+      minusBtn.textContent = "−";
+      minusBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (item.qty > 1) {
+          item.qty -= 1;
+          saveState();
+          renderChecklist();
+        }
+      });
+
+      const qtyVal = document.createElement("span");
+      qtyVal.className = "qty-val";
+      qtyVal.textContent = `${item.qty}`;
+
+      const plusBtn = document.createElement("button");
+      plusBtn.type = "button";
+      plusBtn.className = "qty-btn";
+      plusBtn.textContent = "＋";
+      plusBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        item.qty += 1;
+        saveState();
+        renderChecklist();
+      });
+
+      qtyBox.appendChild(minusBtn);
+      qtyBox.appendChild(qtyVal);
+      qtyBox.appendChild(plusBtn);
+      content.appendChild(qtyBox);
+
+      // Menu button
+      const moreBtn = document.createElement("button");
+      moreBtn.type = "button";
+      moreBtn.className = "more-btn";
+      moreBtn.textContent = "⋮";
+      moreBtn.title = "編集・削除";
+      moreBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (content.dataset.open === "true") {
+          closeOpenRow();
+        } else {
+          closeOpenRow(content);
+          content.style.transform = `translateX(-${ACTION_WIDTH}px)`;
+          content.dataset.open = "true";
+          openRowEl = content;
+        }
+      });
+      content.appendChild(moreBtn);
 
       row.appendChild(actions);
       row.appendChild(content);
-      attachRightSwipe(row, content);
+      attachLeftSwipe(content);
       listEl.appendChild(row);
     });
   }
 
-  function openEditModal(id) {
-    const item = state.items.find((x) => x.id === id);
-    if (!item) return;
-    editingItemId = id;
-    const input = document.getElementById("editInput");
-    input.value = item.name;
+  // Step 3: Master Editor
+  function renderMasterEditor() {
+    const allGroups = ["共通（必須）", ...CONDITIONAL_GROUPS, ...WORK_INDUSTRIES];
+    if (!allGroups.includes(state.activeMasterTab)) {
+      state.activeMasterTab = "共通（必須）";
+    }
+
+    const tabsEl = document.getElementById("masterTabs");
+    tabsEl.innerHTML = "";
+    allGroups.forEach((grp) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "master-tab" + (state.activeMasterTab === grp ? " active" : "");
+      btn.textContent = `${grp} (${(state.masterData[grp] || []).length})`;
+      btn.addEventListener("click", () => {
+        state.activeMasterTab = grp;
+        saveState();
+        renderMasterEditor();
+      });
+      tabsEl.appendChild(btn);
+    });
+
+    const listEl = document.getElementById("masterItemList");
+    listEl.innerHTML = "";
+    const items = state.masterData[state.activeMasterTab] || [];
+
+    if (items.length === 0) {
+      listEl.innerHTML = `<div style="padding:16px;text-align:center;color:var(--muted);">登録された道具がありません</div>`;
+      return;
+    }
+
+    items.forEach((item, idx) => {
+      const row = document.createElement("div");
+      row.className = "master-item-row";
+
+      const info = document.createElement("div");
+      info.style.flex = "1";
+      const chargeTag = item.needsCharge ? `<span class="badge-mini badge-charge">⚡要充電</span>` : "";
+      const optTag = (item.options && item.options.length > 0)
+        ? `<span class="badge-mini badge-opt">選択式(${item.options.length}種)</span>`
+        : "";
+      info.innerHTML = `
+        <div style="font-weight:600;font-size:0.9rem;">${escapeHtml(item.name)}${chargeTag}${optTag}</div>
+        <div style="font-size:0.74rem;color:var(--muted);">数量: ${item.qty}${item.weight > 0 ? ` / 単体 ${item.weight}kg` : ""}</div>
+      `;
+
+      const btns = document.createElement("div");
+      btns.style.display = "flex";
+      btns.style.gap = "6px";
+
+      const editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.className = "secondary-btn";
+      editBtn.style.padding = "5px 10px";
+      editBtn.textContent = "編集";
+      editBtn.addEventListener("click", () => openEditModal("master", idx));
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "danger-btn";
+      delBtn.style.padding = "5px 10px";
+      delBtn.textContent = "削除";
+      delBtn.addEventListener("click", () => {
+        state.masterData[state.activeMasterTab].splice(idx, 1);
+        saveState();
+        renderMasterEditor();
+      });
+
+      btns.appendChild(editBtn);
+      btns.appendChild(delBtn);
+
+      row.appendChild(info);
+      row.appendChild(btns);
+      listEl.appendChild(row);
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // Modal Functions
+  function openEditModal(mode, idOrIndex) {
+    modalContext = { mode, idOrIndex };
+    let target = null;
+    if (mode === "list") {
+      target = state.items.find((x) => x.id === idOrIndex);
+      document.getElementById("modalTitle").textContent = "チェックリスト項目を編集";
+    } else {
+      target = (state.masterData[state.activeMasterTab] || [])[idOrIndex];
+      document.getElementById("modalTitle").textContent = `マスタ編集（${state.activeMasterTab}）`;
+    }
+    if (!target) return;
+
+    document.getElementById("editNameInput").value = target.name;
+    document.getElementById("editQtyInput").value = target.qty || 1;
+    document.getElementById("editWeightInput").value = target.weight || "";
+    document.getElementById("editOptionsInput").value = (target.options || []).join(", ");
+    document.getElementById("editNeedsChargeInput").checked = Boolean(target.needsCharge);
     document.getElementById("editModal").classList.add("open");
-    input.focus();
   }
 
   function closeEditModal() {
-    editingItemId = null;
+    modalContext = null;
     document.getElementById("editModal").classList.remove("open");
   }
 
-  // Event Listeners
-  document.getElementById("startBtn").addEventListener("click", buildChecklist);
-
-  document.getElementById("backBtn").addEventListener("click", () => {
-    state.view = "select";
+  // Event Bindings
+  document.getElementById("includeCommonChk").addEventListener("change", (e) => {
+    state.includeCommon = e.target.checked;
     saveState();
-    switchView();
   });
 
+  document.getElementById("startBtn").addEventListener("click", buildChecklist);
+  document.getElementById("backBtn").addEventListener("click", () => switchView("select"));
+  document.getElementById("masterBtn").addEventListener("click", () => switchView("master"));
+
   document.getElementById("uncheckAllBtn").addEventListener("click", () => {
-    state.items.forEach((i) => (i.checked = false));
+    state.items.forEach((i) => {
+      i.checked = false;
+      i.charged = false;
+    });
+    saveState();
+    renderChecklist();
+  });
+
+  document.getElementById("hideCheckedBtn").addEventListener("click", () => {
+    state.hideChecked = !state.hideChecked;
+    saveState();
+    renderChecklist();
+  });
+
+  document.getElementById("onlyChargeBtn").addEventListener("click", () => {
+    state.onlyCharge = !state.onlyCharge;
     saveState();
     renderChecklist();
   });
 
   document.getElementById("addItemBtn").addEventListener("click", () => {
-    const input = document.getElementById("newItemInput");
-    const val = input.value.trim();
-    if (!val) return;
-    // Duplicate check on manual add
-    const existing = state.items.find((x) => x.name === val);
+    const nameInput = document.getElementById("newItemInput");
+    const qtyInput = document.getElementById("newItemQty");
+    const name = nameInput.value.trim();
+    const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+    if (!name) return;
+
+    const existing = state.items.find((x) => x.name === name);
     if (existing) {
-      alert("同じ道具名がすでにリストにあります。");
-      return;
+      existing.qty += qty;
+    } else {
+      state.items.unshift({
+        id: "item_" + Math.random().toString(36).slice(2, 10),
+        name,
+        qty,
+        weight: 0,
+        checked: false,
+        needsCharge: false,
+        charged: false,
+        options: [],
+        selectedOption: "",
+        sources: ["現場追加"]
+      });
     }
-    state.items.unshift({
-      id: "item_" + Math.random().toString(36).slice(2, 10),
-      name: val,
-      checked: false,
-      sources: ["追加"]
-    });
-    input.value = "";
+    nameInput.value = "";
+    qtyInput.value = "1";
     saveState();
     renderChecklist();
+  });
+
+  document.getElementById("masterAddBtn").addEventListener("click", () => {
+    const nameInput = document.getElementById("masterNewName");
+    const qtyInput = document.getElementById("masterNewQty");
+    const name = nameInput.value.trim();
+    const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+    if (!name) return;
+
+    const list = state.masterData[state.activeMasterTab];
+    const existing = list.find((x) => x.name === name);
+    if (existing) {
+      alert("同じ道具名がすでにこの区分に登録されています。");
+      return;
+    }
+    list.push({ name, qty, weight: 0, needsCharge: false, options: [], selectedOption: "" });
+    nameInput.value = "";
+    qtyInput.value = "1";
+    saveState();
+    renderMasterEditor();
   });
 
   document.getElementById("cancelEditBtn").addEventListener("click", closeEditModal);
 
   document.getElementById("saveEditBtn").addEventListener("click", () => {
-    const val = document.getElementById("editInput").value.trim();
-    if (!val || !editingItemId) return;
-    const item = state.items.find((x) => x.id === editingItemId);
-    if (item) {
-      item.name = val;
+    if (!modalContext) return;
+    const name = document.getElementById("editNameInput").value.trim();
+    const qty = Math.max(1, parseInt(document.getElementById("editQtyInput").value, 10) || 1);
+    const weight = Math.max(0, parseFloat(document.getElementById("editWeightInput").value) || 0);
+    const rawOpts = document.getElementById("editOptionsInput").value;
+    const options = rawOpts
+      .split(/[,、]/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const needsCharge = document.getElementById("editNeedsChargeInput").checked;
+    if (!name) return;
+
+    if (modalContext.mode === "list") {
+      const item = state.items.find((x) => x.id === modalContext.idOrIndex);
+      if (item) {
+        item.name = name;
+        item.qty = qty;
+        item.weight = weight;
+        item.options = options;
+        if (!options.includes(item.selectedOption)) {
+          item.selectedOption = options[0] || "";
+        }
+        item.needsCharge = needsCharge;
+      }
+      closeEditModal();
       saveState();
+      renderChecklist();
+    } else {
+      const list = state.masterData[state.activeMasterTab];
+      if (list && list[modalContext.idOrIndex]) {
+        const prev = list[modalContext.idOrIndex];
+        list[modalContext.idOrIndex] = {
+          name,
+          qty,
+          weight,
+          needsCharge,
+          options,
+          selectedOption: options.includes(prev.selectedOption) ? prev.selectedOption : (options[0] || "")
+        };
+      }
+      closeEditModal();
+      saveState();
+      renderMasterEditor();
     }
-    closeEditModal();
-    renderChecklist();
   });
 
-  // Init
+  document.getElementById("exportJsonBtn").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(state.masterData, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "dougu_checklist_master.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById("importJsonBtn").addEventListener("click", () => {
+    document.getElementById("importFileInput").click();
+  });
+
+  document.getElementById("importFileInput").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const imported = JSON.parse(ev.target.result);
+        if (typeof imported === "object" && imported !== null) {
+          state.masterData = imported;
+          saveState();
+          renderMasterEditor();
+          alert("マスタデータを読み込みました。");
+        }
+      } catch (err) {
+        alert("JSONファイルの形式が正しくありません。");
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = "";
+  });
+
+  document.getElementById("resetMasterBtn").addEventListener("click", () => {
+    if (confirm("マスタデータを初期状態に戻しますか？")) {
+      state.masterData = JSON.parse(JSON.stringify(DEFAULT_MASTER_DATA));
+      saveState();
+      renderMasterEditor();
+    }
+  });
+
   loadState();
   switchView();
 </script>
