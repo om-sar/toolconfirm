@@ -1136,18 +1136,31 @@
         background: #e5e7eb !important;
         color: #000 !important;
         border: 0.8pt solid #000;
-        padding: 2.5pt 2pt;
+        padding: 2.5pt 1.5pt;
         font-size: 7.4pt;
         font-weight: 700;
         text-align: center;
+        white-space: nowrap;
       }
 
-      .col-check { width: 6.5mm; }
-      .col-name { width: auto; text-align: left !important; padding-left: 3.5pt !important; }
-      .col-src { width: 22mm; }
-      .col-qty { width: 7.5mm; }
-      .col-charge { width: 9.5mm; }
-      .col-note { width: 48mm; }
+      col.col-check { width: 7.5mm; }
+      col.col-name { width: auto; }
+      col.col-src { width: 22mm; }
+      col.col-qty { width: 7.5mm; }
+      col.col-charge { width: 10mm; }
+      col.col-note { width: 48mm; }
+
+      th.col-check,
+      th.col-qty,
+      th.col-charge {
+        padding-left: 0.8pt;
+        padding-right: 0.8pt;
+      }
+
+      th.col-name {
+        text-align: left !important;
+        padding-left: 3.5pt !important;
+      }
 
       .print-table tbody tr {
         break-inside: avoid;
@@ -1163,6 +1176,8 @@
 
       .print-cell-center {
         text-align: center;
+        padding-left: 0.8pt !important;
+        padding-right: 0.8pt !important;
       }
 
       .print-checkbox {
@@ -1202,12 +1217,16 @@
         text-align: center;
         font-size: 8.8pt;
         font-weight: 700;
+        padding-left: 0.8pt !important;
+        padding-right: 0.8pt !important;
       }
 
       .print-charge-cell {
         text-align: center;
         font-size: 7.2pt;
         white-space: nowrap;
+        padding-left: 0.8pt !important;
+        padding-right: 0.8pt !important;
       }
 
       .print-charge-box {
@@ -1220,7 +1239,7 @@
         font-size: 7pt;
         font-weight: 700;
         vertical-align: middle;
-        margin-right: 1.5pt;
+        margin-right: 1pt;
       }
 
       .print-dash {
@@ -2220,6 +2239,14 @@
 
     sheet.innerHTML = `
       <table class="print-table">
+        <colgroup>
+          <col class="col-check" />
+          <col class="col-name" />
+          <col class="col-src" />
+          <col class="col-qty" />
+          <col class="col-charge" />
+          <col class="col-note" />
+        </colgroup>
         <thead>
           <tr>
             <th colspan="6" class="print-header-cell">
