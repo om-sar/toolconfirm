@@ -1054,65 +1054,72 @@
 
       .print-title-row {
         display: flex;
-        justify-content: space-between;
         align-items: baseline;
-        margin-bottom: 3pt;
+        gap: 8pt;
+        margin-bottom: 2.5pt;
         border-bottom: 1.2pt solid #000;
         padding-bottom: 2pt;
       }
 
       .print-doc-title {
-        font-size: 12pt;
+        font-size: 11.5pt;
         font-weight: 700;
-        letter-spacing: 0.04em;
-      }
-
-      .print-meta-right {
-        font-size: 7.3pt;
-        color: #222;
-        font-weight: 400;
-      }
-
-      .print-project-box {
-        border: 1.4pt solid #000;
-        padding: 3.5pt 6pt;
-        margin-bottom: 3pt;
-        display: flex;
-        align-items: baseline;
-        gap: 6pt;
-        min-height: 19pt;
-        background: #fff;
-      }
-
-      .print-project-label {
-        font-size: 8.5pt;
-        font-weight: 700;
+        letter-spacing: 0.03em;
         white-space: nowrap;
         flex-shrink: 0;
       }
 
-      .print-project-value {
-        font-size: 10.5pt;
-        font-weight: 700;
-        word-break: break-word;
+      .print-project-inline {
         flex: 1;
+        min-width: 0;
+        font-weight: 700;
+        line-height: 1.15;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+      }
+
+      .print-meta-right {
+        font-size: 6.9pt;
+        color: #222;
+        font-weight: 400;
+        white-space: nowrap;
+        flex-shrink: 0;
       }
 
       .print-submeta-row {
         display: flex;
+        align-items: baseline;
         justify-content: space-between;
-        align-items: center;
         gap: 8pt;
-        font-size: 8pt;
+        font-size: 7.4pt;
         margin-bottom: 2.5pt;
         padding: 0 1pt;
       }
 
-      .print-scope-row {
-        font-size: 7.3pt;
+      .print-submeta-left {
+        display: flex;
+        align-items: baseline;
+        gap: 8pt;
+        flex: 1;
+        min-width: 0;
+      }
+
+      .print-date-inline {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .print-scope-inline {
+        font-size: 7.1pt;
         color: #222;
-        padding: 0 1pt 2pt;
         word-break: break-word;
+        min-width: 0;
+      }
+
+      .print-submeta-right {
+        white-space: nowrap;
+        flex-shrink: 0;
+        font-size: 7.3pt;
       }
 
       .print-filter-note {
@@ -1124,18 +1131,18 @@
         background: #e5e7eb !important;
         color: #000 !important;
         border: 0.8pt solid #000;
-        padding: 3pt 3.5pt;
-        font-size: 7.8pt;
+        padding: 2.5pt 2pt;
+        font-size: 7.4pt;
         font-weight: 700;
         text-align: center;
       }
 
-      .col-check { width: 11mm; }
-      .col-name { width: auto; text-align: left !important; }
-      .col-src { width: 29mm; }
-      .col-qty { width: 13mm; }
-      .col-charge { width: 15mm; }
-      .col-note { width: 30mm; }
+      .col-check { width: 8mm; }
+      .col-name { width: auto; text-align: left !important; padding-left: 4pt !important; }
+      .col-src { width: 25mm; }
+      .col-qty { width: 9mm; }
+      .col-charge { width: 11mm; }
+      .col-note { width: 42mm; }
 
       .print-table tbody tr {
         break-inside: avoid;
@@ -2157,20 +2164,24 @@
     if (!sheet) return;
 
     const projectName = (state.projectName || "").trim();
+    let projectFontPt = 9.8;
+    if (projectName.length > 40) projectFontPt = 6.6;
+    else if (projectName.length > 28) projectFontPt = 7.5;
+    else if (projectName.length > 18) projectFontPt = 8.4;
     const projectHtml = projectName
-      ? escapeHtml(projectName)
-      : '<span style="color:#555;font-weight:400;">（未入力：手書きで記入）</span>';
+      ? `<span class="print-project-inline" style="font-size:${projectFontPt}pt;">${escapeHtml(projectName)}</span>`
+      : '<span class="print-project-inline"></span>';
 
     const dateFormatted = formatDateJP(state.workDate);
     const dateHtml = dateFormatted
       ? escapeHtml(dateFormatted)
-      : "　　　　年　　月　　日";
+      : "　　年　月　日";
 
     const scopeLabels = buildScopeLabelList();
-    const scopeText = scopeLabels.length > 0 ? scopeLabels.join(" ／ ") : "未選択";
+    const scopeText = scopeLabels.length > 0 ? scopeLabels.join("／") : "未選択";
     const filterActive = state.hideChecked || state.onlyCharge;
     const filterNoteHtml = filterActive
-      ? '　<span class="print-filter-note">※画面フィルタ中ですが全品目を出力しています</span>'
+      ? ' <span class="print-filter-note">※全品目出力</span>'
       : "";
 
     const rowsHtml = state.items.length === 0
@@ -2209,18 +2220,16 @@
             <th colspan="6" class="print-header-cell">
               <div class="print-title-row">
                 <span class="print-doc-title">道具チェックリスト</span>
+                ${projectHtml}
                 <span class="print-meta-right">出力: ${escapeHtml(formatNowJP())} ／ 全 ${state.items.length} 品目</span>
               </div>
-              <div class="print-project-box">
-                <span class="print-project-label">業務名：</span>
-                <span class="print-project-value">${projectHtml}</span>
-              </div>
               <div class="print-submeta-row">
-                <span>実施日：${dateHtml}</span>
-                <span>積込確認者：＿＿＿＿＿＿＿＿＿＿</span>
-                <span>最終確認：<span class="print-checkbox" style="width:8.5pt;height:8.5pt;margin-left:2pt;"></span></span>
+                <div class="print-submeta-left">
+                  <span class="print-date-inline">実施日：${dateHtml}</span>
+                  <span class="print-scope-inline">対象区分：${escapeHtml(scopeText)}${filterNoteHtml}</span>
+                </div>
+                <span class="print-submeta-right">積込確認者：＿＿＿＿＿＿　最終確認：<span class="print-checkbox" style="width:8pt;height:8pt;margin-left:1.5pt;"></span></span>
               </div>
-              <div class="print-scope-row">対象区分：${escapeHtml(scopeText)}${filterNoteHtml}</div>
             </th>
           </tr>
           <tr class="print-col-head">
