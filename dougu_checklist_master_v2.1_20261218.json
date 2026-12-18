@@ -1,0 +1,1109 @@
+{
+  "schemaVersion": 2,
+  "dataVersion": "2.1",
+  "updatedAt": "2026-12-18T11:20:00+09:00",
+  "groups": [
+    {
+      "id": "grp_common",
+      "name": "共通（必須）",
+      "type": "common",
+      "items": [
+        {
+          "id": "itm_c01",
+          "name": "ヘルメット",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c02",
+          "name": "反射ベスト",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c03",
+          "name": "コンベックス",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c04",
+          "name": "脚立",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c05",
+          "name": "安全帯（フルハーネス）",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c06",
+          "name": "野帳・裏紙等",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c07",
+          "name": "計算機",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c08",
+          "name": "資料一式",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c09",
+          "name": "マーカー",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c10",
+          "name": "黒板・KYボード",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c11",
+          "name": "デジカメ",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_c12",
+          "name": "無線機",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_c13",
+          "name": "巻き尺",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c14",
+          "name": "ガムテープ",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c15",
+          "name": "電池（単3・単4各種）",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c16",
+          "name": "ロープ",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c17",
+          "name": "iPad",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_c18",
+          "name": "名刺",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c19",
+          "name": "インパクト",
+          "qty": 1,
+          "needsCharge": true
+        }
+      ]
+    },
+    {
+      "id": "grp_cond_water",
+      "name": "水上・河川",
+      "type": "condition",
+      "items": [
+        {
+          "id": "itm_cw01",
+          "name": "ライフジャケット",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_cw02",
+          "name": "水中ライト（計4台あり）",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_cw03",
+          "name": "胴長",
+          "qty": 1,
+          "needsCharge": false
+        }
+      ]
+    },
+    {
+      "id": "grp_cond_rain",
+      "name": "雨天・ぬかるみ",
+      "type": "condition",
+      "items": [
+        {
+          "id": "itm_cr01",
+          "name": "カッパ",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_cr02",
+          "name": "雨靴",
+          "qty": 1,
+          "needsCharge": false
+        }
+      ]
+    },
+    {
+      "id": "grp_cond_highway",
+      "name": "高速・特殊施設",
+      "type": "condition",
+      "items": [
+        {
+          "id": "itm_ch01",
+          "name": "ETCカード",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ch02",
+          "name": "ゲート通行証（車、個人）",
+          "qty": 1,
+          "needsCharge": false
+        }
+      ]
+    },
+    {
+      "id": "grp_ind_ict",
+      "name": "ICT出来形計測",
+      "type": "industry",
+      "items": [
+        {
+          "id": "itm_ict01",
+          "name": "SX10",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_ict02",
+          "name": "タフパッド",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_ict03",
+          "name": "バッテリー",
+          "qty": 2,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_ict04",
+          "name": "ミニプリズム・ピンポール・石突",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ict05",
+          "name": "三脚",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ict06",
+          "name": "1素子プリズム",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ict07",
+          "name": "1素子プリズム用三脚",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ict08",
+          "name": "Stencil（手持棒・バッテリー）",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_ict09",
+          "name": "X7",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_ict10",
+          "name": "X7用タブレット",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_ict11",
+          "name": "X7用三脚",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ict12",
+          "name": "X7用ターゲット",
+          "qty": 1,
+          "needsCharge": false
+        }
+      ]
+    },
+    {
+      "id": "grp_ind_survey_res",
+      "name": "調査",
+      "type": "industry",
+      "items": [
+        {
+          "id": "itm_res01",
+          "name": "SONY α7R",
+          "qty": 1,
+          "needsCharge": true,
+          "options": [
+            "R2",
+            "R4",
+            "R2 + R4（2台）"
+          ],
+          "selectedOption": "R4"
+        },
+        {
+          "id": "itm_res02",
+          "name": "カメラレンズ",
+          "qty": 1,
+          "needsCharge": false,
+          "options": [
+            "20mm",
+            "28mm",
+            "70-100mm",
+            "85mm",
+            "100-400mm",
+            "複数持参"
+          ],
+          "selectedOption": "28mm"
+        },
+        {
+          "id": "itm_res03",
+          "name": "SDカード",
+          "qty": 2,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_res04",
+          "name": "三脚",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_res05",
+          "name": "ビデオカメラ",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_res06",
+          "name": "バッテリー",
+          "qty": 2,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_res07",
+          "name": "レーザー式距離計",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_res08",
+          "name": "DJI Pocket 2",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_res09",
+          "name": "モバイルバッテリー",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_res10",
+          "name": "USB-C ケーブル",
+          "qty": 1,
+          "needsCharge": false,
+          "options": [
+            "ロング",
+            "ショート",
+            "ロング・ショート両方"
+          ],
+          "selectedOption": "ロング・ショート両方"
+        },
+        {
+          "id": "itm_res11",
+          "name": "一脚",
+          "qty": 1,
+          "needsCharge": false,
+          "options": [
+            "ポール",
+            "ショート",
+            "幌延用"
+          ],
+          "selectedOption": "ポール"
+        },
+        {
+          "id": "itm_res12",
+          "name": "INSTA360 X4",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_res13",
+          "name": "INSTA360 水中ケース",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_res14",
+          "name": "INSTA360用 吊るし機材",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_res15",
+          "name": "充電式地上ライト（計8台あり）",
+          "qty": 1,
+          "needsCharge": true
+        }
+      ]
+    },
+    {
+      "id": "grp_ind_gs8000",
+      "name": "GS8000",
+      "type": "industry",
+      "items": [
+        {
+          "id": "itm_gs01",
+          "name": "GS8000本体（地中レーダ）",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_gs02",
+          "name": "iPad",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_gs03",
+          "name": "バッテリー・充電器",
+          "qty": 2,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_gs04",
+          "name": "チョーク",
+          "qty": 1,
+          "needsCharge": false,
+          "options": [
+            "赤",
+            "白",
+            "赤・白"
+          ],
+          "selectedOption": "赤・白"
+        },
+        {
+          "id": "itm_gs05",
+          "name": "マーキングスプレー",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_gs06",
+          "name": "コンベックス",
+          "qty": 1,
+          "needsCharge": false
+        }
+      ]
+    },
+    {
+      "id": "grp_ind_ndt",
+      "name": "非破壊検査",
+      "type": "industry",
+      "items": [
+        {
+          "id": "itm_ndt01",
+          "name": "おんどりくん（温度計）",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ndt02",
+          "name": "プロフォメーター（上部工用）",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_ndt03",
+          "name": "ロッド（1m）",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ndt04",
+          "name": "チョーク",
+          "qty": 1,
+          "needsCharge": false,
+          "options": [
+            "赤",
+            "白",
+            "赤・白"
+          ],
+          "selectedOption": "赤・白"
+        },
+        {
+          "id": "itm_ndt05",
+          "name": "ストラクチャースキャン（下部工用）",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_ndt06",
+          "name": "さしがね",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ndt07",
+          "name": "コンベックス",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ndt08",
+          "name": "赤外線カメラ（FLIR）",
+          "qty": 1,
+          "needsCharge": true
+        }
+      ]
+    },
+    {
+      "id": "grp_ind_inspection",
+      "name": "点検業務",
+      "type": "industry",
+      "items": [
+        {
+          "id": "itm_ins01",
+          "name": "LEDライト",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_ins02",
+          "name": "チョーク棒",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ins03",
+          "name": "コロコロ棒（延長）",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ins04",
+          "name": "クラックスケール",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ins05",
+          "name": "ヘッドライト",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_ins06",
+          "name": "ヘッドライト予備電池",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ins07",
+          "name": "チョークケース",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ins08",
+          "name": "マーカー",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ins09",
+          "name": "デジカメ・バッテリー",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_ins10",
+          "name": "ローバル",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ins11",
+          "name": "土のう袋",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ins12",
+          "name": "石頭ハンマー",
+          "qty": 1,
+          "needsCharge": false
+        }
+      ]
+    },
+    {
+      "id": "grp_ind_bimcim",
+      "name": "BIMCIM",
+      "type": "industry",
+      "items": [
+        {
+          "id": "itm_bim01",
+          "name": "AR本体",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_bim02",
+          "name": "AR用スマホ",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_bim03",
+          "name": "iPad",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_bim04",
+          "name": "ノートPC・マウス",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_bim05",
+          "name": "モバイルWi-Fiルーター",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_bim06",
+          "name": "レーザー式距離計",
+          "qty": 1,
+          "needsCharge": false
+        }
+      ]
+    },
+    {
+      "id": "grp_ind_exp",
+      "name": "実験",
+      "type": "industry",
+      "items": [
+        {
+          "id": "itm_exp01",
+          "name": "穿孔ドリルセット（ハンマードリル・ハツリ用ピック・穿孔用ドリル各種）",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_exp02",
+          "name": "防塵マスク",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_exp03",
+          "name": "防塵メガネ",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_exp04",
+          "name": "コア抜きセット（コアマシーン・水ポンプ・アンカーボルト・ハンマー・マイナスドライバー・さしがね）",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_exp05",
+          "name": "発電機",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_exp06",
+          "name": "電工ドラム",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_exp07",
+          "name": "コンクリートミキサー",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_exp08",
+          "name": "バケツセット（練り混ぜ用・水用）",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_exp09",
+          "name": "モルタル練り混ぜセット（コテ・洗い用ブラシ・ゴム手袋）",
+          "qty": 1,
+          "needsCharge": false,
+          "options": [
+            "鋼製ブラシ",
+            "普通ブラシ",
+            "両方"
+          ],
+          "selectedOption": "鋼製ブラシ"
+        },
+        {
+          "id": "itm_exp10",
+          "name": "フェノールフタレイン",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_exp11",
+          "name": "フィルターペーパー",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_exp12",
+          "name": "霧吹き",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_exp13",
+          "name": "集塵用ビニール・集塵型枠（ハンガー手作り）",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_exp14",
+          "name": "デジタルノギス",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_exp15",
+          "name": "ローバル・ボカシ剤",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_exp16",
+          "name": "養生テープ",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_exp17",
+          "name": "土のう袋",
+          "qty": 1,
+          "needsCharge": false
+        }
+      ]
+    },
+    {
+      "id": "grp_ind_drone",
+      "name": "ドローン",
+      "type": "industry",
+      "items": [
+        {
+          "id": "itm_drn01",
+          "name": "ドローン機体",
+          "qty": 1,
+          "needsCharge": false,
+          "options": [
+            "Matrice300 RTK",
+            "Matrice210 RTK",
+            "Matrice600 Pro",
+            "Inspire2",
+            "Phantom4 Pro"
+          ],
+          "selectedOption": "Matrice300 RTK"
+        },
+        {
+          "id": "itm_drn02",
+          "name": "カメラ",
+          "qty": 1,
+          "needsCharge": false,
+          "options": [
+            "H20T",
+            "P1",
+            "X5S (25mm)",
+            "X5S (45mm)",
+            "X4S",
+            "X3 (M600用)"
+          ],
+          "selectedOption": "H20T"
+        },
+        {
+          "id": "itm_drn03",
+          "name": "国交省 飛行許可書",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_drn04",
+          "name": "Cendence / 送信機",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_drn05",
+          "name": "CrystalSky",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_drn06",
+          "name": "ドローンバッテリー",
+          "qty": 4,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_drn07",
+          "name": "WB37 バッテリー",
+          "qty": 2,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_drn08",
+          "name": "離着陸マット",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_drn09",
+          "name": "microSD",
+          "qty": 2,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_drn10",
+          "name": "とばーん",
+          "qty": 4,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_drn11",
+          "name": "対空標識（テラドローン）",
+          "qty": 4,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_drn12",
+          "name": "対空標識用三脚",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_drn13",
+          "name": "下げ振り",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_drn14",
+          "name": "バッテリー充電器（3口電源コード・変換タップ）",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_drn15",
+          "name": "サングラス",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_drn16",
+          "name": "iPhone用充電ケーブル",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_drn17",
+          "name": "RTK基地局とバッテリー",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_drn18",
+          "name": "RTK用の三脚",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_drn19",
+          "name": "プロポ用ストラップ",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_drn20",
+          "name": "バッテリーステーション",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_drn21",
+          "name": "レーザーポインター",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_drn22",
+          "name": "レーザー搭載機",
+          "qty": 1,
+          "needsCharge": false,
+          "options": [
+            "使用しない",
+            "TDOT",
+            "yellowScan Vx-20"
+          ],
+          "selectedOption": "使用しない"
+        },
+        {
+          "id": "itm_drn23",
+          "name": "Ys liveStation パソコン",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_drn24",
+          "name": "R10用 整準台と三脚",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_drn25",
+          "name": "飛行範囲システム入力",
+          "qty": 1,
+          "needsCharge": false
+        }
+      ]
+    },
+    {
+      "id": "grp_ind_survey",
+      "name": "測量",
+      "type": "industry",
+      "items": [
+        {
+          "id": "itm_srv01",
+          "name": "Trimble C5",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_srv02",
+          "name": "R10（GPS）",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_srv03",
+          "name": "R10（GPS）用三脚",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv04",
+          "name": "C5三脚",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv05",
+          "name": "レベル",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv06",
+          "name": "レベル用三脚",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv07",
+          "name": "ミニプリズム・ピンポール・石突",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv08",
+          "name": "測量鋲セット（ハンマー、釘）",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv09",
+          "name": "ドリル（コンクリート用）",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_srv10",
+          "name": "スタッフ",
+          "qty": 2,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv11",
+          "name": "1素子プリズム",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv12",
+          "name": "1素子プリズム用三脚",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv13",
+          "name": "さしがね",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv14",
+          "name": "スプレー",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv15",
+          "name": "水糸・墨つぼ・墨つぼ用の水",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv16",
+          "name": "クリアー",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv17",
+          "name": "伸縮ポール",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv18",
+          "name": "整準台",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv19",
+          "name": "墨出しレーザー",
+          "qty": 1,
+          "needsCharge": true,
+          "options": [
+            "赤",
+            "緑",
+            "赤・緑両方"
+          ],
+          "selectedOption": "緑"
+        }
+      ]
+    },
+    {
+      "id": "grp_ind_monorail",
+      "name": "モノレール",
+      "type": "industry",
+      "items": [
+        {
+          "id": "itm_mon01",
+          "name": "モノレール動力車・台車",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_mon02",
+          "name": "レール・支柱・ブラケット部材",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_mon03",
+          "name": "締結ボルト・ナット類",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_mon04",
+          "name": "インパクト",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_mon05",
+          "name": "ソケット・スパナ・モンキーレンチ",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_mon06",
+          "name": "燃料（混合油）・携行缶",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_mon07",
+          "name": "無線機",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_mon08",
+          "name": "安全帯（フルハーネス）",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_mon09",
+          "name": "石頭ハンマー",
+          "qty": 1,
+          "needsCharge": false
+        }
+      ]
+    }
+  ]
+}

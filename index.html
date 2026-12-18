@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-title" content="道具チェックリスト" />
   <meta name="application-name" content="道具チェックリスト" />
+  <meta name="app-version" content="2.1" />
   <meta name="theme-color" content="#1e40af" />
   <script>
     (function () {
@@ -57,6 +58,8 @@
       --success-text: #166534;
       --tag-cond-bg: #e0f2fe;
       --tag-cond-text: #0369a1;
+      --tag-common-bg: #ede9fe;
+      --tag-common-text: #5b21b6;
       --variant-bg: #eff6ff;
       --variant-border: #93c5fd;
       --variant-text: #1e3a8a;
@@ -66,7 +69,7 @@
       --disabled-text: #ffffff;
       --backdrop: rgba(15, 23, 42, 0.5);
       --header-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-      --drag-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+      --drag-over-bg: #dbeafe;
     }
 
     :root[data-theme="dark"] {
@@ -101,6 +104,8 @@
       --success-text: #86efac;
       --tag-cond-bg: rgba(14, 165, 233, 0.2);
       --tag-cond-text: #7dd3fc;
+      --tag-common-bg: rgba(139, 92, 246, 0.22);
+      --tag-common-text: #ddd6fe;
       --variant-bg: rgba(59, 130, 246, 0.16);
       --variant-border: rgba(96, 165, 250, 0.5);
       --variant-text: #bfdbfe;
@@ -110,7 +115,7 @@
       --disabled-text: #cbd5e1;
       --backdrop: rgba(2, 6, 23, 0.72);
       --header-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-      --drag-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      --drag-over-bg: rgba(59, 130, 246, 0.28);
     }
 
     * {
@@ -169,6 +174,18 @@
       text-overflow: ellipsis;
     }
 
+    .ver-pill {
+      font-size: 0.65rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      padding: 1px 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+    }
+
     .header-actions {
       display: flex;
       gap: 6px;
@@ -197,43 +214,24 @@
       padding: 0;
     }
 
-    .bulb-icon {
-      display: block;
-    }
-
+    .bulb-icon { display: block; }
     .bulb-glass {
       fill: #fde047;
       stroke: #fef9c3;
       transition: fill 0.15s ease, stroke 0.15s ease;
     }
-
     :root[data-theme="dark"] .bulb-glass {
       fill: none;
       stroke: #cbd5e1;
     }
 
-    @media (max-width: 400px) {
-      header {
-        padding: 9px 10px;
-        gap: 6px;
-      }
-      .app-logo {
-        width: 26px;
-        height: 26px;
-        border-radius: 6px;
-      }
-      header h1 {
-        font-size: 0.92rem;
-      }
-      .header-btn {
-        font-size: 0.74rem;
-        padding: 5px 8px;
-        height: 30px;
-      }
-      .theme-btn {
-        width: 30px;
-        padding: 0;
-      }
+    @media (max-width: 420px) {
+      header { padding: 9px 10px; gap: 6px; }
+      .app-logo { width: 26px; height: 26px; border-radius: 6px; }
+      header h1 { font-size: 0.9rem; }
+      .ver-pill { font-size: 0.6rem; padding: 1px 5px; }
+      .header-btn { font-size: 0.74rem; padding: 5px 8px; height: 30px; }
+      .theme-btn { width: 30px; padding: 0; }
     }
 
     .container {
@@ -259,6 +257,12 @@
       margin-bottom: 14px;
     }
 
+    .common-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     .common-main-row {
       display: flex;
       align-items: center;
@@ -279,6 +283,13 @@
       width: 20px;
       height: 20px;
       accent-color: var(--primary-btn-bg);
+    }
+
+    .common-count {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
     }
 
     .cond-label {
@@ -339,7 +350,6 @@
       min-height: 60px;
       gap: 2px;
       color: var(--text);
-      word-break: break-word;
     }
 
     .industry-card .sub-count {
@@ -407,15 +417,10 @@
     }
 
     @media (max-width: 480px) {
-      .job-meta-grid {
-        grid-template-columns: 1fr;
-      }
+      .job-meta-grid { grid-template-columns: 1fr; }
     }
 
-    .meta-field {
-      min-width: 0;
-    }
-
+    .meta-field { min-width: 0; }
     .meta-field label {
       display: block;
       font-size: 0.74rem;
@@ -500,6 +505,11 @@
       color: var(--tag-cond-text);
     }
 
+    .tag.common {
+      background: var(--tag-common-bg);
+      color: var(--tag-common-text);
+    }
+
     .progress-row {
       display: flex;
       justify-content: space-between;
@@ -580,6 +590,7 @@
       display: flex;
       gap: 6px;
       margin-bottom: 10px;
+      flex-wrap: nowrap;
     }
 
     .add-bar input[type="text"] {
@@ -605,11 +616,11 @@
     }
 
     .add-bar select {
-      padding: 10px 8px;
+      padding: 9px 6px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 0.84rem;
-      font-weight: 700;
+      font-size: 0.82rem;
+      font-weight: 600;
       background: var(--input-bg);
       color: var(--text);
       flex-shrink: 0;
@@ -628,19 +639,11 @@
       flex-shrink: 0;
     }
 
-    @media (max-width: 480px) {
-      .group-add-bar {
-        flex-wrap: wrap;
-      }
-      .group-add-bar input[type="text"] {
-        flex: 1 1 100%;
-      }
-      .group-add-bar select {
-        flex: 1;
-      }
-      .group-add-bar button {
-        padding: 10px 16px;
-      }
+    @media (max-width: 440px) {
+      .add-bar.group-add-bar { flex-wrap: wrap; }
+      .add-bar.group-add-bar input[type="text"] { flex: 1 1 100%; }
+      .add-bar.group-add-bar select { flex: 1; }
+      .add-bar.group-add-bar button { height: 38px; }
     }
 
     input::placeholder {
@@ -664,9 +667,7 @@
       touch-action: pan-y;
     }
 
-    .swipe-row:last-child {
-      border-bottom: none;
-    }
+    .swipe-row:last-child { border-bottom: none; }
 
     .swipe-actions {
       position: absolute;
@@ -690,13 +691,8 @@
       justify-content: center;
     }
 
-    .action-edit {
-      background: var(--edit);
-    }
-
-    .action-delete {
-      background: var(--delete);
-    }
+    .action-edit { background: var(--edit); }
+    .action-delete { background: var(--delete); }
 
     .swipe-content {
       position: relative;
@@ -710,9 +706,7 @@
       user-select: none;
     }
 
-    .swipe-content.dragging {
-      transition: none;
-    }
+    .swipe-content.dragging { transition: none; }
 
     .swipe-content input[type="checkbox"] {
       width: 22px;
@@ -750,7 +744,6 @@
       color: var(--muted);
     }
 
-    /* Selectable Model / Variant Dropdown on Checklist Row */
     .variant-select {
       margin-top: 5px;
       width: 100%;
@@ -765,7 +758,6 @@
       cursor: pointer;
     }
 
-    /* 2-Stage Charge Badge Button */
     .charge-btn {
       border: 1.5px solid var(--charge-border);
       background: var(--charge-bg);
@@ -815,30 +807,29 @@
     }
 
     /* Master Management View */
-    .master-subnav {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .master-mode-switch {
+      display: flex;
       gap: 6px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
       padding: 4px;
+      border-radius: 10px;
       margin-bottom: 12px;
     }
 
-    .master-subnav-btn {
-      background: transparent;
+    .master-mode-btn {
+      flex: 1;
       border: none;
+      background: transparent;
       color: var(--muted);
       font-size: 0.84rem;
       font-weight: 700;
       padding: 8px 10px;
       border-radius: 7px;
       cursor: pointer;
-      transition: all 0.12s ease;
     }
 
-    .master-subnav-btn.active {
+    .master-mode-btn.active {
       background: var(--primary-btn-bg);
       color: #fff;
     }
@@ -848,8 +839,7 @@
       overflow-x: auto;
       gap: 6px;
       padding-bottom: 8px;
-      margin-bottom: 10px;
-      -webkit-overflow-scrolling: touch;
+      margin-bottom: 12px;
     }
 
     .master-tab {
@@ -862,19 +852,12 @@
       font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .master-tab.cond-tab {
-      border-color: var(--tag-cond-text);
-      border-style: dashed;
     }
 
     .master-tab.active {
       background: var(--primary-btn-bg);
       color: #fff;
       border-color: var(--primary-btn-bg);
-      border-style: solid;
     }
 
     .master-card {
@@ -885,154 +868,80 @@
       margin-bottom: 12px;
     }
 
-    .master-card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed var(--border);
-      flex-wrap: wrap;
-    }
-
-    .master-card-title {
-      font-size: 0.9rem;
-      font-weight: 700;
-      min-width: 0;
-      word-break: break-word;
-    }
-
-    .master-note {
+    .reorder-hint {
       font-size: 0.72rem;
       color: var(--muted);
-      margin: 0 0 8px;
-    }
-
-    .reorder-list {
-      position: relative;
+      margin: 0 0 6px;
     }
 
     .master-item-row {
       display: flex;
-      align-items: stretch;
-      padding: 9px 4px 9px 0;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 4px;
       border-bottom: 1px solid var(--border);
       gap: 6px;
       background: var(--card);
-      position: relative;
-      transition: box-shadow 0.12s ease, opacity 0.12s ease;
+      border-radius: 6px;
+      transition: background-color 0.1s ease, opacity 0.1s ease;
     }
 
-    .master-item-row:last-child {
-      border-bottom: none;
+    .master-item-row:last-child { border-bottom: none; }
+
+    .master-item-row.dragging-item {
+      opacity: 0.45;
+      background: var(--surface-subtle);
     }
 
-    .master-item-row.is-dragging {
-      z-index: 20;
-      box-shadow: var(--drag-shadow);
-      border: 1.5px solid var(--primary);
-      border-radius: 8px;
-      opacity: 0.95;
-      background: var(--surface-elevated);
-    }
-
-    .master-item-row.drop-before::before,
-    .master-item-row.drop-after::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: var(--primary);
-      border-radius: 2px;
-      z-index: 15;
-      pointer-events: none;
-    }
-
-    .master-item-row.drop-before::before {
-      top: -2px;
-    }
-
-    .master-item-row.drop-after::after {
-      bottom: -2px;
+    .master-item-row.drag-over-item {
+      background: var(--drag-over-bg);
+      outline: 2px dashed var(--primary);
+      outline-offset: -2px;
     }
 
     .drag-handle {
-      width: 28px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      cursor: grab;
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
-      border-radius: 6px;
+      cursor: grab;
+      color: var(--muted);
       font-size: 1rem;
       line-height: 1;
+      padding: 6px 4px;
+      border-radius: 5px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .drag-handle:active {
       cursor: grabbing;
-      background: var(--primary-light);
+      background: var(--surface-subtle);
       color: var(--primary);
     }
 
-    .drag-handle.disabled {
-      cursor: default;
-      opacity: 0.25;
-      touch-action: auto;
-    }
-
-    .row-body {
-      flex: 1;
-      min-width: 0;
+    .move-btns {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .row-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .row-title {
-      font-weight: 600;
-      font-size: 0.9rem;
-      word-break: break-word;
-    }
-
-    .row-meta {
-      font-size: 0.74rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .row-controls {
-      display: flex;
-      align-items: center;
-      gap: 4px;
+      flex-direction: column;
+      gap: 2px;
       flex-shrink: 0;
     }
 
     .move-btn {
-      background: var(--surface-subtle);
       border: 1px solid var(--border);
+      background: var(--surface-subtle);
       color: var(--text);
-      border-radius: 6px;
-      width: 30px;
-      height: 30px;
-      font-size: 0.86rem;
-      font-weight: 700;
+      border-radius: 4px;
+      width: 24px;
+      height: 18px;
+      padding: 0;
+      font-size: 0.65rem;
+      line-height: 1;
       cursor: pointer;
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0;
     }
 
     .move-btn:disabled {
@@ -1040,58 +949,10 @@
       cursor: not-allowed;
     }
 
-    .row-btn-sm {
-      padding: 5px 9px;
-      font-size: 0.78rem;
-      height: 30px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      white-space: nowrap;
-    }
-
-    @media (max-width: 520px) {
-      .row-body {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 6px;
-      }
-      .row-controls {
-        justify-content: flex-end;
-      }
-    }
-
-    .group-section-heading {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin: 0 0 6px;
+    .row-actions {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .group-type-pill {
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 4px;
-      margin-left: 5px;
-      background: var(--primary-light);
-      color: var(--primary);
-      vertical-align: middle;
-    }
-
-    .group-type-pill.cond {
-      background: var(--tag-cond-bg);
-      color: var(--tag-cond-text);
-    }
-
-    .group-type-pill.common {
-      background: var(--pill-bg);
-      color: var(--muted);
-      border: 1px solid var(--border);
+      gap: 5px;
+      flex-shrink: 0;
     }
 
     .badge-mini {
@@ -1101,6 +962,7 @@
       border-radius: 4px;
       font-weight: 700;
       margin-left: 4px;
+      vertical-align: middle;
     }
 
     .badge-charge {
@@ -1113,6 +975,21 @@
       color: var(--badge-opt-text);
     }
 
+    .badge-type-common {
+      background: var(--tag-common-bg);
+      color: var(--tag-common-text);
+    }
+
+    .badge-type-condition {
+      background: var(--tag-cond-bg);
+      color: var(--tag-cond-text);
+    }
+
+    .badge-type-industry {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
     .io-box {
       background: var(--card);
       border: 1px solid var(--border);
@@ -1121,11 +998,21 @@
       margin-top: 16px;
     }
 
+    .io-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 4px;
+      padding: 5px 8px;
+      background: var(--surface-subtle);
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
     .io-buttons {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .secondary-btn {
@@ -1162,9 +1049,7 @@
       z-index: 50;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
       background: var(--surface-elevated);
@@ -1183,10 +1068,7 @@
       font-size: 1.05rem;
     }
 
-    .field-group {
-      margin-bottom: 11px;
-    }
-
+    .field-group { margin-bottom: 11px; }
     .field-group label {
       display: block;
       font-size: 0.78rem;
@@ -1205,12 +1087,6 @@
       font-size: 0.95rem;
       background: var(--input-bg);
       color: var(--text);
-    }
-
-    .field-note {
-      font-size: 0.73rem;
-      color: var(--muted);
-      margin-top: 4px;
     }
 
     .checkbox-inline {
@@ -1251,14 +1127,10 @@
       border-color: var(--primary-btn-bg);
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
     /* Dedicated A4 Print Sheet (hidden on screen) */
-    #printSheet {
-      display: none;
-    }
+    #printSheet { display: none; }
 
     @page {
       size: A4 portrait;
@@ -1271,13 +1143,8 @@
     }
 
     @media print {
-      :root,
-      :root[data-theme="dark"] {
-        color-scheme: light !important;
-      }
-
-      html,
-      body {
+      :root, :root[data-theme="dark"] { color-scheme: light !important; }
+      html, body {
         background: #fff !important;
         color: #000 !important;
         margin: 0 !important;
@@ -1288,31 +1155,19 @@
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-
-      header,
-      main,
-      .sticky-footer,
-      .modal-backdrop {
-        display: none !important;
-      }
-
+      header, main, .sticky-footer, .modal-backdrop { display: none !important; }
       #printSheet {
         display: block !important;
         width: 100%;
         color: #000;
         background: #fff;
       }
-
       .print-table {
         width: 100%;
         border-collapse: collapse;
         table-layout: fixed;
       }
-
-      .print-table thead {
-        display: table-header-group;
-      }
-
+      .print-table thead { display: table-header-group; }
       .print-header-cell {
         border: none !important;
         padding: 0 0 4pt 0 !important;
@@ -1320,109 +1175,105 @@
         font-weight: normal;
         background: #fff !important;
       }
-
       .print-title-row {
         display: flex;
-        justify-content: space-between;
         align-items: baseline;
-        margin-bottom: 3pt;
+        gap: 8pt;
+        margin-bottom: 2.5pt;
         border-bottom: 1.2pt solid #000;
         padding-bottom: 2pt;
       }
-
       .print-doc-title {
-        font-size: 12pt;
+        font-size: 11.5pt;
         font-weight: 700;
-        letter-spacing: 0.04em;
-      }
-
-      .print-meta-right {
-        font-size: 7.3pt;
-        color: #222;
-        font-weight: 400;
-      }
-
-      .print-project-box {
-        border: 1.4pt solid #000;
-        padding: 3.5pt 6pt;
-        margin-bottom: 3pt;
-        display: flex;
-        align-items: baseline;
-        gap: 6pt;
-        min-height: 19pt;
-        background: #fff;
-      }
-
-      .print-project-label {
-        font-size: 8.5pt;
-        font-weight: 700;
+        letter-spacing: 0.03em;
         white-space: nowrap;
         flex-shrink: 0;
       }
-
-      .print-project-value {
-        font-size: 10.5pt;
-        font-weight: 700;
-        word-break: break-word;
+      .print-project-inline {
         flex: 1;
+        min-width: 0;
+        font-weight: 700;
+        line-height: 1.15;
+        word-break: break-word;
+        overflow-wrap: anywhere;
       }
-
+      .print-meta-right {
+        font-size: 6.9pt;
+        color: #222;
+        font-weight: 400;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
       .print-submeta-row {
         display: flex;
+        align-items: baseline;
         justify-content: space-between;
-        align-items: center;
         gap: 8pt;
-        font-size: 8pt;
+        font-size: 7.4pt;
         margin-bottom: 2.5pt;
         padding: 0 1pt;
       }
-
-      .print-scope-row {
-        font-size: 7.3pt;
+      .print-submeta-left {
+        display: flex;
+        align-items: baseline;
+        gap: 8pt;
+        flex: 1;
+        min-width: 0;
+      }
+      .print-date-inline { white-space: nowrap; flex-shrink: 0; }
+      .print-scope-inline {
+        font-size: 7.1pt;
         color: #222;
-        padding: 0 1pt 2pt;
         word-break: break-word;
+        min-width: 0;
       }
-
-      .print-filter-note {
-        font-weight: 700;
-        color: #000;
+      .print-submeta-right {
+        white-space: nowrap;
+        flex-shrink: 0;
+        font-size: 7.3pt;
       }
-
+      .print-checker-space { display: inline-block; width: 30mm; }
+      .print-filter-note { font-weight: 700; color: #000; }
       .print-col-head th {
         background: #e5e7eb !important;
         color: #000 !important;
         border: 0.8pt solid #000;
-        padding: 3pt 3.5pt;
-        font-size: 7.8pt;
+        padding: 2.5pt 1.5pt;
+        font-size: 7.4pt;
         font-weight: 700;
         text-align: center;
+        white-space: nowrap;
       }
-
-      .col-check { width: 11mm; }
-      .col-name { width: auto; text-align: left !important; }
-      .col-src { width: 29mm; }
-      .col-qty { width: 13mm; }
-      .col-charge { width: 15mm; }
-      /* 備考欄: 30mm × 1.2 = 36mm（増加分6mmはwidth:autoの道具名から縮小: 92mm → 86mm） */
-      .col-note { width: 36mm; }
-
+      col.col-check { width: 7.5mm; }
+      col.col-name { width: auto; }
+      col.col-src { width: 22mm; }
+      col.col-qty { width: 7.5mm; }
+      col.col-charge { width: 10mm; }
+      col.col-note { width: 48mm; }
+      th.col-check, th.col-qty, th.col-charge {
+        padding-left: 0.8pt;
+        padding-right: 0.8pt;
+      }
+      th.col-name {
+        text-align: left !important;
+        padding-left: 3.5pt !important;
+      }
       .print-table tbody tr {
         break-inside: avoid;
         page-break-inside: avoid;
       }
-
       .print-table tbody td {
         border: 0.6pt solid #000;
         padding: 3.5pt 4pt;
         vertical-align: middle;
         word-break: break-word;
       }
-
       .print-cell-center {
         text-align: center;
+        padding-left: 0.8pt !important;
+        padding-right: 0.8pt !important;
       }
-
       .print-checkbox {
         display: inline-block;
         width: 10pt;
@@ -1434,13 +1285,11 @@
         font-weight: 700;
         vertical-align: middle;
       }
-
       .print-item-name {
         font-size: 8.6pt;
         font-weight: 600;
         line-height: 1.25;
       }
-
       .print-item-option {
         display: inline-block;
         margin-top: 1.5pt;
@@ -1449,25 +1298,21 @@
         font-size: 7.4pt;
         font-weight: 700;
       }
-
-      .print-src-cell {
-        font-size: 6.9pt;
-        line-height: 1.2;
-        color: #111;
-      }
-
+      .print-src-cell { font-size: 6.9pt; line-height: 1.2; color: #111; }
       .print-qty-cell {
         text-align: center;
         font-size: 8.8pt;
         font-weight: 700;
+        padding-left: 0.8pt !important;
+        padding-right: 0.8pt !important;
       }
-
       .print-charge-cell {
         text-align: center;
         font-size: 7.2pt;
         white-space: nowrap;
+        padding-left: 0.8pt !important;
+        padding-right: 0.8pt !important;
       }
-
       .print-charge-box {
         display: inline-block;
         width: 8pt;
@@ -1478,20 +1323,15 @@
         font-size: 7pt;
         font-weight: 700;
         vertical-align: middle;
-        margin-right: 1.5pt;
+        margin-right: 1pt;
       }
-
-      .print-dash {
-        color: #666;
-      }
-
+      .print-dash { color: #666; }
       .print-empty-row td {
         text-align: center;
         padding: 16pt 6pt;
         font-size: 9pt;
         color: #333;
       }
-
       .print-footer-memo {
         margin-top: 7pt;
         border: 0.8pt solid #000;
@@ -1500,18 +1340,8 @@
         break-inside: avoid;
         page-break-inside: avoid;
       }
-
-      .print-memo-title {
-        font-size: 7.8pt;
-        font-weight: 700;
-        margin-bottom: 2pt;
-      }
-
-      .print-memo-note {
-        margin-top: 3pt;
-        font-size: 7pt;
-        color: #333;
-      }
+      .print-memo-title { font-size: 7.8pt; font-weight: 700; margin-bottom: 2pt; }
+      .print-memo-note { margin-top: 3pt; font-size: 7pt; color: #333; }
     }
   </style>
 </head>
@@ -1521,6 +1351,7 @@
   <div class="header-brand">
     <img src="data:image/png;base64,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" alt="" class="app-logo" width="30" height="30" />
     <h1>道具チェックリスト</h1>
+    <span class="ver-pill" id="appVersionBadge">v2.1</span>
   </div>
   <div class="header-actions">
     <button id="themeToggleBtn" class="header-btn theme-btn" type="button" aria-label="ダークモードに切替" aria-pressed="false" title="ダークモードに切替">
@@ -1535,14 +1366,9 @@
 
 <!-- Step 1: Industry & Condition Selection -->
 <main id="selectView" class="container">
-  <div class="common-panel">
-    <div class="common-main-row">
-      <label>
-        <input type="checkbox" id="includeCommonChk" checked />
-        <span id="includeCommonLabel">「共通（必須）」の基本装備を含める</span>
-      </label>
-    </div>
-    <div class="cond-label">条件付き装備（必要な現場のみON）</div>
+  <div id="commonPanel" class="common-panel">
+    <div id="commonList" class="common-list"></div>
+    <div id="condLabel" class="cond-label">条件付き装備（必要な現場のみON）</div>
     <div id="condChips" class="cond-chips"></div>
   </div>
 
@@ -1603,74 +1429,50 @@
 
 <!-- Step 3: Master Data Editor View -->
 <main id="masterView" class="container hidden">
-  <p class="section-title">マスタ編集（永続保存・順序保持）</p>
+  <p class="section-title">業種・条件ごとの標準マスタ編集（永続保存／順序保持）</p>
 
-  <div class="master-subnav" role="tablist">
-    <button id="subnavItemsBtn" class="master-subnav-btn active" type="button" role="tab" aria-selected="true">道具の編集・並替</button>
-    <button id="subnavGroupsBtn" class="master-subnav-btn" type="button" role="tab" aria-selected="false">業種・工種・条件の管理</button>
+  <div class="master-mode-switch">
+    <button id="modeItemsBtn" class="master-mode-btn active" type="button">道具編集</button>
+    <button id="modeGroupsBtn" class="master-mode-btn" type="button">区分管理</button>
   </div>
 
-  <!-- Sub-view A: Tools Editing & Reordering -->
-  <div id="masterItemsPane">
+  <!-- Sub-mode: Item Editor -->
+  <section id="masterItemsSection">
     <div id="masterTabs" class="master-tabs"></div>
-
     <div class="master-card">
-      <div class="master-card-head">
-        <span id="activeGroupTitle" class="master-card-title"></span>
-        <button id="renameActiveGroupBtn" class="secondary-btn row-btn-sm" type="button">区分名を編集</button>
-      </div>
-      <div class="add-bar" style="margin-bottom: 6px;">
+      <div class="add-bar" style="margin-bottom: 8px;">
         <input id="masterNewName" type="text" placeholder="マスタに道具を追加..." />
         <input id="masterNewQty" type="number" min="1" value="1" placeholder="数" />
         <button id="masterAddBtn" type="button">登録</button>
       </div>
-      <p class="master-note">※左端の「⋮⋮」ドラッグまたは「↑」「↓」で表示順を変更できます（リスト作成時の並び順・印刷順に反映）。</p>
-      <div id="masterItemList" class="reorder-list"></div>
+      <p class="reorder-hint">※「⋮⋮」をドラッグ または ↑↓ で並び替え（リスト出力順にも反映）</p>
+      <div id="masterItemList"></div>
     </div>
-  </div>
+  </section>
 
-  <!-- Sub-view B: Groups (Industries / Conditions / Common) Management -->
-  <div id="masterGroupsPane" class="hidden">
+  <!-- Sub-mode: Group Manager -->
+  <section id="masterGroupsSection" class="hidden">
     <div class="master-card">
-      <div class="group-section-heading">新しい業種・工種・条件を追加</div>
-      <div class="add-bar group-add-bar" style="margin-bottom: 4px;">
-        <input id="newGroupNameInput" type="text" placeholder="例：橋梁点検、夜間作業..." />
-        <select id="newGroupTypeSelect" aria-label="区分種別">
+      <div class="add-bar group-add-bar" style="margin-bottom: 8px;">
+        <input id="groupNewName" type="text" placeholder="新しい区分名（例：夜間作業）..." />
+        <select id="groupNewType" aria-label="区分種別">
           <option value="industry">業種・工種</option>
-          <option value="condition">条件付き装備</option>
+          <option value="condition">条件付き</option>
+          <option value="common">共通（必須）</option>
         </select>
-        <button id="addGroupBtn" type="button">追加</button>
+        <button id="groupAddBtn" type="button">区分追加</button>
       </div>
-      <p class="master-note" style="margin-bottom:0;">※並び順は業種選択画面・マスタタブ・リスト生成時の結合順にそのまま反映されます。</p>
+      <p class="reorder-hint">※「⋮⋮」をドラッグ または ↑↓ で区分の並び順を変更</p>
+      <div id="masterGroupList"></div>
     </div>
-
-    <div class="master-card">
-      <div class="group-section-heading">基本装備（共通）</div>
-      <div id="commonGroupList" class="reorder-list"></div>
-    </div>
-
-    <div class="master-card">
-      <div class="group-section-heading">
-        <span>条件付き装備</span>
-        <span id="condGroupCount" style="font-weight:500;"></span>
-      </div>
-      <div id="condGroupList" class="reorder-list"></div>
-    </div>
-
-    <div class="master-card">
-      <div class="group-section-heading">
-        <span>業種・工種</span>
-        <span id="indGroupCount" style="font-weight:500;"></span>
-      </div>
-      <div id="indGroupList" class="reorder-list"></div>
-    </div>
-  </div>
+  </section>
 
   <div class="io-box">
-    <div style="font-weight:700;font-size:0.9rem;">マスタデータの共有・バックアップ（v2形式）</div>
+    <div style="font-weight:700;font-size:0.9rem;">マスタデータの共有・バックアップ</div>
     <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">
-      業種・工種・条件・表示順を含めたJSONファイル（schemaVersion: 2）を書き出し・読み込みできます。旧形式JSON（v1）の読み込みにも自動変換で対応しています。
+      JSONファイルで書き出して他の端末やメンバーに共有できます（v2形式出力／v1・v2両形式読み込み対応）。
     </div>
+    <div id="ioMetaInfo" class="io-meta"></div>
     <div class="io-buttons">
       <button id="exportJsonBtn" class="secondary-btn" type="button">JSON書き出し</button>
       <button id="importJsonBtn" class="secondary-btn" type="button">JSON読み込み</button>
@@ -1680,7 +1482,7 @@
   </div>
 </main>
 
-<!-- Dedicated Print Container (A4 Portrait, multi-page repeating header) -->
+<!-- Dedicated Print Container -->
 <section id="printSheet" aria-hidden="true"></section>
 
 <!-- Item Edit Modal -->
@@ -1694,6 +1496,10 @@
     <div class="field-group">
       <label for="editQtyInput">数量</label>
       <input id="editQtyInput" type="number" min="1" value="1" />
+    </div>
+    <div class="field-group hidden" id="editGroupMoveWrap">
+      <label for="editGroupSelect">所属区分（移動）</label>
+      <select id="editGroupSelect"></select>
     </div>
     <div class="field-group">
       <label for="editOptionsInput">機種・レンズ等の選択肢（カンマ区切り・任意）</label>
@@ -1715,1212 +1521,1285 @@
 <!-- Group Edit Modal -->
 <div id="groupModal" class="modal-backdrop">
   <div class="modal">
-    <h2>業種・工種・条件を編集</h2>
+    <h2>区分を編集</h2>
     <div class="field-group">
-      <label for="editGroupNameInput">区分名</label>
-      <input id="editGroupNameInput" type="text" />
+      <label for="groupEditNameInput">区分名</label>
+      <input id="groupEditNameInput" type="text" />
     </div>
     <div class="field-group">
-      <label for="editGroupTypeSelect">種別</label>
-      <select id="editGroupTypeSelect">
+      <label for="groupEditTypeSelect">区分種別</label>
+      <select id="groupEditTypeSelect">
+        <option value="common">共通（必須）</option>
+        <option value="condition">条件付き</option>
         <option value="industry">業種・工種</option>
-        <option value="condition">条件付き装備</option>
       </select>
-      <div id="editGroupTypeNote" class="field-note hidden">※基本装備（共通）は種別の変更・削除はできません。</div>
     </div>
     <div class="modal-actions">
-      <button id="cancelGroupBtn" type="button">キャンセル</button>
-      <button id="saveGroupBtn" class="save-btn" type="button">保存</button>
+      <button id="cancelGroupEditBtn" type="button">キャンセル</button>
+      <button id="saveGroupEditBtn" class="save-btn" type="button">保存</button>
     </div>
   </div>
 </div>
 
 <script>
-  // 新マスタスキーマ v2（配列で表示順を完全保持・ID管理・業種/条件/共通を統合管理）
+  const APP_VERSION = "2.1";
   const SCHEMA_VERSION = 2;
-  const DEFAULT_MASTER = {
-    "schemaVersion": 2,
-    "updatedAt": "2026-12-18T10:42:00+09:00",
-    "groups": [
-      {
-        "id": "grp_common",
-        "name": "共通（必須）",
-        "type": "common",
-        "items": [
-          {
-            "id": "itm_c01",
-            "name": "ヘルメット",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_c02",
-            "name": "反射ベスト",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_c03",
-            "name": "コンベックス",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_c04",
-            "name": "脚立",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_c05",
-            "name": "安全帯（フルハーネス）",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_c06",
-            "name": "野帳・裏紙等",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_c07",
-            "name": "計算機",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_c08",
-            "name": "資料一式",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_c09",
-            "name": "マーカー",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_c10",
-            "name": "黒板・KYボード",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_c11",
-            "name": "デジカメ",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_c12",
-            "name": "無線機",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_c13",
-            "name": "巻き尺",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_c14",
-            "name": "ガムテープ",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_c15",
-            "name": "電池（単3・単4各種）",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_c16",
-            "name": "ロープ",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_c17",
-            "name": "iPad",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_c18",
-            "name": "名刺",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_c19",
-            "name": "インパクト",
-            "qty": 1,
-            "needsCharge": true
-          }
-        ]
-      },
-      {
-        "id": "grp_cond_water",
-        "name": "水上・河川",
-        "type": "condition",
-        "items": [
-          {
-            "id": "itm_cw01",
-            "name": "ライフジャケット",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_cw02",
-            "name": "水中ライト（計4台あり）",
-            "qty": 1,
-            "needsCharge": true
-          }
-        ]
-      },
-      {
-        "id": "grp_cond_rain",
-        "name": "雨天・ぬかるみ",
-        "type": "condition",
-        "items": [
-          {
-            "id": "itm_cr01",
-            "name": "カッパ",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_cr02",
-            "name": "雨靴",
-            "qty": 1,
-            "needsCharge": false
-          }
-        ]
-      },
-      {
-        "id": "grp_cond_highway",
-        "name": "高速・特殊施設",
-        "type": "condition",
-        "items": [
-          {
-            "id": "itm_ch01",
-            "name": "ETCカード",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_ch02",
-            "name": "ゲート通行証（車、個人）",
-            "qty": 1,
-            "needsCharge": false
-          }
-        ]
-      },
-      {
-        "id": "grp_ind_ict",
-        "name": "ICT出来形計測",
-        "type": "industry",
-        "items": [
-          {
-            "id": "itm_ict01",
-            "name": "SX10",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_ict02",
-            "name": "タフパッド",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_ict03",
-            "name": "バッテリー",
-            "qty": 2,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_ict04",
-            "name": "ミニプリズム・ピンポール・石突",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_ict05",
-            "name": "三脚",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_ict06",
-            "name": "1素子プリズム",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_ict07",
-            "name": "1素子プリズム用三脚",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_ict08",
-            "name": "Stencil（手持棒・バッテリー）",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_ict09",
-            "name": "X7",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_ict10",
-            "name": "X7用タブレット",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_ict11",
-            "name": "X7用三脚",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_ict12",
-            "name": "X7用ターゲット",
-            "qty": 1,
-            "needsCharge": false
-          }
-        ]
-      },
-      {
-        "id": "grp_ind_survey_res",
-        "name": "調査",
-        "type": "industry",
-        "items": [
-          {
-            "id": "itm_res01",
-            "name": "SONY α7R",
-            "qty": 1,
-            "needsCharge": true,
-            "options": [
-              "R2",
-              "R4",
-              "R2 + R4（2台）"
-            ],
-            "selectedOption": "R4"
-          },
-          {
-            "id": "itm_res02",
-            "name": "カメラレンズ",
-            "qty": 1,
-            "needsCharge": false,
-            "options": [
-              "20mm",
-              "28mm",
-              "70-100mm",
-              "85mm",
-              "100-400mm",
-              "複数持参"
-            ],
-            "selectedOption": "28mm"
-          },
-          {
-            "id": "itm_res03",
-            "name": "SDカード",
-            "qty": 2,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_res04",
-            "name": "三脚",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_res05",
-            "name": "ビデオカメラ",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_res06",
-            "name": "バッテリー",
-            "qty": 2,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_res07",
-            "name": "レーザー式距離計",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_res08",
-            "name": "DJI Pocket 2",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_res09",
-            "name": "モバイルバッテリー",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_res10",
-            "name": "USB-C ケーブル",
-            "qty": 1,
-            "needsCharge": false,
-            "options": [
-              "ロング",
-              "ショート",
-              "ロング・ショート両方"
-            ],
-            "selectedOption": "ロング・ショート両方"
-          },
-          {
-            "id": "itm_res11",
-            "name": "一脚",
-            "qty": 1,
-            "needsCharge": false,
-            "options": [
-              "ポール",
-              "ショート",
-              "幌延用"
-            ],
-            "selectedOption": "ポール"
-          },
-          {
-            "id": "itm_res12",
-            "name": "INSTA360 X4",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_res13",
-            "name": "INSTA360 水中ケース",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_res14",
-            "name": "INSTA360用 吊るし機材",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_res15",
-            "name": "充電式地上ライト（計8台あり）",
-            "qty": 1,
-            "needsCharge": true
-          }
-        ]
-      },
-      {
-        "id": "grp_ind_gs8000",
-        "name": "GS8000",
-        "type": "industry",
-        "items": [
-          {
-            "id": "itm_gs01",
-            "name": "GS8000本体（地中レーダ）",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_gs02",
-            "name": "iPad",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_gs03",
-            "name": "バッテリー・充電器",
-            "qty": 2,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_gs04",
-            "name": "チョーク",
-            "qty": 1,
-            "needsCharge": false,
-            "options": [
-              "赤",
-              "白",
-              "赤・白"
-            ],
-            "selectedOption": "赤・白"
-          },
-          {
-            "id": "itm_gs05",
-            "name": "マーキングスプレー",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_gs06",
-            "name": "コンベックス",
-            "qty": 1,
-            "needsCharge": false
-          }
-        ]
-      },
-      {
-        "id": "grp_ind_ndt",
-        "name": "非破壊検査",
-        "type": "industry",
-        "items": [
-          {
-            "id": "itm_ndt01",
-            "name": "おんどりくん（温度計）",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_ndt02",
-            "name": "プロフォメーター（上部工用）",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_ndt03",
-            "name": "ロッド（1m）",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_ndt04",
-            "name": "チョーク",
-            "qty": 1,
-            "needsCharge": false,
-            "options": [
-              "赤",
-              "白",
-              "赤・白"
-            ],
-            "selectedOption": "赤・白"
-          },
-          {
-            "id": "itm_ndt05",
-            "name": "ストラクチャースキャン（下部工用）",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_ndt06",
-            "name": "さしがね",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_ndt07",
-            "name": "コンベックス",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_ndt08",
-            "name": "赤外線カメラ（FLIR）",
-            "qty": 1,
-            "needsCharge": true
-          }
-        ]
-      },
-      {
-        "id": "grp_ind_inspection",
-        "name": "点検業務",
-        "type": "industry",
-        "items": [
-          {
-            "id": "itm_ins01",
-            "name": "LEDライト",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_ins02",
-            "name": "チョーク棒",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_ins03",
-            "name": "コロコロ棒（延長）",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_ins04",
-            "name": "クラックスケール",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_ins05",
-            "name": "ヘッドライト",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_ins06",
-            "name": "ヘッドライト予備電池",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_ins07",
-            "name": "チョークケース",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_ins08",
-            "name": "マーカー",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_ins09",
-            "name": "デジカメ・バッテリー",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_ins10",
-            "name": "ローバル",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_ins11",
-            "name": "土のう袋",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_ins12",
-            "name": "石頭ハンマー",
-            "qty": 1,
-            "needsCharge": false
-          }
-        ]
-      },
-      {
-        "id": "grp_ind_bimcim",
-        "name": "BIMCIM",
-        "type": "industry",
-        "items": [
-          {
-            "id": "itm_bim01",
-            "name": "AR本体",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_bim02",
-            "name": "AR用スマホ",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_bim03",
-            "name": "iPad",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_bim04",
-            "name": "ノートPC・マウス",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_bim05",
-            "name": "モバイルWi-Fiルーター",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_bim06",
-            "name": "レーザー式距離計",
-            "qty": 1,
-            "needsCharge": false
-          }
-        ]
-      },
-      {
-        "id": "grp_ind_exp",
-        "name": "実験",
-        "type": "industry",
-        "items": [
-          {
-            "id": "itm_exp01",
-            "name": "穿孔ドリルセット（ハンマードリル・ハツリ用ピック・穿孔用ドリル各種）",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_exp02",
-            "name": "防塵マスク",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_exp03",
-            "name": "防塵メガネ",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_exp04",
-            "name": "コア抜きセット（コアマシーン・水ポンプ・アンカーボルト・ハンマー・マイナスドライバー・さしがね）",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_exp05",
-            "name": "発電機",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_exp06",
-            "name": "電工ドラム",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_exp07",
-            "name": "コンクリートミキサー",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_exp08",
-            "name": "バケツセット（練り混ぜ用・水用）",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_exp09",
-            "name": "モルタル練り混ぜセット（コテ・洗い用ブラシ・ゴム手袋）",
-            "qty": 1,
-            "needsCharge": false,
-            "options": [
-              "鋼製ブラシ",
-              "普通ブラシ",
-              "両方"
-            ],
-            "selectedOption": "鋼製ブラシ"
-          },
-          {
-            "id": "itm_exp10",
-            "name": "フェノールフタレイン",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_exp11",
-            "name": "フィルターペーパー",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_exp12",
-            "name": "霧吹き",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_exp13",
-            "name": "集塵用ビニール・集塵型枠（ハンガー手作り）",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_exp14",
-            "name": "デジタルノギス",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_exp15",
-            "name": "ローバル・ボカシ剤",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_exp16",
-            "name": "養生テープ",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_exp17",
-            "name": "土のう袋",
-            "qty": 1,
-            "needsCharge": false
-          }
-        ]
-      },
-      {
-        "id": "grp_ind_drone",
-        "name": "ドローン",
-        "type": "industry",
-        "items": [
-          {
-            "id": "itm_drn01",
-            "name": "ドローン機体",
-            "qty": 1,
-            "needsCharge": false,
-            "options": [
-              "Matrice300 RTK",
-              "Matrice210 RTK",
-              "Matrice600 Pro",
-              "Inspire2",
-              "Phantom4 Pro"
-            ],
-            "selectedOption": "Matrice300 RTK"
-          },
-          {
-            "id": "itm_drn02",
-            "name": "カメラ",
-            "qty": 1,
-            "needsCharge": false,
-            "options": [
-              "H20T",
-              "P1",
-              "X5S (25mm)",
-              "X5S (45mm)",
-              "X4S",
-              "X3 (M600用)"
-            ],
-            "selectedOption": "H20T"
-          },
-          {
-            "id": "itm_drn03",
-            "name": "国交省 飛行許可書",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_drn04",
-            "name": "Cendence / 送信機",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_drn05",
-            "name": "CrystalSky",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_drn06",
-            "name": "ドローンバッテリー",
-            "qty": 4,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_drn07",
-            "name": "WB37 バッテリー",
-            "qty": 2,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_drn08",
-            "name": "離着陸マット",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_drn09",
-            "name": "microSD",
-            "qty": 2,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_drn10",
-            "name": "とばーん",
-            "qty": 4,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_drn11",
-            "name": "対空標識（テラドローン）",
-            "qty": 4,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_drn12",
-            "name": "対空標識用三脚",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_drn13",
-            "name": "下げ振り",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_drn14",
-            "name": "バッテリー充電器（3口電源コード・変換タップ）",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_drn15",
-            "name": "サングラス",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_drn16",
-            "name": "iPhone用充電ケーブル",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_drn17",
-            "name": "RTK基地局とバッテリー",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_drn18",
-            "name": "RTK用の三脚",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_drn19",
-            "name": "プロポ用ストラップ",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_drn20",
-            "name": "バッテリーステーション",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_drn21",
-            "name": "レーザーポインター",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_drn22",
-            "name": "レーザー搭載機",
-            "qty": 1,
-            "needsCharge": false,
-            "options": [
-              "使用しない",
-              "TDOT",
-              "yellowScan Vx-20"
-            ],
-            "selectedOption": "使用しない"
-          },
-          {
-            "id": "itm_drn23",
-            "name": "Ys liveStation パソコン",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_drn24",
-            "name": "R10用 整準台と三脚",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_drn25",
-            "name": "飛行範囲システム入力",
-            "qty": 1,
-            "needsCharge": false
-          }
-        ]
-      },
-      {
-        "id": "grp_ind_survey",
-        "name": "測量",
-        "type": "industry",
-        "items": [
-          {
-            "id": "itm_srv01",
-            "name": "Trimble C5",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_srv02",
-            "name": "R10（GPS）",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_srv03",
-            "name": "R10（GPS）用三脚",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_srv04",
-            "name": "C5三脚",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_srv05",
-            "name": "レベル",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_srv06",
-            "name": "レベル用三脚",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_srv07",
-            "name": "ミニプリズム・ピンポール・石突",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_srv08",
-            "name": "測量鋲セット（ハンマー、釘）",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_srv09",
-            "name": "ドリル（コンクリート用）",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_srv10",
-            "name": "スタッフ",
-            "qty": 2,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_srv11",
-            "name": "1素子プリズム",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_srv12",
-            "name": "1素子プリズム用三脚",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_srv13",
-            "name": "さしがね",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_srv14",
-            "name": "スプレー",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_srv15",
-            "name": "水糸・墨つぼ・墨つぼ用の水",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_srv16",
-            "name": "クリアー",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_srv17",
-            "name": "伸縮ポール",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_srv18",
-            "name": "整準台",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_srv19",
-            "name": "墨出しレーザー",
-            "qty": 1,
-            "needsCharge": true,
-            "options": [
-              "赤",
-              "緑",
-              "赤・緑両方"
-            ],
-            "selectedOption": "緑"
-          }
-        ]
-      },
-      {
-        "id": "grp_ind_monorail",
-        "name": "モノレール",
-        "type": "industry",
-        "items": [
-          {
-            "id": "itm_mon01",
-            "name": "モノレール動力車・台車",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_mon02",
-            "name": "レール・支柱・ブラケット部材",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_mon03",
-            "name": "締結ボルト・ナット類",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_mon04",
-            "name": "インパクト",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_mon05",
-            "name": "ソケット・スパナ・モンキーレンチ",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_mon06",
-            "name": "燃料（混合油）・携行缶",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_mon07",
-            "name": "無線機",
-            "qty": 1,
-            "needsCharge": true
-          },
-          {
-            "id": "itm_mon08",
-            "name": "安全帯（フルハーネス）",
-            "qty": 1,
-            "needsCharge": false
-          },
-          {
-            "id": "itm_mon09",
-            "name": "石頭ハンマー",
-            "qty": 1,
-            "needsCharge": false
-          }
-        ]
-      }
-    ]
-  };
-
   const BASE_TITLE = "道具チェックリスト";
   const STORAGE_KEY = "dougu_checklist_app_v6";
   const LEGACY_STORAGE_KEYS = ["dougu_checklist_app_v5", "dougu_checklist_app_v4", "dougu_checklist_app_v3"];
   const THEME_KEY = "dougu_checklist_theme_v1";
   const ACTION_WIDTH = 136;
-  const VALID_GROUP_TYPES = ["common", "condition", "industry"];
-  const GROUP_TYPE_ORDER = { common: 0, condition: 1, industry: 2 };
+
+  // schemaVersion: 2（共通＋条件付き＋10工種・全155品目・「胴長」復元済み）
+  const DEFAULT_MASTER_DATA = {
+  "schemaVersion": 2,
+  "dataVersion": "2.1",
+  "updatedAt": "2026-12-18T11:20:00+09:00",
+  "groups": [
+    {
+      "id": "grp_common",
+      "name": "共通（必須）",
+      "type": "common",
+      "items": [
+        {
+          "id": "itm_c01",
+          "name": "ヘルメット",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c02",
+          "name": "反射ベスト",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c03",
+          "name": "コンベックス",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c04",
+          "name": "脚立",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c05",
+          "name": "安全帯（フルハーネス）",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c06",
+          "name": "野帳・裏紙等",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c07",
+          "name": "計算機",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c08",
+          "name": "資料一式",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c09",
+          "name": "マーカー",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c10",
+          "name": "黒板・KYボード",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c11",
+          "name": "デジカメ",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_c12",
+          "name": "無線機",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_c13",
+          "name": "巻き尺",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c14",
+          "name": "ガムテープ",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c15",
+          "name": "電池（単3・単4各種）",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c16",
+          "name": "ロープ",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c17",
+          "name": "iPad",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_c18",
+          "name": "名刺",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c19",
+          "name": "インパクト",
+          "qty": 1,
+          "needsCharge": true
+        }
+      ]
+    },
+    {
+      "id": "grp_cond_water",
+      "name": "水上・河川",
+      "type": "condition",
+      "items": [
+        {
+          "id": "itm_cw01",
+          "name": "ライフジャケット",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_cw02",
+          "name": "水中ライト（計4台あり）",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_cw03",
+          "name": "胴長",
+          "qty": 1,
+          "needsCharge": false
+        }
+      ]
+    },
+    {
+      "id": "grp_cond_rain",
+      "name": "雨天・ぬかるみ",
+      "type": "condition",
+      "items": [
+        {
+          "id": "itm_cr01",
+          "name": "カッパ",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_cr02",
+          "name": "雨靴",
+          "qty": 1,
+          "needsCharge": false
+        }
+      ]
+    },
+    {
+      "id": "grp_cond_highway",
+      "name": "高速・特殊施設",
+      "type": "condition",
+      "items": [
+        {
+          "id": "itm_ch01",
+          "name": "ETCカード",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ch02",
+          "name": "ゲート通行証（車、個人）",
+          "qty": 1,
+          "needsCharge": false
+        }
+      ]
+    },
+    {
+      "id": "grp_ind_ict",
+      "name": "ICT出来形計測",
+      "type": "industry",
+      "items": [
+        {
+          "id": "itm_ict01",
+          "name": "SX10",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_ict02",
+          "name": "タフパッド",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_ict03",
+          "name": "バッテリー",
+          "qty": 2,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_ict04",
+          "name": "ミニプリズム・ピンポール・石突",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ict05",
+          "name": "三脚",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ict06",
+          "name": "1素子プリズム",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ict07",
+          "name": "1素子プリズム用三脚",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ict08",
+          "name": "Stencil（手持棒・バッテリー）",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_ict09",
+          "name": "X7",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_ict10",
+          "name": "X7用タブレット",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_ict11",
+          "name": "X7用三脚",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ict12",
+          "name": "X7用ターゲット",
+          "qty": 1,
+          "needsCharge": false
+        }
+      ]
+    },
+    {
+      "id": "grp_ind_survey_res",
+      "name": "調査",
+      "type": "industry",
+      "items": [
+        {
+          "id": "itm_res01",
+          "name": "SONY α7R",
+          "qty": 1,
+          "needsCharge": true,
+          "options": [
+            "R2",
+            "R4",
+            "R2 + R4（2台）"
+          ],
+          "selectedOption": "R4"
+        },
+        {
+          "id": "itm_res02",
+          "name": "カメラレンズ",
+          "qty": 1,
+          "needsCharge": false,
+          "options": [
+            "20mm",
+            "28mm",
+            "70-100mm",
+            "85mm",
+            "100-400mm",
+            "複数持参"
+          ],
+          "selectedOption": "28mm"
+        },
+        {
+          "id": "itm_res03",
+          "name": "SDカード",
+          "qty": 2,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_res04",
+          "name": "三脚",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_res05",
+          "name": "ビデオカメラ",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_res06",
+          "name": "バッテリー",
+          "qty": 2,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_res07",
+          "name": "レーザー式距離計",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_res08",
+          "name": "DJI Pocket 2",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_res09",
+          "name": "モバイルバッテリー",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_res10",
+          "name": "USB-C ケーブル",
+          "qty": 1,
+          "needsCharge": false,
+          "options": [
+            "ロング",
+            "ショート",
+            "ロング・ショート両方"
+          ],
+          "selectedOption": "ロング・ショート両方"
+        },
+        {
+          "id": "itm_res11",
+          "name": "一脚",
+          "qty": 1,
+          "needsCharge": false,
+          "options": [
+            "ポール",
+            "ショート",
+            "幌延用"
+          ],
+          "selectedOption": "ポール"
+        },
+        {
+          "id": "itm_res12",
+          "name": "INSTA360 X4",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_res13",
+          "name": "INSTA360 水中ケース",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_res14",
+          "name": "INSTA360用 吊るし機材",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_res15",
+          "name": "充電式地上ライト（計8台あり）",
+          "qty": 1,
+          "needsCharge": true
+        }
+      ]
+    },
+    {
+      "id": "grp_ind_gs8000",
+      "name": "GS8000",
+      "type": "industry",
+      "items": [
+        {
+          "id": "itm_gs01",
+          "name": "GS8000本体（地中レーダ）",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_gs02",
+          "name": "iPad",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_gs03",
+          "name": "バッテリー・充電器",
+          "qty": 2,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_gs04",
+          "name": "チョーク",
+          "qty": 1,
+          "needsCharge": false,
+          "options": [
+            "赤",
+            "白",
+            "赤・白"
+          ],
+          "selectedOption": "赤・白"
+        },
+        {
+          "id": "itm_gs05",
+          "name": "マーキングスプレー",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_gs06",
+          "name": "コンベックス",
+          "qty": 1,
+          "needsCharge": false
+        }
+      ]
+    },
+    {
+      "id": "grp_ind_ndt",
+      "name": "非破壊検査",
+      "type": "industry",
+      "items": [
+        {
+          "id": "itm_ndt01",
+          "name": "おんどりくん（温度計）",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ndt02",
+          "name": "プロフォメーター（上部工用）",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_ndt03",
+          "name": "ロッド（1m）",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ndt04",
+          "name": "チョーク",
+          "qty": 1,
+          "needsCharge": false,
+          "options": [
+            "赤",
+            "白",
+            "赤・白"
+          ],
+          "selectedOption": "赤・白"
+        },
+        {
+          "id": "itm_ndt05",
+          "name": "ストラクチャースキャン（下部工用）",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_ndt06",
+          "name": "さしがね",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ndt07",
+          "name": "コンベックス",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ndt08",
+          "name": "赤外線カメラ（FLIR）",
+          "qty": 1,
+          "needsCharge": true
+        }
+      ]
+    },
+    {
+      "id": "grp_ind_inspection",
+      "name": "点検業務",
+      "type": "industry",
+      "items": [
+        {
+          "id": "itm_ins01",
+          "name": "LEDライト",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_ins02",
+          "name": "チョーク棒",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ins03",
+          "name": "コロコロ棒（延長）",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ins04",
+          "name": "クラックスケール",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ins05",
+          "name": "ヘッドライト",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_ins06",
+          "name": "ヘッドライト予備電池",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ins07",
+          "name": "チョークケース",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ins08",
+          "name": "マーカー",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ins09",
+          "name": "デジカメ・バッテリー",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_ins10",
+          "name": "ローバル",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ins11",
+          "name": "土のう袋",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ins12",
+          "name": "石頭ハンマー",
+          "qty": 1,
+          "needsCharge": false
+        }
+      ]
+    },
+    {
+      "id": "grp_ind_bimcim",
+      "name": "BIMCIM",
+      "type": "industry",
+      "items": [
+        {
+          "id": "itm_bim01",
+          "name": "AR本体",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_bim02",
+          "name": "AR用スマホ",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_bim03",
+          "name": "iPad",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_bim04",
+          "name": "ノートPC・マウス",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_bim05",
+          "name": "モバイルWi-Fiルーター",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_bim06",
+          "name": "レーザー式距離計",
+          "qty": 1,
+          "needsCharge": false
+        }
+      ]
+    },
+    {
+      "id": "grp_ind_exp",
+      "name": "実験",
+      "type": "industry",
+      "items": [
+        {
+          "id": "itm_exp01",
+          "name": "穿孔ドリルセット（ハンマードリル・ハツリ用ピック・穿孔用ドリル各種）",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_exp02",
+          "name": "防塵マスク",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_exp03",
+          "name": "防塵メガネ",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_exp04",
+          "name": "コア抜きセット（コアマシーン・水ポンプ・アンカーボルト・ハンマー・マイナスドライバー・さしがね）",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_exp05",
+          "name": "発電機",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_exp06",
+          "name": "電工ドラム",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_exp07",
+          "name": "コンクリートミキサー",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_exp08",
+          "name": "バケツセット（練り混ぜ用・水用）",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_exp09",
+          "name": "モルタル練り混ぜセット（コテ・洗い用ブラシ・ゴム手袋）",
+          "qty": 1,
+          "needsCharge": false,
+          "options": [
+            "鋼製ブラシ",
+            "普通ブラシ",
+            "両方"
+          ],
+          "selectedOption": "鋼製ブラシ"
+        },
+        {
+          "id": "itm_exp10",
+          "name": "フェノールフタレイン",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_exp11",
+          "name": "フィルターペーパー",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_exp12",
+          "name": "霧吹き",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_exp13",
+          "name": "集塵用ビニール・集塵型枠（ハンガー手作り）",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_exp14",
+          "name": "デジタルノギス",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_exp15",
+          "name": "ローバル・ボカシ剤",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_exp16",
+          "name": "養生テープ",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_exp17",
+          "name": "土のう袋",
+          "qty": 1,
+          "needsCharge": false
+        }
+      ]
+    },
+    {
+      "id": "grp_ind_drone",
+      "name": "ドローン",
+      "type": "industry",
+      "items": [
+        {
+          "id": "itm_drn01",
+          "name": "ドローン機体",
+          "qty": 1,
+          "needsCharge": false,
+          "options": [
+            "Matrice300 RTK",
+            "Matrice210 RTK",
+            "Matrice600 Pro",
+            "Inspire2",
+            "Phantom4 Pro"
+          ],
+          "selectedOption": "Matrice300 RTK"
+        },
+        {
+          "id": "itm_drn02",
+          "name": "カメラ",
+          "qty": 1,
+          "needsCharge": false,
+          "options": [
+            "H20T",
+            "P1",
+            "X5S (25mm)",
+            "X5S (45mm)",
+            "X4S",
+            "X3 (M600用)"
+          ],
+          "selectedOption": "H20T"
+        },
+        {
+          "id": "itm_drn03",
+          "name": "国交省 飛行許可書",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_drn04",
+          "name": "Cendence / 送信機",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_drn05",
+          "name": "CrystalSky",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_drn06",
+          "name": "ドローンバッテリー",
+          "qty": 4,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_drn07",
+          "name": "WB37 バッテリー",
+          "qty": 2,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_drn08",
+          "name": "離着陸マット",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_drn09",
+          "name": "microSD",
+          "qty": 2,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_drn10",
+          "name": "とばーん",
+          "qty": 4,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_drn11",
+          "name": "対空標識（テラドローン）",
+          "qty": 4,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_drn12",
+          "name": "対空標識用三脚",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_drn13",
+          "name": "下げ振り",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_drn14",
+          "name": "バッテリー充電器（3口電源コード・変換タップ）",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_drn15",
+          "name": "サングラス",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_drn16",
+          "name": "iPhone用充電ケーブル",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_drn17",
+          "name": "RTK基地局とバッテリー",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_drn18",
+          "name": "RTK用の三脚",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_drn19",
+          "name": "プロポ用ストラップ",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_drn20",
+          "name": "バッテリーステーション",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_drn21",
+          "name": "レーザーポインター",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_drn22",
+          "name": "レーザー搭載機",
+          "qty": 1,
+          "needsCharge": false,
+          "options": [
+            "使用しない",
+            "TDOT",
+            "yellowScan Vx-20"
+          ],
+          "selectedOption": "使用しない"
+        },
+        {
+          "id": "itm_drn23",
+          "name": "Ys liveStation パソコン",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_drn24",
+          "name": "R10用 整準台と三脚",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_drn25",
+          "name": "飛行範囲システム入力",
+          "qty": 1,
+          "needsCharge": false
+        }
+      ]
+    },
+    {
+      "id": "grp_ind_survey",
+      "name": "測量",
+      "type": "industry",
+      "items": [
+        {
+          "id": "itm_srv01",
+          "name": "Trimble C5",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_srv02",
+          "name": "R10（GPS）",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_srv03",
+          "name": "R10（GPS）用三脚",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv04",
+          "name": "C5三脚",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv05",
+          "name": "レベル",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv06",
+          "name": "レベル用三脚",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv07",
+          "name": "ミニプリズム・ピンポール・石突",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv08",
+          "name": "測量鋲セット（ハンマー、釘）",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv09",
+          "name": "ドリル（コンクリート用）",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_srv10",
+          "name": "スタッフ",
+          "qty": 2,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv11",
+          "name": "1素子プリズム",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv12",
+          "name": "1素子プリズム用三脚",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv13",
+          "name": "さしがね",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv14",
+          "name": "スプレー",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv15",
+          "name": "水糸・墨つぼ・墨つぼ用の水",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv16",
+          "name": "クリアー",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv17",
+          "name": "伸縮ポール",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv18",
+          "name": "整準台",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_srv19",
+          "name": "墨出しレーザー",
+          "qty": 1,
+          "needsCharge": true,
+          "options": [
+            "赤",
+            "緑",
+            "赤・緑両方"
+          ],
+          "selectedOption": "緑"
+        }
+      ]
+    },
+    {
+      "id": "grp_ind_monorail",
+      "name": "モノレール",
+      "type": "industry",
+      "items": [
+        {
+          "id": "itm_mon01",
+          "name": "モノレール動力車・台車",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_mon02",
+          "name": "レール・支柱・ブラケット部材",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_mon03",
+          "name": "締結ボルト・ナット類",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_mon04",
+          "name": "インパクト",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_mon05",
+          "name": "ソケット・スパナ・モンキーレンチ",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_mon06",
+          "name": "燃料（混合油）・携行缶",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_mon07",
+          "name": "無線機",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_mon08",
+          "name": "安全帯（フルハーネス）",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_mon09",
+          "name": "石頭ハンマー",
+          "qty": 1,
+          "needsCharge": false
+        }
+      ]
+    }
+  ]
+};
+
+  const GROUP_TYPE_LABEL = {
+    common: "共通",
+    condition: "条件",
+    industry: "業種"
+  };
+
+  const NAME_MIGRATION_MAP = {
+    "黒板（マーカーも）": "黒板・KYボード",
+    "無線機（充電器）": "無線機",
+    "ピンポール": "ミニプリズム・ピンポール・石突",
+    "プリズム（大）": "1素子プリズム",
+    "プリズム（大）用三脚": "1素子プリズム用三脚",
+    "墨つぼ・墨つぼ用の水": "水糸・墨つぼ・墨つぼ用の水",
+    "とばーん（重さ1枚0.2kg）": "とばーん",
+    "ペン・マーカー": "マーカー",
+    "油性マーカー": "マーカー",
+    "予備バッテリー": "バッテリー",
+    "予備バッテリー・充電器": "バッテリー・充電器",
+    "デジカメ・予備バッテリー": "デジカメ・バッテリー",
+    "ポール": "伸縮ポール"
+  };
+
+  const OPTION_MIGRATION_MAP = {
+    "Matrice210 RTK (9kg)": "Matrice210 RTK"
+  };
+
+  const LEGACY_GROUP_ID_MAP = {
+    "共通（必須）": "grp_common",
+    "条件：水上・河川": "grp_cond_water",
+    "条件：雨天・ぬかるみ": "grp_cond_rain",
+    "条件：高速・特殊施設": "grp_cond_highway",
+    "ICT出来形計測": "grp_ind_ict",
+    "調査": "grp_ind_survey_res",
+    "GS8000": "grp_ind_gs8000",
+    "非破壊検査": "grp_ind_ndt",
+    "点検業務": "grp_ind_inspection",
+    "BIMCIM": "grp_ind_bimcim",
+    "実験": "grp_ind_exp",
+    "ドローン": "grp_ind_drone",
+    "測量": "grp_ind_survey",
+    "モノレール": "grp_ind_monorail"
+  };
 
   let state = {
-    master: cloneDefaultMaster(),
-    includeCommon: true,
+    masterData: cloneDefaultMaster(),
+    selectedCommonIds: ["grp_common"],
     selectedConditionIds: [],
     selectedIndustryIds: [],
     projectName: "",
     workDate: "",
-    items: [], // { id, name, qty, checked, needsCharge, charged, options, selectedOption, sources: [{ groupId, label }] }
+    items: [],
     view: "select",
-    masterSubView: "items", // "items" | "groups"
     hideChecked: false,
     onlyCharge: false,
+    masterMode: "items", // "items" | "groups"
     activeMasterGroupId: "grp_common"
   };
 
   let modalContext = null;
-  let groupModalId = null;
+  let editingGroupId = null;
   let openRowEl = null;
-  let activeDrag = null;       // Left-swipe tracker for checklist rows
-  let activeReorderDrag = null; // Pointer drag tracker for reordering rows
+  let activeDrag = null; // Swipe drag tracker
+  let activeSortDrag = null; // Pointer Events sort drag tracker
+  let saveErrorNotified = false;
 
-  function generateId(prefix) {
+  function genId(prefix) {
     return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
   }
 
+  function nowIsoJST() {
+    const now = new Date();
+    const tzo = 9 * 60;
+    const jst = new Date(now.getTime() + (tzo + now.getTimezoneOffset()) * 60000);
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${jst.getFullYear()}-${pad(jst.getMonth() + 1)}-${pad(jst.getDate())}T${pad(jst.getHours())}:${pad(jst.getMinutes())}:${pad(jst.getSeconds())}+09:00`;
+  }
+
+  function todayCompactJP() {
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}`;
+  }
+
   function cloneDefaultMaster() {
-    return JSON.parse(JSON.stringify(DEFAULT_MASTER));
+    return JSON.parse(JSON.stringify(DEFAULT_MASTER_DATA));
   }
 
-  function getGroupsByType(type) {
-    return state.master.groups.filter((g) => g.type === type);
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
-  function getGroupById(id) {
-    return state.master.groups.find((g) => g.id === id) || null;
+  function migrateItemName(rawName) {
+    const trimmed = String(rawName || "").trim();
+    return Object.prototype.hasOwnProperty.call(NAME_MIGRATION_MAP, trimmed)
+      ? NAME_MIGRATION_MAP[trimmed]
+      : trimmed;
   }
 
-  function getCommonGroup() {
-    return state.master.groups.find((g) => g.type === "common") || state.master.groups[0] || null;
-  }
-
-  function normalizeGroupOrdering(groups) {
-    return [
-      ...groups.filter((g) => g.type === "common"),
-      ...groups.filter((g) => g.type === "condition"),
-      ...groups.filter((g) => g.type === "industry")
-    ];
-  }
-
-  function normalizeOptions(rawOptions, rawSelected) {
+  function migrateOptions(rawOptions, rawSelected) {
     const options = Array.isArray(rawOptions)
-      ? Array.from(new Set(rawOptions.map((o) => String(o || "").trim()).filter(Boolean)))
+      ? rawOptions
+          .map((opt) => {
+            const s = String(opt || "").trim();
+            return Object.prototype.hasOwnProperty.call(OPTION_MIGRATION_MAP, s)
+              ? OPTION_MIGRATION_MAP[s]
+              : s;
+          })
+          .filter(Boolean)
       : [];
+    const dedupedOptions = Array.from(new Set(options));
     let selectedOption = String(rawSelected || "").trim();
-    if (!options.includes(selectedOption)) {
-      selectedOption = options[0] || "";
+    if (Object.prototype.hasOwnProperty.call(OPTION_MIGRATION_MAP, selectedOption)) {
+      selectedOption = OPTION_MIGRATION_MAP[selectedOption];
     }
-    return { options, selectedOption };
+    if (!dedupedOptions.includes(selectedOption)) {
+      selectedOption = dedupedOptions[0] || "";
+    }
+    return { options: dedupedOptions, selectedOption };
   }
 
-  function sanitizeMasterItem(entry, seenItemIds) {
+  function normalizeItem(entry, applyMigration, usedIds) {
     if (!entry || typeof entry !== "object") return null;
-    const name = String(entry.name || "").trim();
-    if (!name) return null;
-    let id = typeof entry.id === "string" && entry.id.trim() ? entry.id.trim() : generateId("itm");
-    while (seenItemIds.has(id)) {
-      id = generateId("itm");
-    }
-    seenItemIds.add(id);
+    const rawName = String(entry.name || "").trim();
+    if (!rawName) return null;
+    const name = applyMigration ? migrateItemName(rawName) : rawName;
     const qty = Math.max(1, parseInt(entry.qty, 10) || 1);
     const needsCharge = Boolean(entry.needsCharge);
-    const { options, selectedOption } = normalizeOptions(entry.options, entry.selectedOption);
+    const { options, selectedOption } = migrateOptions(entry.options, entry.selectedOption);
+    let id = typeof entry.id === "string" && entry.id.trim() ? entry.id.trim() : genId("itm");
+    while (usedIds && usedIds.has(id)) {
+      id = genId("itm");
+    }
+    if (usedIds) usedIds.add(id);
+
     const item = { id, name, qty, needsCharge };
     if (options.length > 0) {
       item.options = options;
@@ -2929,193 +2808,193 @@
     return item;
   }
 
-  function sanitizeV2Master(raw) {
-    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
-    if (!Array.isArray(raw.groups)) return null;
+  function isV2MasterObject(obj) {
+    return Boolean(obj && typeof obj === "object" && !Array.isArray(obj) && Array.isArray(obj.groups));
+  }
 
-    const seenGroupIds = new Set();
-    const seenGroupNames = new Set();
-    const seenItemIds = new Set();
+  function detectLegacyInRaw(rawObj) {
+    const arrays = isV2MasterObject(rawObj)
+      ? rawObj.groups.map((g) => (g && Array.isArray(g.items) ? g.items : []))
+      : (rawObj && typeof rawObj === "object" && !Array.isArray(rawObj) ? Object.values(rawObj) : []);
+
+    let hasWeight = false;
+    let hasLegacyNames = false;
+    arrays.forEach((arr) => {
+      if (!Array.isArray(arr)) return;
+      arr.forEach((it) => {
+        if (!it || typeof it !== "object") return;
+        if (Object.prototype.hasOwnProperty.call(it, "weight")) hasWeight = true;
+        const trimmedName = String(it.name || "").trim();
+        if (Object.prototype.hasOwnProperty.call(NAME_MIGRATION_MAP, trimmedName)) hasLegacyNames = true;
+        if (Array.isArray(it.options) && it.options.some(
+          (opt) => Object.prototype.hasOwnProperty.call(OPTION_MIGRATION_MAP, String(opt || "").trim())
+        )) hasLegacyNames = true;
+      });
+    });
+    return { hasWeight, hasLegacyNames };
+  }
+
+  function sanitizeItemsArray(rawItems, applyMigration, usedIds) {
+    if (!Array.isArray(rawItems)) return [];
+    const map = new Map();
+    rawItems.forEach((entry) => {
+      const item = normalizeItem(entry, applyMigration, usedIds);
+      if (!item) return;
+      if (map.has(item.name)) {
+        const prev = map.get(item.name);
+        prev.qty = Math.max(prev.qty, item.qty);
+        if (item.needsCharge) prev.needsCharge = true;
+        if (item.options && !prev.options) {
+          prev.options = item.options;
+          prev.selectedOption = item.selectedOption;
+        }
+      } else {
+        map.set(item.name, item);
+      }
+    });
+    return Array.from(map.values());
+  }
+
+  function sanitizeMasterData(rawObj, applyMigration = false) {
+    if (!rawObj || typeof rawObj !== "object" || Array.isArray(rawObj)) return null;
+    const usedGroupIds = new Set();
+    const usedItemIds = new Set();
     const groups = [];
 
-    raw.groups.forEach((g) => {
-      if (!g || typeof g !== "object") return;
-      let name = String(g.name || "").trim();
-      if (!name) return;
-      const type = VALID_GROUP_TYPES.includes(g.type) ? g.type : "industry";
-
-      // Ensure unique group name
-      let finalName = name;
-      let suffix = 2;
-      while (seenGroupNames.has(finalName)) {
-        finalName = `${name} (${suffix++})`;
-      }
-      seenGroupNames.add(finalName);
-
-      // Ensure unique group id
-      let id = typeof g.id === "string" && g.id.trim() ? g.id.trim() : generateId("grp");
-      while (seenGroupIds.has(id)) {
-        id = generateId("grp");
-      }
-      seenGroupIds.add(id);
-
-      const items = [];
-      const itemByName = new Map();
-      if (Array.isArray(g.items)) {
-        g.items.forEach((rawItem) => {
-          const item = sanitizeMasterItem(rawItem, seenItemIds);
-          if (!item) return;
-          if (itemByName.has(item.name)) {
-            const prev = itemByName.get(item.name);
-            prev.qty = Math.max(prev.qty, item.qty);
-            if (item.needsCharge) prev.needsCharge = true;
-            if (item.options && !prev.options) {
-              prev.options = item.options;
-              prev.selectedOption = item.selectedOption;
-            }
-          } else {
-            itemByName.set(item.name, item);
-            items.push(item);
-          }
-        });
-      }
-
-      groups.push({ id, name: finalName, type, items });
-    });
-
-    if (groups.length === 0) return null;
-
-    // Guarantee at least one "common" group exists
-    if (!groups.some((g) => g.type === "common")) {
-      groups.unshift({
-        id: seenGroupIds.has("grp_common") ? generateId("grp") : "grp_common",
-        name: seenGroupNames.has("共通（必須）") ? "基本装備（共通）" : "共通（必須）",
-        type: "common",
-        items: []
+    if (isV2MasterObject(rawObj)) {
+      rawObj.groups.forEach((g) => {
+        if (!g || typeof g !== "object") return;
+        const name = String(g.name || "").trim();
+        if (!name) return;
+        const type = ["common", "condition", "industry"].includes(g.type) ? g.type : "industry";
+        let id = typeof g.id === "string" && g.id.trim() ? g.id.trim() : genId("grp");
+        while (usedGroupIds.has(id)) id = genId("grp");
+        usedGroupIds.add(id);
+        const items = sanitizeItemsArray(g.items, applyMigration, usedItemIds);
+        groups.push({ id, name, type, items });
       });
+      if (groups.length === 0) return null;
+      return {
+        schemaVersion: SCHEMA_VERSION,
+        dataVersion: APP_VERSION,
+        updatedAt: typeof rawObj.updatedAt === "string" && rawObj.updatedAt ? rawObj.updatedAt : nowIsoJST(),
+        groups
+      };
     }
 
+    // Legacy v1 flat object conversion
+    const keys = Object.keys(rawObj);
+    keys.forEach((rawKey) => {
+      if (!Array.isArray(rawObj[rawKey])) return;
+      let type = "industry";
+      let displayName = rawKey.trim();
+      if (!displayName) return;
+      if (displayName === "共通（必須）") {
+        type = "common";
+      } else if (displayName.startsWith("条件：")) {
+        type = "condition";
+        displayName = displayName.replace(/^条件：/, "").trim() || displayName;
+      }
+      let id = LEGACY_GROUP_ID_MAP[rawKey] || genId("grp");
+      while (usedGroupIds.has(id)) id = genId("grp");
+      usedGroupIds.add(id);
+      const items = sanitizeItemsArray(rawObj[rawKey], applyMigration, usedItemIds);
+      groups.push({ id, name: displayName, type, items });
+    });
+    if (groups.length === 0) return null;
     return {
       schemaVersion: SCHEMA_VERSION,
-      updatedAt: typeof raw.updatedAt === "string" && raw.updatedAt ? raw.updatedAt : new Date().toISOString(),
-      groups: normalizeGroupOrdering(groups)
+      dataVersion: APP_VERSION,
+      updatedAt: nowIsoJST(),
+      groups
     };
   }
 
-  // Legacy v1 flat object converter: { "共通（必須）": [...], "条件：水上・河川": [...], "ICT出来形計測": [...] }
-  function isLegacyFlatMasterObject(raw) {
-    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return false;
-    if (raw.schemaVersion === 2 && Array.isArray(raw.groups)) return false;
-    return Object.values(raw).some((v) => Array.isArray(v));
-  }
-
-  function convertLegacyFlatMaster(rawObj) {
-    if (!isLegacyFlatMasterObject(rawObj)) return null;
-    const defaultByName = new Map(DEFAULT_MASTER.groups.map((g) => [g.name, g]));
-    const groups = [];
-    Object.keys(rawObj).forEach((rawKey) => {
-      if (!Array.isArray(rawObj[rawKey])) return;
-      let type = "industry";
-      let name = rawKey.trim();
-      if (rawKey === "共通（必須）") {
-        type = "common";
-      } else if (rawKey.startsWith("条件：")) {
-        type = "condition";
-        name = rawKey.slice("条件：".length).trim() || rawKey;
-      }
-      const preset = defaultByName.get(name);
-      groups.push({
-        id: preset ? preset.id : generateId("grp"),
-        name,
-        type,
-        items: rawObj[rawKey]
-      });
-    });
-    return sanitizeV2Master({
-      schemaVersion: SCHEMA_VERSION,
-      updatedAt: new Date().toISOString(),
-      groups
-    });
-  }
-
-  function sanitizeChecklistItems(rawItems) {
+  function sanitizeChecklistItems(rawItems, applyMigration = false) {
     if (!Array.isArray(rawItems)) return [];
-    const byName = new Map();
-    const seenIds = new Set();
-
+    const map = new Map();
+    const usedIds = new Set();
     rawItems.forEach((entry) => {
-      if (!entry || typeof entry !== "object") return;
-      const name = String(entry.name || "").trim();
-      if (!name) return;
-      const qty = Math.max(1, parseInt(entry.qty, 10) || 1);
+      const norm = normalizeItem(entry, applyMigration, usedIds);
+      if (!norm) return;
+      const sources = Array.isArray(entry.sources)
+        ? entry.sources.map((s) => String(s || "").replace(/^条件：/, "").trim()).filter(Boolean)
+        : [];
       const checked = Boolean(entry.checked);
-      const needsCharge = Boolean(entry.needsCharge);
       const charged = Boolean(entry.charged);
-      const { options, selectedOption } = normalizeOptions(entry.options, entry.selectedOption);
-
-      // Normalize sources to [{ groupId, label }]
-      const rawSources = Array.isArray(entry.sources) ? entry.sources : [];
-      const sources = [];
-      rawSources.forEach((s) => {
-        if (typeof s === "string") {
-          const cleanLabel = s.replace(/^条件：/, "").trim();
-          if (!cleanLabel) return;
-          const match = state.master.groups.find((g) => g.name === cleanLabel);
-          sources.push({ groupId: match ? match.id : null, label: match ? match.name : cleanLabel });
-        } else if (s && typeof s === "object") {
-          const grp = s.groupId ? getGroupById(s.groupId) : null;
-          const label = grp ? grp.name : String(s.label || "").trim();
-          if (!label) return;
-          sources.push({ groupId: grp ? grp.id : null, label });
-        }
-      });
-
-      if (byName.has(name)) {
-        const prev = byName.get(name);
-        prev.qty = Math.max(prev.qty, qty);
+      if (map.has(norm.name)) {
+        const prev = map.get(norm.name);
+        prev.qty = Math.max(prev.qty, norm.qty);
         prev.checked = prev.checked || checked;
-        prev.needsCharge = prev.needsCharge || needsCharge;
+        prev.needsCharge = prev.needsCharge || norm.needsCharge;
         prev.charged = prev.charged || charged;
-        if (options.length > 0 && prev.options.length === 0) {
-          prev.options = options;
-          prev.selectedOption = selectedOption;
+        if (norm.options && prev.options.length === 0) {
+          prev.options = norm.options;
+          prev.selectedOption = norm.selectedOption;
         }
-        sources.forEach((src) => {
-          const exists = prev.sources.some((p) => (src.groupId && p.groupId === src.groupId) || p.label === src.label);
-          if (!exists) prev.sources.push(src);
+        sources.forEach((s) => {
+          if (!prev.sources.includes(s)) prev.sources.push(s);
         });
       } else {
-        let id = typeof entry.id === "string" && entry.id.trim() ? entry.id.trim() : generateId("chk");
-        while (seenIds.has(id)) id = generateId("chk");
-        seenIds.add(id);
-        byName.set(name, {
-          id,
-          name,
-          qty,
+        map.set(norm.name, {
+          id: norm.id,
+          name: norm.name,
+          qty: norm.qty,
           checked,
-          needsCharge,
+          needsCharge: norm.needsCharge,
           charged,
-          options,
-          selectedOption,
+          options: norm.options || [],
+          selectedOption: norm.selectedOption || "",
           sources
         });
       }
     });
-
-    return Array.from(byName.values());
+    return Array.from(map.values());
   }
 
-  function touchMasterTimestamp() {
-    state.master.updatedAt = new Date().toISOString();
+  function getGroupById(id) {
+    return state.masterData.groups.find((g) => g.id === id) || null;
   }
 
-  function formatSourceLabel(src) {
-    if (!src) return "";
-    if (src.groupId) {
-      const grp = getGroupById(src.groupId);
-      if (grp) return grp.name;
+  function findGroupIdByLegacyName(rawName) {
+    if (!rawName) return null;
+    const mapped = LEGACY_GROUP_ID_MAP[rawName];
+    if (mapped && getGroupById(mapped)) return mapped;
+    const clean = String(rawName).replace(/^条件：/, "").trim();
+    const hit = state.masterData.groups.find((g) => g.name === clean || g.name === rawName);
+    return hit ? hit.id : null;
+  }
+
+  function pruneSelections() {
+    const commonIds = new Set(state.masterData.groups.filter((g) => g.type === "common").map((g) => g.id));
+    const condIds = new Set(state.masterData.groups.filter((g) => g.type === "condition").map((g) => g.id));
+    const indIds = new Set(state.masterData.groups.filter((g) => g.type === "industry").map((g) => g.id));
+
+    state.selectedCommonIds = state.selectedCommonIds.filter((id) => commonIds.has(id));
+    state.selectedConditionIds = state.selectedConditionIds.filter((id) => condIds.has(id));
+    state.selectedIndustryIds = state.selectedIndustryIds.filter((id) => indIds.has(id));
+
+    if (!getGroupById(state.activeMasterGroupId)) {
+      state.activeMasterGroupId = state.masterData.groups[0] ? state.masterData.groups[0].id : "";
     }
-    return String(src.label || "").trim();
+  }
+
+  function touchMasterUpdatedAt() {
+    state.masterData.updatedAt = nowIsoJST();
+    state.masterData.schemaVersion = SCHEMA_VERSION;
+    state.masterData.dataVersion = APP_VERSION;
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      console.error(e);
+      if (!saveErrorNotified) {
+        saveErrorNotified = true;
+        alert("端末ストレージへの保存に失敗しました。容量不足またはプライベートブラウズ設定を確認してください。");
+      }
+    }
   }
 
   function loadState() {
@@ -3133,83 +3012,55 @@
         }
       }
       if (!saved) return;
-
       const parsed = JSON.parse(saved);
       if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return;
 
-      if (!isLegacy && parsed.master) {
-        state.master = sanitizeV2Master(parsed.master) || cloneDefaultMaster();
-        const condIds = new Set(getGroupsByType("condition").map((g) => g.id));
-        const indIds = new Set(getGroupsByType("industry").map((g) => g.id));
-        state.selectedConditionIds = Array.isArray(parsed.selectedConditionIds)
-          ? parsed.selectedConditionIds.filter((id) => condIds.has(id))
-          : [];
-        state.selectedIndustryIds = Array.isArray(parsed.selectedIndustryIds)
-          ? parsed.selectedIndustryIds.filter((id) => indIds.has(id))
-          : [];
-        state.activeMasterGroupId = getGroupById(parsed.activeMasterGroupId)
-          ? parsed.activeMasterGroupId
-          : (state.master.groups[0]?.id || "grp_common");
-        state.masterSubView = ["items", "groups"].includes(parsed.masterSubView)
-          ? parsed.masterSubView
-          : "items";
+      const cleanMaster = sanitizeMasterData(parsed.masterData, isLegacy);
+      state.masterData = cleanMaster || cloneDefaultMaster();
+
+      if (Array.isArray(parsed.selectedCommonIds)) {
+        state.selectedCommonIds = parsed.selectedCommonIds;
       } else {
-        // Migrate legacy v3-v5 state
-        const migrated = convertLegacyFlatMaster(parsed.masterData);
-        state.master = migrated || cloneDefaultMaster();
-        const findGroupIdByLegacyName = (rawName, type) => {
-          const clean = String(rawName || "").replace(/^条件：/, "").trim();
-          const hit = state.master.groups.find((g) => g.type === type && g.name === clean);
-          return hit ? hit.id : null;
-        };
-        state.selectedConditionIds = Array.isArray(parsed.selectedConditions)
-          ? parsed.selectedConditions.map((c) => findGroupIdByLegacyName(c, "condition")).filter(Boolean)
+        const includeCommon = parsed.includeCommon !== undefined ? Boolean(parsed.includeCommon) : true;
+        state.selectedCommonIds = includeCommon
+          ? state.masterData.groups.filter((g) => g.type === "common").map((g) => g.id)
           : [];
-        state.selectedIndustryIds = Array.isArray(parsed.selectedIndustries)
-          ? parsed.selectedIndustries.map((i) => findGroupIdByLegacyName(i, "industry")).filter(Boolean)
-          : [];
-        const legacyTab = String(parsed.activeMasterTab || "").replace(/^条件：/, "").trim();
-        const tabMatch = state.master.groups.find((g) => g.name === legacyTab);
-        state.activeMasterGroupId = tabMatch ? tabMatch.id : (state.master.groups[0]?.id || "grp_common");
-        state.masterSubView = "items";
       }
 
-      state.includeCommon = parsed.includeCommon !== undefined ? Boolean(parsed.includeCommon) : true;
+      if (Array.isArray(parsed.selectedConditionIds)) {
+        state.selectedConditionIds = parsed.selectedConditionIds;
+      } else if (Array.isArray(parsed.selectedConditions)) {
+        state.selectedConditionIds = parsed.selectedConditions.map(findGroupIdByLegacyName).filter(Boolean);
+      }
+
+      if (Array.isArray(parsed.selectedIndustryIds)) {
+        state.selectedIndustryIds = parsed.selectedIndustryIds;
+      } else if (Array.isArray(parsed.selectedIndustries)) {
+        state.selectedIndustryIds = parsed.selectedIndustries.map(findGroupIdByLegacyName).filter(Boolean);
+      }
+
       state.projectName = typeof parsed.projectName === "string" ? parsed.projectName : "";
       state.workDate = typeof parsed.workDate === "string" ? parsed.workDate : "";
-      state.items = sanitizeChecklistItems(parsed.items);
+      state.items = sanitizeChecklistItems(parsed.items, isLegacy);
       state.view = ["select", "list", "master"].includes(parsed.view) ? parsed.view : "select";
       state.hideChecked = Boolean(parsed.hideChecked);
       state.onlyCharge = Boolean(parsed.onlyCharge);
+      state.masterMode = parsed.masterMode === "groups" ? "groups" : "items";
 
-      if (isLegacy) {
-        saveState();
+      if (typeof parsed.activeMasterGroupId === "string" && getGroupById(parsed.activeMasterGroupId)) {
+        state.activeMasterGroupId = parsed.activeMasterGroupId;
+      } else if (typeof parsed.activeMasterTab === "string") {
+        state.activeMasterGroupId = findGroupIdByLegacyName(parsed.activeMasterTab) || state.masterData.groups[0].id;
       }
+
+      pruneSelections();
+      if (isLegacy) saveState();
     } catch (e) {
       console.error(e);
-    }
-  }
-
-  function saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (e) {
-      console.error(e);
-    }
-  }
-
-  function ensureSelectionIntegrity() {
-    const condIds = new Set(getGroupsByType("condition").map((g) => g.id));
-    const indIds = new Set(getGroupsByType("industry").map((g) => g.id));
-    state.selectedConditionIds = state.selectedConditionIds.filter((id) => condIds.has(id));
-    state.selectedIndustryIds = state.selectedIndustryIds.filter((id) => indIds.has(id));
-    if (!getGroupById(state.activeMasterGroupId)) {
-      state.activeMasterGroupId = state.master.groups[0]?.id || "";
     }
   }
 
   function switchView(nextView) {
-    ensureSelectionIntegrity();
     if (nextView) state.view = nextView;
     const selectView = document.getElementById("selectView");
     const listView = document.getElementById("listView");
@@ -3221,7 +3072,8 @@
     listView.classList.add("hidden");
     masterView.classList.add("hidden");
 
-    if (state.view === "list" && state.selectedIndustryIds.length > 0) {
+    const hasSelection = state.selectedIndustryIds.length > 0 || state.selectedConditionIds.length > 0 || state.items.length > 0;
+    if (state.view === "list" && hasSelection) {
       listView.classList.remove("hidden");
       backBtn.classList.remove("hidden");
       masterBtn.classList.remove("hidden");
@@ -3230,7 +3082,7 @@
       masterView.classList.remove("hidden");
       backBtn.classList.remove("hidden");
       masterBtn.classList.add("hidden");
-      renderMasterView();
+      renderMasterEditor();
     } else {
       state.view = "select";
       selectView.classList.remove("hidden");
@@ -3241,68 +3093,102 @@
     saveState();
   }
 
-  // Step 1: Render Industries & Conditional Chips
+  // Step 1: Render Select View dynamically from schemaVersion 2 groups
   function renderSelectView() {
-    ensureSelectionIntegrity();
-    const commonGroup = getCommonGroup();
-    document.getElementById("includeCommonChk").checked = state.includeCommon;
-    document.getElementById("includeCommonLabel").textContent = commonGroup
-      ? `「${commonGroup.name}」の基本装備を含める`
-      : "基本装備を含める";
+    pruneSelections();
+    const commonGroups = state.masterData.groups.filter((g) => g.type === "common");
+    const condGroups = state.masterData.groups.filter((g) => g.type === "condition");
+    const indGroups = state.masterData.groups.filter((g) => g.type === "industry");
 
+    const commonPanel = document.getElementById("commonPanel");
+    const commonListEl = document.getElementById("commonList");
+    commonListEl.innerHTML = "";
+    commonGroups.forEach((g) => {
+      const row = document.createElement("div");
+      row.className = "common-main-row";
+      const label = document.createElement("label");
+      const chk = document.createElement("input");
+      chk.type = "checkbox";
+      chk.checked = state.selectedCommonIds.includes(g.id);
+      chk.addEventListener("change", () => {
+        if (chk.checked) {
+          if (!state.selectedCommonIds.includes(g.id)) state.selectedCommonIds.push(g.id);
+        } else {
+          state.selectedCommonIds = state.selectedCommonIds.filter((id) => id !== g.id);
+        }
+        saveState();
+      });
+      const span = document.createElement("span");
+      span.textContent = `「${g.name}」の基本装備を含める`;
+      label.appendChild(chk);
+      label.appendChild(span);
+
+      const cnt = document.createElement("span");
+      cnt.className = "common-count";
+      cnt.textContent = `${g.items.length}品目`;
+
+      row.appendChild(label);
+      row.appendChild(cnt);
+      commonListEl.appendChild(row);
+    });
+
+    const condLabel = document.getElementById("condLabel");
     const condChipsEl = document.getElementById("condChips");
     condChipsEl.innerHTML = "";
-    const condGroups = getGroupsByType("condition");
-    if (condGroups.length === 0) {
-      const empty = document.createElement("span");
-      empty.style.cssText = "font-size:0.78rem;color:var(--muted);";
-      empty.textContent = "条件付き装備は登録されていません（マスタ編集から追加できます）";
-      condChipsEl.appendChild(empty);
+    condLabel.classList.toggle("hidden", condGroups.length === 0);
+    condChipsEl.classList.toggle("hidden", condGroups.length === 0);
+    if (commonGroups.length === 0) {
+      condLabel.style.borderTop = "none";
+      condLabel.style.marginTop = "0";
+      condLabel.style.paddingTop = "0";
     } else {
-      condGroups.forEach((grp) => {
-        const chip = document.createElement("button");
-        chip.type = "button";
-        const isActive = state.selectedConditionIds.includes(grp.id);
-        chip.className = "cond-chip" + (isActive ? " active" : "");
-        chip.textContent = (isActive ? "✓ " : "+ ") + grp.name;
-        chip.addEventListener("click", () => {
-          if (state.selectedConditionIds.includes(grp.id)) {
-            state.selectedConditionIds = state.selectedConditionIds.filter((x) => x !== grp.id);
-          } else {
-            state.selectedConditionIds.push(grp.id);
-          }
-          saveState();
-          renderSelectView();
-        });
-        condChipsEl.appendChild(chip);
-      });
+      condLabel.style.borderTop = "";
+      condLabel.style.marginTop = "";
+      condLabel.style.paddingTop = "";
     }
+    commonPanel.classList.toggle("hidden", commonGroups.length === 0 && condGroups.length === 0);
+
+    condGroups.forEach((g) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      const isActive = state.selectedConditionIds.includes(g.id);
+      chip.className = "cond-chip" + (isActive ? " active" : "");
+      chip.textContent = `${isActive ? "✓ " : "+ "}${g.name} (${g.items.length})`;
+      chip.addEventListener("click", () => {
+        if (state.selectedConditionIds.includes(g.id)) {
+          state.selectedConditionIds = state.selectedConditionIds.filter((x) => x !== g.id);
+        } else {
+          state.selectedConditionIds.push(g.id);
+        }
+        saveState();
+        renderSelectView();
+      });
+      condChipsEl.appendChild(chip);
+    });
 
     const grid = document.getElementById("industryGrid");
     grid.innerHTML = "";
-    const indGroups = getGroupsByType("industry");
     if (indGroups.length === 0) {
-      const empty = document.createElement("div");
-      empty.style.cssText = "grid-column:1 / -1;padding:18px;text-align:center;color:var(--muted);background:var(--card);border:1px solid var(--border);border-radius:10px;";
-      empty.textContent = "業種・工種がありません。「マスタ編集」から追加してください。";
-      grid.appendChild(empty);
+      grid.innerHTML = `<div style="grid-column:1/-1;padding:20px;text-align:center;color:var(--muted);">業種・工種区分がありません。「マスタ編集 → 区分管理」から追加できます。</div>`;
     } else {
-      indGroups.forEach((grp) => {
+      indGroups.forEach((g) => {
         const card = document.createElement("div");
-        const isSel = state.selectedIndustryIds.includes(grp.id);
+        const isSel = state.selectedIndustryIds.includes(g.id);
         card.className = "industry-card" + (isSel ? " selected" : "");
+
         const title = document.createElement("span");
-        title.textContent = grp.name;
+        title.textContent = g.name;
         const sub = document.createElement("span");
         sub.className = "sub-count";
-        sub.textContent = `登録 ${grp.items.length}品目`;
+        sub.textContent = `登録 ${g.items.length}品目`;
+
         card.appendChild(title);
         card.appendChild(sub);
         card.addEventListener("click", () => {
-          if (state.selectedIndustryIds.includes(grp.id)) {
-            state.selectedIndustryIds = state.selectedIndustryIds.filter((x) => x !== grp.id);
+          if (state.selectedIndustryIds.includes(g.id)) {
+            state.selectedIndustryIds = state.selectedIndustryIds.filter((x) => x !== g.id);
           } else {
-            state.selectedIndustryIds.push(grp.id);
+            state.selectedIndustryIds.push(g.id);
           }
           saveState();
           renderSelectView();
@@ -3312,27 +3198,35 @@
     }
 
     const startBtn = document.getElementById("startBtn");
-    const n = state.selectedIndustryIds.length;
-    startBtn.disabled = n === 0;
-    startBtn.textContent = `リストを作成（${n}業種選択中）`;
+    const nInd = state.selectedIndustryIds.length;
+    const nCond = state.selectedConditionIds.length;
+    startBtn.disabled = nInd === 0 && nCond === 0;
+    if (nInd === 0 && nCond > 0) {
+      startBtn.textContent = `リストを作成（条件 ${nCond}件選択中）`;
+    } else if (nCond > 0) {
+      startBtn.textContent = `リストを作成（業種 ${nInd}・条件 ${nCond}選択中）`;
+    } else {
+      startBtn.textContent = `リストを作成（${nInd}業種選択中）`;
+    }
   }
 
-  // Build Deduplicated Checklist (respects group order AND item order)
+  // Build Deduplicated Checklist preserving exact master group order and item order
   function buildChecklist() {
-    const targetGroups = [];
-    if (state.includeCommon) {
-      getGroupsByType("common").forEach((g) => targetGroups.push(g));
+    const hasProgress = state.items.some((i) => i.checked || i.charged);
+    if (hasProgress && !confirm("新しいリストを作成すると、現在の積載・充電チェックがリセットされます。続けますか？（業務名・実施日は保持されます）")) {
+      return;
     }
-    // Iterate in master order (not click order) for predictable checklist & print order
-    getGroupsByType("condition").forEach((g) => {
-      if (state.selectedConditionIds.includes(g.id)) targetGroups.push(g);
-    });
-    getGroupsByType("industry").forEach((g) => {
-      if (state.selectedIndustryIds.includes(g.id)) targetGroups.push(g);
-    });
+
+    const activeIds = new Set([
+      ...state.selectedCommonIds,
+      ...state.selectedConditionIds,
+      ...state.selectedIndustryIds
+    ]);
+    // Follow exact order defined in masterData.groups
+    const orderedGroups = state.masterData.groups.filter((g) => activeIds.has(g.id));
 
     const map = new Map();
-    targetGroups.forEach((grp) => {
+    orderedGroups.forEach((grp) => {
       grp.items.forEach((entry) => {
         const key = entry.name.trim();
         const qty = Math.max(1, parseInt(entry.qty, 10) || 1);
@@ -3348,12 +3242,12 @@
             existing.options = options;
             existing.selectedOption = selectedOption;
           }
-          if (!existing.sources.some((s) => s.groupId === grp.id)) {
-            existing.sources.push({ groupId: grp.id, label: grp.name });
+          if (!existing.sources.includes(grp.name)) {
+            existing.sources.push(grp.name);
           }
         } else {
           map.set(key, {
-            id: generateId("chk"),
+            id: genId("item"),
             name: key,
             qty,
             checked: false,
@@ -3361,7 +3255,7 @@
             charged: false,
             options,
             selectedOption,
-            sources: [{ groupId: grp.id, label: grp.name }]
+            sources: [grp.name]
           });
         }
       });
@@ -3373,6 +3267,7 @@
     switchView("list");
   }
 
+  // Left-swipe handlers for checklist
   function closeOpenRow(exceptContent = null) {
     if (openRowEl && openRowEl !== exceptContent) {
       openRowEl.style.transform = "translateX(0px)";
@@ -3381,7 +3276,6 @@
     }
   }
 
-  // Left-swipe handlers for checklist rows
   function startDrag(contentEl, x, y) {
     closeOpenRow(contentEl);
     activeDrag = { el: contentEl, startX: x, startY: y, currentX: 0, isHorizontal: null };
@@ -3392,10 +3286,8 @@
     if (!activeDrag) return;
     const dx = x - activeDrag.startX;
     const dy = y - activeDrag.startY;
-    if (activeDrag.isHorizontal === null) {
-      if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
-        activeDrag.isHorizontal = Math.abs(dx) > Math.abs(dy);
-      }
+    if (activeDrag.isHorizontal === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+      activeDrag.isHorizontal = Math.abs(dx) > Math.abs(dy);
     }
     if (!activeDrag.isHorizontal) return;
     const baseOffset = activeDrag.el.dataset.open === "true" ? -ACTION_WIDTH : 0;
@@ -3424,12 +3316,8 @@
     activeDrag = null;
   }
 
-  window.addEventListener("mousemove", (e) => {
-    if (activeDrag) moveDrag(e.clientX, e.clientY);
-  });
-  window.addEventListener("mouseup", () => {
-    if (activeDrag) endDrag();
-  });
+  window.addEventListener("mousemove", (e) => { if (activeDrag) moveDrag(e.clientX, e.clientY); });
+  window.addEventListener("mouseup", () => { if (activeDrag) endDrag(); });
 
   function attachLeftSwipe(contentEl) {
     contentEl.addEventListener("touchstart", (e) => {
@@ -3453,180 +3341,52 @@
     });
   }
 
-  // Reusable Pointer-Event Drag Reordering (works on iOS Safari touch AND desktop mouse)
-  function clearDropIndicators(containerEl) {
-    containerEl.querySelectorAll(".drop-before, .drop-after").forEach((el) => {
-      el.classList.remove("drop-before", "drop-after");
-    });
-  }
-
-  function computeTargetIndex(containerEl, draggedRowEl, clientY) {
-    const others = Array.from(containerEl.querySelectorAll(".master-item-row")).filter((el) => el !== draggedRowEl);
-    let targetIdx = 0;
-    for (const el of others) {
-      const rect = el.getBoundingClientRect();
-      const mid = rect.top + rect.height / 2;
-      if (clientY > mid) {
-        targetIdx += 1;
-      } else {
-        break;
-      }
-    }
-    return { targetIdx, others };
-  }
-
-  function stopReorderDrag(commit) {
-    if (!activeReorderDrag) return;
-    const drag = activeReorderDrag;
-    activeReorderDrag = null;
-    if (drag.scrollTimer) clearInterval(drag.scrollTimer);
-    drag.rowEl.classList.remove("is-dragging");
-    drag.rowEl.style.transform = "";
-    clearDropIndicators(drag.containerEl);
-    if (commit && drag.targetIdx !== null && drag.targetIdx !== drag.fromIdx) {
-      drag.onReorder(drag.fromIdx, drag.targetIdx);
-    }
-  }
-
-  function attachReorderHandle(handleEl, rowEl, containerEl, fromIdx, onReorder) {
-    handleEl.addEventListener("pointerdown", (e) => {
-      if (e.pointerType === "mouse" && e.button !== 0) return;
-      e.preventDefault();
-      e.stopPropagation();
-      try {
-        handleEl.setPointerCapture(e.pointerId);
-      } catch (err) {}
-
-      rowEl.classList.add("is-dragging");
-      activeReorderDrag = {
-        pointerId: e.pointerId,
-        handleEl,
-        rowEl,
-        containerEl,
-        fromIdx,
-        targetIdx: fromIdx,
-        startClientY: e.clientY,
-        lastClientY: e.clientY,
-        startScrollY: window.scrollY,
-        onReorder,
-        scrollTimer: setInterval(() => {
-          if (!activeReorderDrag) return;
-          const y = activeReorderDrag.lastClientY;
-          const edge = 76;
-          if (y < edge) {
-            window.scrollBy(0, -10);
-          } else if (y > window.innerHeight - edge) {
-            window.scrollBy(0, 10);
-          }
-          const dy = (activeReorderDrag.lastClientY - activeReorderDrag.startClientY) + (window.scrollY - activeReorderDrag.startScrollY);
-          activeReorderDrag.rowEl.style.transform = `translateY(${dy}px)`;
-          updateDropTarget(activeReorderDrag);
-        }, 20)
-      };
-    });
-
-    handleEl.addEventListener("pointermove", (e) => {
-      if (!activeReorderDrag || activeReorderDrag.pointerId !== e.pointerId) return;
-      e.preventDefault();
-      activeReorderDrag.lastClientY = e.clientY;
-      const dy = (e.clientY - activeReorderDrag.startClientY) + (window.scrollY - activeReorderDrag.startScrollY);
-      rowEl.style.transform = `translateY(${dy}px)`;
-      updateDropTarget(activeReorderDrag);
-    });
-
-    handleEl.addEventListener("pointerup", (e) => {
-      if (!activeReorderDrag || activeReorderDrag.pointerId !== e.pointerId) return;
-      updateDropTarget(activeReorderDrag);
-      stopReorderDrag(true);
-    });
-
-    handleEl.addEventListener("pointercancel", (e) => {
-      if (!activeReorderDrag || activeReorderDrag.pointerId !== e.pointerId) return;
-      stopReorderDrag(false);
-    });
-  }
-
-  function updateDropTarget(drag) {
-    const { targetIdx, others } = computeTargetIndex(drag.containerEl, drag.rowEl, drag.lastClientY);
-    drag.targetIdx = targetIdx;
-    clearDropIndicators(drag.containerEl);
-    if (others.length === 0) return;
-    if (targetIdx < others.length) {
-      others[targetIdx].classList.add("drop-before");
-    } else {
-      others[others.length - 1].classList.add("drop-after");
-    }
-  }
-
-  function moveArrayItem(arr, fromIdx, toIdx) {
-    if (fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || fromIdx >= arr.length || toIdx >= arr.length) return false;
-    const [moved] = arr.splice(fromIdx, 1);
-    arr.splice(toIdx, 0, moved);
-    return true;
-  }
-
-  function reorderGroupsWithinType(type, fromIdx, toIdx) {
-    const typed = getGroupsByType(type);
-    if (!moveArrayItem(typed, fromIdx, toIdx)) return;
-    const rebuilt = [];
-    ["common", "condition", "industry"].forEach((t) => {
-      rebuilt.push(...(t === type ? typed : getGroupsByType(t)));
-    });
-    state.master.groups = rebuilt;
-    touchMasterTimestamp();
-    saveState();
-    renderGroupManager();
-  }
-
+  // Date & formatting helpers
   function formatDateJP(isoStr) {
     if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return "";
     const [y, m, d] = isoStr.split("-");
     return `${y}年${Number(m)}月${Number(d)}日`;
   }
 
-  function formatNowJP() {
-    const now = new Date();
-    const y = now.getFullYear();
-    const m = String(now.getMonth() + 1).padStart(2, "0");
-    const d = String(now.getDate()).padStart(2, "0");
-    const hh = String(now.getHours()).padStart(2, "0");
-    const mm = String(now.getMinutes()).padStart(2, "0");
-    return `${y}/${m}/${d} ${hh}:${mm}`;
+  function formatNowJP(dateObj = new Date()) {
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${dateObj.getFullYear()}/${pad(dateObj.getMonth() + 1)}/${pad(dateObj.getDate())} ${pad(dateObj.getHours())}:${pad(dateObj.getMinutes())}`;
+  }
+
+  function formatIsoShort(isoStr) {
+    const d = new Date(isoStr);
+    if (Number.isNaN(d.getTime())) return isoStr || "不明";
+    return formatNowJP(d);
   }
 
   function buildScopeLabelList() {
-    const labels = [];
-    if (state.includeCommon) {
-      getGroupsByType("common").forEach((g) => labels.push(g.name));
-    }
-    getGroupsByType("condition").forEach((g) => {
-      if (state.selectedConditionIds.includes(g.id)) labels.push(g.name);
-    });
-    getGroupsByType("industry").forEach((g) => {
-      if (state.selectedIndustryIds.includes(g.id)) labels.push(g.name);
-    });
-    return labels;
+    const activeIds = new Set([
+      ...state.selectedCommonIds,
+      ...state.selectedConditionIds,
+      ...state.selectedIndustryIds
+    ]);
+    return state.masterData.groups.filter((g) => activeIds.has(g.id)).map((g) => g.name);
   }
 
-  // Always renders the FULL checklist into #printSheet with repeating header on every page
+  // Dedicated A4 Print Sheet
   function renderPrintSheet() {
     const sheet = document.getElementById("printSheet");
     if (!sheet) return;
 
     const projectName = (state.projectName || "").trim();
-    const projectHtml = projectName
-      ? escapeHtml(projectName)
-      : '<span style="color:#555;font-weight:400;">（未入力：手書きで記入）</span>';
+    let projectFontPt = 9.8;
+    if (projectName.length > 40) projectFontPt = 6.6;
+    else if (projectName.length > 28) projectFontPt = 7.5;
+    else if (projectName.length > 18) projectFontPt = 8.4;
+    const projectHtml = `<span class="print-project-inline" style="font-size:${projectFontPt}pt;">（業務名）${escapeHtml(projectName)}</span>`;
 
     const dateFormatted = formatDateJP(state.workDate);
-    const dateHtml = dateFormatted ? escapeHtml(dateFormatted) : "　　　　年　　月　　日";
+    const dateHtml = dateFormatted ? escapeHtml(dateFormatted) : "　　年　月　日";
 
     const scopeLabels = buildScopeLabelList();
-    const scopeText = scopeLabels.length > 0 ? scopeLabels.join(" ／ ") : "未選択";
+    const scopeText = scopeLabels.length > 0 ? scopeLabels.join("／") : "未選択";
     const filterActive = state.hideChecked || state.onlyCharge;
-    const filterNoteHtml = filterActive
-      ? '　<span class="print-filter-note">※画面フィルタ中ですが全品目を出力しています</span>'
-      : "";
+    const filterNoteHtml = filterActive ? ' <span class="print-filter-note">※全品目出力</span>' : "";
 
     const rowsHtml = state.items.length === 0
       ? '<tr class="print-empty-row"><td colspan="6">チェックリスト項目がありません</td></tr>'
@@ -3635,13 +3395,10 @@
           const optionHtml = (item.options && item.options.length > 0 && item.selectedOption)
             ? `<div class="print-item-option">機種: ${escapeHtml(item.selectedOption)}</div>`
             : "";
-          const srcText = (item.sources && item.sources.length > 0)
-            ? item.sources.map((s) => formatSourceLabel(s)).filter(Boolean).join("・")
-            : "";
+          const srcText = (item.sources && item.sources.length > 0) ? item.sources.join("・") : "";
           const chargeHtml = item.needsCharge
             ? `<span class="print-charge-box">${item.charged ? "✓" : ""}</span>${item.charged ? "済" : "⚡"}`
             : '<span class="print-dash">—</span>';
-
           return `
             <tr>
               <td class="print-cell-center"><span class="print-checkbox">${checkMark}</span></td>
@@ -3659,23 +3416,29 @@
 
     sheet.innerHTML = `
       <table class="print-table">
+        <colgroup>
+          <col class="col-check" />
+          <col class="col-name" />
+          <col class="col-src" />
+          <col class="col-qty" />
+          <col class="col-charge" />
+          <col class="col-note" />
+        </colgroup>
         <thead>
           <tr>
             <th colspan="6" class="print-header-cell">
               <div class="print-title-row">
                 <span class="print-doc-title">道具チェックリスト</span>
+                ${projectHtml}
                 <span class="print-meta-right">出力: ${escapeHtml(formatNowJP())} ／ 全 ${state.items.length} 品目</span>
               </div>
-              <div class="print-project-box">
-                <span class="print-project-label">業務名：</span>
-                <span class="print-project-value">${projectHtml}</span>
-              </div>
               <div class="print-submeta-row">
-                <span>実施日：${dateHtml}</span>
-                <span>積込確認者：＿＿＿＿＿＿＿＿＿＿</span>
-                <span>最終確認：<span class="print-checkbox" style="width:8.5pt;height:8.5pt;margin-left:2pt;"></span></span>
+                <div class="print-submeta-left">
+                  <span class="print-date-inline">実施日：${dateHtml}</span>
+                  <span class="print-scope-inline">対象区分：${escapeHtml(scopeText)}${filterNoteHtml}</span>
+                </div>
+                <span class="print-submeta-right">積込確認者：<span class="print-checker-space"></span>最終確認：<span class="print-checkbox" style="width:8pt;height:8pt;margin-left:1.5pt;"></span></span>
               </div>
-              <div class="print-scope-row">対象区分：${escapeHtml(scopeText)}${filterNoteHtml}</div>
             </th>
           </tr>
           <tr class="print-col-head">
@@ -3687,9 +3450,7 @@
             <th class="col-note">備考</th>
           </tr>
         </thead>
-        <tbody>
-          ${rowsHtml}
-        </tbody>
+        <tbody>${rowsHtml}</tbody>
       </table>
       <div class="print-footer-memo">
         <div class="print-memo-title">特記事項・追加品・不足メモ</div>
@@ -3699,10 +3460,7 @@
   }
 
   function sanitizeFilenamePart(str) {
-    return String(str || "")
-      .replace(/[\\/:*?"<>|\r\n]+/g, "_")
-      .trim()
-      .slice(0, 60);
+    return String(str || "").replace(/[\\/:*?"<>|\r\n]+/g, "_").trim().slice(0, 60);
   }
 
   function handlePrint() {
@@ -3711,13 +3469,6 @@
       return;
     }
     const projectName = (state.projectName || "").trim();
-    if (!projectName) {
-      const proceed = confirm("業務名が未入力です。手書き記入欄付きで印刷しますか？\n（キャンセルすると業務名を入力できます）");
-      if (!proceed) {
-        document.getElementById("projectNameInput").focus();
-        return;
-      }
-    }
     renderPrintSheet();
     const safeProject = sanitizeFilenamePart(projectName);
     document.title = safeProject ? `${BASE_TITLE}_${safeProject}` : BASE_TITLE;
@@ -3729,11 +3480,9 @@
     const safeProject = sanitizeFilenamePart(state.projectName);
     document.title = safeProject ? `${BASE_TITLE}_${safeProject}` : BASE_TITLE;
   });
+  window.addEventListener("afterprint", () => { document.title = BASE_TITLE; });
 
-  window.addEventListener("afterprint", () => {
-    document.title = BASE_TITLE;
-  });
-
+  // Render Checklist
   function renderChecklist() {
     const projectInput = document.getElementById("projectNameInput");
     if (projectInput.value !== state.projectName) projectInput.value = state.projectName;
@@ -3742,32 +3491,20 @@
 
     const tagsEl = document.getElementById("selectedTags");
     tagsEl.innerHTML = "";
-    if (state.includeCommon) {
-      getGroupsByType("common").forEach((g) => {
-        const span = document.createElement("span");
-        span.className = "tag";
-        span.textContent = g.name;
-        tagsEl.appendChild(span);
-      });
-    }
-    getGroupsByType("condition").forEach((g) => {
-      if (!state.selectedConditionIds.includes(g.id)) return;
+    const activeIds = new Set([
+      ...state.selectedCommonIds,
+      ...state.selectedConditionIds,
+      ...state.selectedIndustryIds
+    ]);
+    state.masterData.groups.filter((g) => activeIds.has(g.id)).forEach((g) => {
       const span = document.createElement("span");
-      span.className = "tag cond";
-      span.textContent = g.name;
-      tagsEl.appendChild(span);
-    });
-    getGroupsByType("industry").forEach((g) => {
-      if (!state.selectedIndustryIds.includes(g.id)) return;
-      const span = document.createElement("span");
-      span.className = "tag";
+      span.className = "tag" + (g.type === "condition" ? " cond" : g.type === "common" ? " common" : "");
       span.textContent = g.name;
       tagsEl.appendChild(span);
     });
 
     const done = state.items.filter((i) => i.checked).length;
     document.getElementById("progressText").textContent = `積載完了: ${done} / ${state.items.length}`;
-
     const chargeItems = state.items.filter((i) => i.needsCharge);
     const chargeDone = chargeItems.filter((i) => i.charged).length;
     document.getElementById("chargeProgressText").textContent = `⚡充電確認: ${chargeDone} / ${chargeItems.length}`;
@@ -3775,9 +3512,7 @@
     const hideCheckedBtn = document.getElementById("hideCheckedBtn");
     hideCheckedBtn.classList.toggle("active", state.hideChecked);
     hideCheckedBtn.textContent = state.hideChecked ? "全項目表示" : "未積載のみ";
-
-    const onlyChargeBtn = document.getElementById("onlyChargeBtn");
-    onlyChargeBtn.classList.toggle("active", state.onlyCharge);
+    document.getElementById("onlyChargeBtn").classList.toggle("active", state.onlyCharge);
 
     let visibleItems = state.items;
     if (state.hideChecked) visibleItems = visibleItems.filter((i) => !i.checked);
@@ -3799,7 +3534,6 @@
 
       const actions = document.createElement("div");
       actions.className = "swipe-actions";
-
       const editBtn = document.createElement("button");
       editBtn.type = "button";
       editBtn.className = "action-btn action-edit";
@@ -3815,7 +3549,6 @@
         saveState();
         renderChecklist();
       });
-
       actions.appendChild(editBtn);
       actions.appendChild(delBtn);
 
@@ -3836,10 +3569,7 @@
       main.className = "item-main";
       main.addEventListener("click", (e) => {
         if (["SELECT", "OPTION"].includes(e.target.tagName)) return;
-        if (content.dataset.open === "true") {
-          closeOpenRow();
-          return;
-        }
+        if (content.dataset.open === "true") { closeOpenRow(); return; }
         item.checked = !item.checked;
         saveState();
         renderChecklist();
@@ -3872,14 +3602,11 @@
       const sub = document.createElement("div");
       sub.className = "item-sub";
       if (item.sources && item.sources.length > 0) {
-        const cleanSources = item.sources.map((s) => formatSourceLabel(s)).filter(Boolean);
-        if (cleanSources.length > 0) {
-          const sSpan = document.createElement("span");
-          sSpan.textContent = cleanSources.length > 1
-            ? `重複統合 (${cleanSources.join("・")})`
-            : cleanSources[0];
-          sub.appendChild(sSpan);
-        }
+        const sSpan = document.createElement("span");
+        sSpan.textContent = item.sources.length > 1
+          ? `重複統合 (${item.sources.join("・")})`
+          : item.sources[0];
+        sub.appendChild(sSpan);
       }
       main.appendChild(sub);
 
@@ -3902,24 +3629,17 @@
 
       const qtyBox = document.createElement("div");
       qtyBox.className = "qty-control";
-
       const minusBtn = document.createElement("button");
       minusBtn.type = "button";
       minusBtn.className = "qty-btn";
       minusBtn.textContent = "−";
       minusBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        if (item.qty > 1) {
-          item.qty -= 1;
-          saveState();
-          renderChecklist();
-        }
+        if (item.qty > 1) { item.qty -= 1; saveState(); renderChecklist(); }
       });
-
       const qtyVal = document.createElement("span");
       qtyVal.className = "qty-val";
       qtyVal.textContent = `${item.qty}`;
-
       const plusBtn = document.createElement("button");
       plusBtn.type = "button";
       plusBtn.className = "qty-btn";
@@ -3930,7 +3650,6 @@
         saveState();
         renderChecklist();
       });
-
       qtyBox.appendChild(minusBtn);
       qtyBox.appendChild(qtyVal);
       qtyBox.appendChild(plusBtn);
@@ -3945,360 +3664,319 @@
     renderPrintSheet();
   }
 
-  // Step 3: Master View (sub-view switch: items vs groups)
-  function renderMasterView() {
-    ensureSelectionIntegrity();
-    const isItems = state.masterSubView !== "groups";
-    const itemsBtn = document.getElementById("subnavItemsBtn");
-    const groupsBtn = document.getElementById("subnavGroupsBtn");
-    itemsBtn.classList.toggle("active", isItems);
-    itemsBtn.setAttribute("aria-selected", String(isItems));
-    groupsBtn.classList.toggle("active", !isItems);
-    groupsBtn.setAttribute("aria-selected", String(!isItems));
+  // Pointer Events Drag & Drop Reorder Helper
+  function attachPointerSort(handleEl, rowEl, containerEl, index, onMoveComplete) {
+    handleEl.addEventListener("pointerdown", (e) => {
+      if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+      e.preventDefault();
+      try { handleEl.setPointerCapture(e.pointerId); } catch (err) {}
+      activeSortDrag = {
+        pointerId: e.pointerId,
+        containerEl,
+        fromIndex: index,
+        targetIndex: index,
+        rowEl,
+        onMoveComplete
+      };
+      rowEl.classList.add("dragging-item");
+    });
 
-    document.getElementById("masterItemsPane").classList.toggle("hidden", !isItems);
-    document.getElementById("masterGroupsPane").classList.toggle("hidden", isItems);
+    handleEl.addEventListener("pointermove", (e) => {
+      if (!activeSortDrag || activeSortDrag.pointerId !== e.pointerId) return;
+      const rows = Array.from(activeSortDrag.containerEl.querySelectorAll(".master-item-row"));
+      rows.forEach((r) => r.classList.remove("drag-over-item"));
+      const hit = rows.findIndex((r) => {
+        const rect = r.getBoundingClientRect();
+        return e.clientY >= rect.top && e.clientY <= rect.bottom;
+      });
+      if (hit !== -1) {
+        activeSortDrag.targetIndex = hit;
+        if (hit !== activeSortDrag.fromIndex) rows[hit].classList.add("drag-over-item");
+      }
+    });
 
-    if (isItems) {
-      renderMasterItemsEditor();
+    const finishSort = (e) => {
+      if (!activeSortDrag || activeSortDrag.pointerId !== e.pointerId) return;
+      const { containerEl: cEl, fromIndex, targetIndex, rowEl: rEl, onMoveComplete: cb } = activeSortDrag;
+      cEl.querySelectorAll(".master-item-row").forEach((r) => r.classList.remove("drag-over-item"));
+      rEl.classList.remove("dragging-item");
+      try { handleEl.releasePointerCapture(e.pointerId); } catch (err) {}
+      activeSortDrag = null;
+      if (targetIndex !== fromIndex && targetIndex >= 0) {
+        cb(fromIndex, targetIndex);
+      }
+    };
+
+    handleEl.addEventListener("pointerup", finishSort);
+    handleEl.addEventListener("pointercancel", finishSort);
+  }
+
+  function moveArrayElement(arr, fromIdx, toIdx) {
+    if (fromIdx < 0 || toIdx < 0 || fromIdx >= arr.length || toIdx >= arr.length || fromIdx === toIdx) return;
+    const [moved] = arr.splice(fromIdx, 1);
+    arr.splice(toIdx, 0, moved);
+  }
+
+  // Master Editor
+  function renderMasterEditor() {
+    pruneSelections();
+    const isGroupsMode = state.masterMode === "groups";
+    document.getElementById("modeItemsBtn").classList.toggle("active", !isGroupsMode);
+    document.getElementById("modeGroupsBtn").classList.toggle("active", isGroupsMode);
+    document.getElementById("masterItemsSection").classList.toggle("hidden", isGroupsMode);
+    document.getElementById("masterGroupsSection").classList.toggle("hidden", !isGroupsMode);
+
+    const totalItems = state.masterData.groups.reduce((sum, g) => sum + g.items.length, 0);
+    document.getElementById("ioMetaInfo").textContent =
+      `アプリ v${APP_VERSION} ／ スキーマ v${SCHEMA_VERSION} ／ ${state.masterData.groups.length}区分・計${totalItems}品目 ／ 最終更新: ${formatIsoShort(state.masterData.updatedAt)}`;
+
+    if (isGroupsMode) {
+      renderMasterGroupManager();
     } else {
-      renderGroupManager();
+      renderMasterItemsPanel();
     }
   }
 
-  function renderMasterItemsEditor() {
-    const groups = state.master.groups;
-    let activeGroup = getGroupById(state.activeMasterGroupId) || groups[0];
-    if (!activeGroup) return;
-    state.activeMasterGroupId = activeGroup.id;
-
+  function renderMasterItemsPanel() {
     const tabsEl = document.getElementById("masterTabs");
     tabsEl.innerHTML = "";
-    groups.forEach((grp) => {
+    state.masterData.groups.forEach((grp) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "master-tab"
-        + (grp.type === "condition" ? " cond-tab" : "")
-        + (activeGroup.id === grp.id ? " active" : "");
-      const prefix = grp.type === "condition" ? "条件:" : "";
+      btn.className = "master-tab" + (state.activeMasterGroupId === grp.id ? " active" : "");
+      const prefix = grp.type === "condition" ? "条件：" : "";
       btn.textContent = `${prefix}${grp.name} (${grp.items.length})`;
       btn.addEventListener("click", () => {
         state.activeMasterGroupId = grp.id;
         saveState();
-        renderMasterItemsEditor();
+        renderMasterItemsPanel();
       });
       tabsEl.appendChild(btn);
     });
 
-    const typeLabel = activeGroup.type === "common" ? "基本装備" : (activeGroup.type === "condition" ? "条件付き" : "業種・工種");
-    const pillClass = activeGroup.type === "common" ? "common" : (activeGroup.type === "condition" ? "cond" : "");
-    document.getElementById("activeGroupTitle").innerHTML =
-      `${escapeHtml(activeGroup.name)}<span class="group-type-pill ${pillClass}">${typeLabel}</span>`;
-
     const listEl = document.getElementById("masterItemList");
     listEl.innerHTML = "";
-    const items = activeGroup.items;
-
-    if (items.length === 0) {
+    const activeGrp = getGroupById(state.activeMasterGroupId);
+    if (!activeGrp || activeGrp.items.length === 0) {
       listEl.innerHTML = `<div style="padding:16px;text-align:center;color:var(--muted);">登録された道具がありません</div>`;
       return;
     }
 
-    items.forEach((item, idx) => {
+    activeGrp.items.forEach((item, idx) => {
       const row = document.createElement("div");
       row.className = "master-item-row";
 
-      const handle = document.createElement("div");
-      handle.className = "drag-handle" + (items.length < 2 ? " disabled" : "");
+      const handle = document.createElement("span");
+      handle.className = "drag-handle";
       handle.textContent = "⋮⋮";
-      handle.title = "ドラッグして並べ替え";
-      handle.setAttribute("aria-label", `${item.name}をドラッグして並べ替え`);
-      if (items.length >= 2) {
-        attachReorderHandle(handle, row, listEl, idx, (fromIdx, toIdx) => {
-          if (moveArrayItem(activeGroup.items, fromIdx, toIdx)) {
-            touchMasterTimestamp();
-            saveState();
-            renderMasterItemsEditor();
-          }
-        });
-      }
+      handle.title = "ドラッグして並び替え";
+      handle.setAttribute("aria-label", "ドラッグして並び替え");
 
-      const body = document.createElement("div");
-      body.className = "row-body";
+      const moveBox = document.createElement("div");
+      moveBox.className = "move-btns";
+      const upBtn = document.createElement("button");
+      upBtn.type = "button";
+      upBtn.className = "move-btn";
+      upBtn.textContent = "▲";
+      upBtn.disabled = idx === 0;
+      upBtn.setAttribute("aria-label", "上へ移動");
+      upBtn.addEventListener("click", () => {
+        moveArrayElement(activeGrp.items, idx, idx - 1);
+        touchMasterUpdatedAt();
+        saveState();
+        renderMasterEditor();
+      });
+      const downBtn = document.createElement("button");
+      downBtn.type = "button";
+      downBtn.className = "move-btn";
+      downBtn.textContent = "▼";
+      downBtn.disabled = idx === activeGrp.items.length - 1;
+      downBtn.setAttribute("aria-label", "下へ移動");
+      downBtn.addEventListener("click", () => {
+        moveArrayElement(activeGrp.items, idx, idx + 1);
+        touchMasterUpdatedAt();
+        saveState();
+        renderMasterEditor();
+      });
+      moveBox.appendChild(upBtn);
+      moveBox.appendChild(downBtn);
 
       const info = document.createElement("div");
-      info.className = "row-info";
+      info.style.flex = "1";
+      info.style.minWidth = "0";
       const chargeTag = item.needsCharge ? `<span class="badge-mini badge-charge">⚡要充電</span>` : "";
       const optTag = (item.options && item.options.length > 0)
         ? `<span class="badge-mini badge-opt">選択式(${item.options.length}種)</span>`
         : "";
       info.innerHTML = `
-        <div class="row-title">${escapeHtml(item.name)}${chargeTag}${optTag}</div>
-        <div class="row-meta">順序: ${idx + 1} ／ 数量: ${Number(item.qty) || 1}</div>
+        <div style="font-weight:600;font-size:0.89rem;word-break:break-word;">${escapeHtml(item.name)}${chargeTag}${optTag}</div>
+        <div style="font-size:0.73rem;color:var(--muted);">数量: ${Number(item.qty) || 1}</div>
       `;
 
-      const controls = document.createElement("div");
-      controls.className = "row-controls";
-
-      const upBtn = document.createElement("button");
-      upBtn.type = "button";
-      upBtn.className = "move-btn";
-      upBtn.textContent = "↑";
-      upBtn.disabled = idx === 0;
-      upBtn.setAttribute("aria-label", `${item.name}を1つ上へ`);
-      upBtn.addEventListener("click", () => {
-        if (moveArrayItem(activeGroup.items, idx, idx - 1)) {
-          touchMasterTimestamp();
-          saveState();
-          renderMasterItemsEditor();
-        }
-      });
-
-      const downBtn = document.createElement("button");
-      downBtn.type = "button";
-      downBtn.className = "move-btn";
-      downBtn.textContent = "↓";
-      downBtn.disabled = idx === items.length - 1;
-      downBtn.setAttribute("aria-label", `${item.name}を1つ下へ`);
-      downBtn.addEventListener("click", () => {
-        if (moveArrayItem(activeGroup.items, idx, idx + 1)) {
-          touchMasterTimestamp();
-          saveState();
-          renderMasterItemsEditor();
-        }
-      });
-
+      const btns = document.createElement("div");
+      btns.className = "row-actions";
       const editBtn = document.createElement("button");
       editBtn.type = "button";
-      editBtn.className = "secondary-btn row-btn-sm";
+      editBtn.className = "secondary-btn";
+      editBtn.style.padding = "5px 9px";
+      editBtn.style.fontSize = "0.78rem";
       editBtn.textContent = "編集";
       editBtn.addEventListener("click", () => openEditModal("master", idx));
 
       const delBtn = document.createElement("button");
       delBtn.type = "button";
-      delBtn.className = "danger-btn row-btn-sm";
+      delBtn.className = "danger-btn";
+      delBtn.style.padding = "5px 9px";
+      delBtn.style.fontSize = "0.78rem";
       delBtn.textContent = "削除";
       delBtn.addEventListener("click", () => {
-        if (!confirm(`「${item.name}」を${activeGroup.name}のマスタから削除しますか？`)) return;
-        activeGroup.items.splice(idx, 1);
-        touchMasterTimestamp();
+        activeGrp.items.splice(idx, 1);
+        touchMasterUpdatedAt();
         saveState();
-        renderMasterItemsEditor();
+        renderMasterEditor();
       });
-
-      controls.appendChild(upBtn);
-      controls.appendChild(downBtn);
-      controls.appendChild(editBtn);
-      controls.appendChild(delBtn);
-
-      body.appendChild(info);
-      body.appendChild(controls);
+      btns.appendChild(editBtn);
+      btns.appendChild(delBtn);
 
       row.appendChild(handle);
-      row.appendChild(body);
+      row.appendChild(moveBox);
+      row.appendChild(info);
+      row.appendChild(btns);
+
+      attachPointerSort(handle, row, listEl, idx, (fromIdx, toIdx) => {
+        moveArrayElement(activeGrp.items, fromIdx, toIdx);
+        touchMasterUpdatedAt();
+        saveState();
+        renderMasterEditor();
+      });
+
       listEl.appendChild(row);
     });
   }
 
-  function renderGroupSection(containerEl, type, emptyMessage) {
-    containerEl.innerHTML = "";
-    const groups = getGroupsByType(type);
-    if (groups.length === 0) {
-      containerEl.innerHTML = `<div style="padding:12px;text-align:center;color:var(--muted);font-size:0.84rem;">${escapeHtml(emptyMessage)}</div>`;
-      return;
-    }
+  function renderMasterGroupManager() {
+    const listEl = document.getElementById("masterGroupList");
+    listEl.innerHTML = "";
+    const groups = state.masterData.groups;
 
     groups.forEach((grp, idx) => {
       const row = document.createElement("div");
       row.className = "master-item-row";
 
-      const canReorder = type !== "common" && groups.length >= 2;
-      const handle = document.createElement("div");
-      handle.className = "drag-handle" + (canReorder ? "" : " disabled");
+      const handle = document.createElement("span");
+      handle.className = "drag-handle";
       handle.textContent = "⋮⋮";
-      handle.title = canReorder ? "ドラッグして並べ替え" : "固定";
-      if (canReorder) {
-        attachReorderHandle(handle, row, containerEl, idx, (fromIdx, toIdx) => {
-          reorderGroupsWithinType(type, fromIdx, toIdx);
-        });
-      }
+      handle.title = "ドラッグして区分を並び替え";
+      handle.setAttribute("aria-label", "ドラッグして区分を並び替え");
 
-      const body = document.createElement("div");
-      body.className = "row-body";
+      const moveBox = document.createElement("div");
+      moveBox.className = "move-btns";
+      const upBtn = document.createElement("button");
+      upBtn.type = "button";
+      upBtn.className = "move-btn";
+      upBtn.textContent = "▲";
+      upBtn.disabled = idx === 0;
+      upBtn.addEventListener("click", () => {
+        moveArrayElement(groups, idx, idx - 1);
+        touchMasterUpdatedAt();
+        saveState();
+        renderMasterEditor();
+      });
+      const downBtn = document.createElement("button");
+      downBtn.type = "button";
+      downBtn.className = "move-btn";
+      downBtn.textContent = "▼";
+      downBtn.disabled = idx === groups.length - 1;
+      downBtn.addEventListener("click", () => {
+        moveArrayElement(groups, idx, idx + 1);
+        touchMasterUpdatedAt();
+        saveState();
+        renderMasterEditor();
+      });
+      moveBox.appendChild(upBtn);
+      moveBox.appendChild(downBtn);
 
       const info = document.createElement("div");
-      info.className = "row-info";
+      info.style.flex = "1";
+      info.style.minWidth = "0";
+      const typeLabel = GROUP_TYPE_LABEL[grp.type] || "業種";
+      const typeClass = `badge-type-${grp.type}`;
       info.innerHTML = `
-        <div class="row-title">${escapeHtml(grp.name)}</div>
-        <div class="row-meta">登録 ${grp.items.length}品目</div>
+        <div style="font-weight:700;font-size:0.9rem;word-break:break-word;">${escapeHtml(grp.name)}<span class="badge-mini ${typeClass}">${typeLabel}</span></div>
+        <div style="font-size:0.73rem;color:var(--muted);">登録 ${grp.items.length}品目</div>
       `;
 
-      const controls = document.createElement("div");
-      controls.className = "row-controls";
-
-      if (type !== "common") {
-        const upBtn = document.createElement("button");
-        upBtn.type = "button";
-        upBtn.className = "move-btn";
-        upBtn.textContent = "↑";
-        upBtn.disabled = idx === 0;
-        upBtn.setAttribute("aria-label", `${grp.name}を1つ上へ`);
-        upBtn.addEventListener("click", () => reorderGroupsWithinType(type, idx, idx - 1));
-
-        const downBtn = document.createElement("button");
-        downBtn.type = "button";
-        downBtn.className = "move-btn";
-        downBtn.textContent = "↓";
-        downBtn.disabled = idx === groups.length - 1;
-        downBtn.setAttribute("aria-label", `${grp.name}を1つ下へ`);
-        downBtn.addEventListener("click", () => reorderGroupsWithinType(type, idx, idx + 1));
-
-        controls.appendChild(upBtn);
-        controls.appendChild(downBtn);
-      }
-
-      const openItemsBtn = document.createElement("button");
-      openItemsBtn.type = "button";
-      openItemsBtn.className = "secondary-btn row-btn-sm";
-      openItemsBtn.textContent = "道具";
-      openItemsBtn.title = "この区分の道具を編集";
-      openItemsBtn.addEventListener("click", () => {
-        state.activeMasterGroupId = grp.id;
-        state.masterSubView = "items";
-        saveState();
-        renderMasterView();
-      });
-
+      const btns = document.createElement("div");
+      btns.className = "row-actions";
       const editBtn = document.createElement("button");
       editBtn.type = "button";
-      editBtn.className = "secondary-btn row-btn-sm";
+      editBtn.className = "secondary-btn";
+      editBtn.style.padding = "5px 9px";
+      editBtn.style.fontSize = "0.78rem";
       editBtn.textContent = "編集";
-      editBtn.addEventListener("click", () => openGroupModal(grp.id));
+      editBtn.addEventListener("click", () => openGroupEditModal(grp.id));
 
-      controls.appendChild(openItemsBtn);
-      controls.appendChild(editBtn);
-
-      if (type !== "common") {
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "danger-btn row-btn-sm";
-        delBtn.textContent = "削除";
-        delBtn.addEventListener("click", () => deleteGroup(grp.id));
-        controls.appendChild(delBtn);
-      }
-
-      body.appendChild(info);
-      body.appendChild(controls);
-      row.appendChild(handle);
-      row.appendChild(body);
-      containerEl.appendChild(row);
-    });
-  }
-
-  function renderGroupManager() {
-    renderGroupSection(document.getElementById("commonGroupList"), "common", "基本装備がありません");
-    renderGroupSection(document.getElementById("condGroupList"), "condition", "条件付き装備はありません");
-    renderGroupSection(document.getElementById("indGroupList"), "industry", "業種・工種はありません");
-    document.getElementById("condGroupCount").textContent = `${getGroupsByType("condition").length}件`;
-    document.getElementById("indGroupCount").textContent = `${getGroupsByType("industry").length}件`;
-  }
-
-  function addGroup() {
-    const nameInput = document.getElementById("newGroupNameInput");
-    const typeSelect = document.getElementById("newGroupTypeSelect");
-    const name = nameInput.value.trim();
-    const type = typeSelect.value === "condition" ? "condition" : "industry";
-    if (!name) return;
-
-    const dup = state.master.groups.find((g) => g.name === name);
-    if (dup) {
-      alert("同じ名称の区分がすでに登録されています。");
-      return;
-    }
-    const newGroup = {
-      id: generateId("grp"),
-      name,
-      type,
-      items: []
-    };
-    state.master.groups = normalizeGroupOrdering([...state.master.groups, newGroup]);
-    touchMasterTimestamp();
-    nameInput.value = "";
-    saveState();
-    renderGroupManager();
-  }
-
-  function deleteGroup(groupId) {
-    const grp = getGroupById(groupId);
-    if (!grp || grp.type === "common") return;
-    if (!confirm(`「${grp.name}」（登録 ${grp.items.length}品目）を削除しますか？\n※この区分に登録されている道具マスタも削除されます。`)) {
-      return;
-    }
-    state.master.groups = state.master.groups.filter((g) => g.id !== groupId);
-    state.selectedConditionIds = state.selectedConditionIds.filter((id) => id !== groupId);
-    state.selectedIndustryIds = state.selectedIndustryIds.filter((id) => id !== groupId);
-    // Keep existing checklist source labels readable even after group deletion
-    state.items.forEach((it) => {
-      it.sources.forEach((src) => {
-        if (src.groupId === groupId) {
-          src.groupId = null;
-          src.label = `${grp.name}（削除済）`;
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "danger-btn";
+      delBtn.style.padding = "5px 9px";
+      delBtn.style.fontSize = "0.78rem";
+      delBtn.textContent = "削除";
+      delBtn.addEventListener("click", () => {
+        if (groups.length <= 1) {
+          alert("最後の1区分は削除できません。");
+          return;
         }
+        if (!confirm(`区分「${grp.name}」（${grp.items.length}品目）を削除しますか？`)) return;
+        groups.splice(idx, 1);
+        pruneSelections();
+        touchMasterUpdatedAt();
+        saveState();
+        renderMasterEditor();
       });
+      btns.appendChild(editBtn);
+      btns.appendChild(delBtn);
+
+      row.appendChild(handle);
+      row.appendChild(moveBox);
+      row.appendChild(info);
+      row.appendChild(btns);
+
+      attachPointerSort(handle, row, listEl, idx, (fromIdx, toIdx) => {
+        moveArrayElement(groups, fromIdx, toIdx);
+        touchMasterUpdatedAt();
+        saveState();
+        renderMasterEditor();
+      });
+
+      listEl.appendChild(row);
     });
-    if (state.activeMasterGroupId === groupId) {
-      state.activeMasterGroupId = state.master.groups[0]?.id || "";
-    }
-    touchMasterTimestamp();
-    saveState();
-    renderGroupManager();
   }
 
-  function openGroupModal(groupId) {
-    const grp = getGroupById(groupId);
-    if (!grp) return;
-    groupModalId = groupId;
-    document.getElementById("editGroupNameInput").value = grp.name;
-    const typeSelect = document.getElementById("editGroupTypeSelect");
-    const typeNote = document.getElementById("editGroupTypeNote");
-    if (grp.type === "common") {
-      typeSelect.value = "industry";
-      typeSelect.disabled = true;
-      typeNote.classList.remove("hidden");
-    } else {
-      typeSelect.value = grp.type;
-      typeSelect.disabled = false;
-      typeNote.classList.add("hidden");
-    }
-    document.getElementById("groupModal").classList.add("open");
-    document.getElementById("editGroupNameInput").focus();
-  }
-
-  function closeGroupModal() {
-    groupModalId = null;
-    document.getElementById("groupModal").classList.remove("open");
-  }
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-  }
-
-  // Item Modal Functions
+  // Item Edit Modal
   function openEditModal(mode, idOrIndex) {
     modalContext = { mode, idOrIndex };
     let target = null;
+    const moveWrap = document.getElementById("editGroupMoveWrap");
+    const moveSel = document.getElementById("editGroupSelect");
+
     if (mode === "list") {
       target = state.items.find((x) => x.id === idOrIndex);
       document.getElementById("modalTitle").textContent = "チェックリスト項目を編集";
+      moveWrap.classList.add("hidden");
     } else {
-      const grp = getGroupById(state.activeMasterGroupId);
-      target = grp ? grp.items[idOrIndex] : null;
-      document.getElementById("modalTitle").textContent = `マスタ編集（${grp ? grp.name : ""}）`;
+      const activeGrp = getGroupById(state.activeMasterGroupId);
+      target = activeGrp ? activeGrp.items[idOrIndex] : null;
+      document.getElementById("modalTitle").textContent = `マスタ編集（${activeGrp ? activeGrp.name : ""}）`;
+      moveWrap.classList.remove("hidden");
+      moveSel.innerHTML = "";
+      state.masterData.groups.forEach((g) => {
+        const opt = document.createElement("option");
+        opt.value = g.id;
+        opt.textContent = `${g.type === "condition" ? "条件：" : ""}${g.name}`;
+        if (g.id === state.activeMasterGroupId) opt.selected = true;
+        moveSel.appendChild(opt);
+      });
     }
     if (!target) return;
 
@@ -4314,37 +3992,35 @@
     document.getElementById("editModal").classList.remove("open");
   }
 
-  // Event Bindings
-  document.getElementById("includeCommonChk").addEventListener("change", (e) => {
-    state.includeCommon = e.target.checked;
-    saveState();
-  });
+  // Group Edit Modal
+  function openGroupEditModal(groupId) {
+    const grp = getGroupById(groupId);
+    if (!grp) return;
+    editingGroupId = groupId;
+    document.getElementById("groupEditNameInput").value = grp.name;
+    document.getElementById("groupEditTypeSelect").value = grp.type;
+    document.getElementById("groupModal").classList.add("open");
+  }
 
+  function closeGroupEditModal() {
+    editingGroupId = null;
+    document.getElementById("groupModal").classList.remove("open");
+  }
+
+  // Event Bindings
   document.getElementById("startBtn").addEventListener("click", buildChecklist);
   document.getElementById("backBtn").addEventListener("click", () => switchView("select"));
   document.getElementById("masterBtn").addEventListener("click", () => switchView("master"));
 
-  document.getElementById("subnavItemsBtn").addEventListener("click", () => {
-    state.masterSubView = "items";
+  document.getElementById("modeItemsBtn").addEventListener("click", () => {
+    state.masterMode = "items";
     saveState();
-    renderMasterView();
+    renderMasterEditor();
   });
-  document.getElementById("subnavGroupsBtn").addEventListener("click", () => {
-    state.masterSubView = "groups";
+  document.getElementById("modeGroupsBtn").addEventListener("click", () => {
+    state.masterMode = "groups";
     saveState();
-    renderMasterView();
-  });
-
-  document.getElementById("renameActiveGroupBtn").addEventListener("click", () => {
-    if (state.activeMasterGroupId) openGroupModal(state.activeMasterGroupId);
-  });
-
-  document.getElementById("addGroupBtn").addEventListener("click", addGroup);
-  document.getElementById("newGroupNameInput").addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && !e.isComposing) {
-      e.preventDefault();
-      addGroup();
-    }
+    renderMasterEditor();
   });
 
   document.getElementById("projectNameInput").addEventListener("input", (e) => {
@@ -4352,7 +4028,6 @@
     saveState();
     renderPrintSheet();
   });
-
   document.getElementById("clearProjectBtn").addEventListener("click", () => {
     state.projectName = "";
     const input = document.getElementById("projectNameInput");
@@ -4361,33 +4036,24 @@
     saveState();
     renderPrintSheet();
   });
-
   document.getElementById("workDateInput").addEventListener("change", (e) => {
     state.workDate = e.target.value;
     saveState();
     renderPrintSheet();
   });
-
   document.getElementById("printBtn").addEventListener("click", handlePrint);
 
   document.getElementById("uncheckAllBtn").addEventListener("click", () => {
-    if (!confirm("積載・充電のチェックをすべて解除しますか？（業務名・実施日は保持されます）")) {
-      return;
-    }
-    state.items.forEach((i) => {
-      i.checked = false;
-      i.charged = false;
-    });
+    if (!confirm("積載・充電のチェックをすべて解除しますか？（業務名・実施日は保持されます）")) return;
+    state.items.forEach((i) => { i.checked = false; i.charged = false; });
     saveState();
     renderChecklist();
   });
-
   document.getElementById("hideCheckedBtn").addEventListener("click", () => {
     state.hideChecked = !state.hideChecked;
     saveState();
     renderChecklist();
   });
-
   document.getElementById("onlyChargeBtn").addEventListener("click", () => {
     state.onlyCharge = !state.onlyCharge;
     saveState();
@@ -4406,7 +4072,7 @@
       existing.qty += qty;
     } else {
       state.items.unshift({
-        id: generateId("chk"),
+        id: genId("item"),
         name,
         qty,
         checked: false,
@@ -4414,7 +4080,7 @@
         charged: false,
         options: [],
         selectedOption: "",
-        sources: [{ groupId: null, label: "現場追加" }]
+        sources: ["現場追加"]
       });
     }
     nameInput.value = "";
@@ -4422,13 +4088,9 @@
     saveState();
     renderChecklist();
   }
-
   document.getElementById("addItemBtn").addEventListener("click", addChecklistItem);
   document.getElementById("newItemInput").addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && !e.isComposing) {
-      e.preventDefault();
-      addChecklistItem();
-    }
+    if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); addChecklistItem(); }
   });
 
   function addMasterItem() {
@@ -4438,53 +4100,67 @@
     const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
     if (!name) return;
 
-    const grp = getGroupById(state.activeMasterGroupId);
-    if (!grp) return;
-    if (grp.items.find((x) => x.name === name)) {
+    const activeGrp = getGroupById(state.activeMasterGroupId);
+    if (!activeGrp) return;
+    if (activeGrp.items.some((x) => x.name === name)) {
       alert("同じ道具名がすでにこの区分に登録されています。");
       return;
     }
-    grp.items.push({ id: generateId("itm"), name, qty, needsCharge: false });
-    touchMasterTimestamp();
+    activeGrp.items.push({ id: genId("itm"), name, qty, needsCharge: false });
     nameInput.value = "";
     qtyInput.value = "1";
+    touchMasterUpdatedAt();
     saveState();
-    renderMasterItemsEditor();
+    renderMasterEditor();
   }
-
   document.getElementById("masterAddBtn").addEventListener("click", addMasterItem);
   document.getElementById("masterNewName").addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && !e.isComposing) {
-      e.preventDefault();
-      addMasterItem();
+    if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); addMasterItem(); }
+  });
+
+  function addMasterGroup() {
+    const nameInput = document.getElementById("groupNewName");
+    const typeSel = document.getElementById("groupNewType");
+    const name = nameInput.value.trim();
+    const type = typeSel.value;
+    if (!name) return;
+
+    if (state.masterData.groups.some((g) => g.name === name && g.type === type)) {
+      alert("同じ区分名・種別がすでに存在します。");
+      return;
     }
+    const newGrp = { id: genId("grp"), name, type, items: [] };
+    state.masterData.groups.push(newGrp);
+    if (type === "common") state.selectedCommonIds.push(newGrp.id);
+    nameInput.value = "";
+    touchMasterUpdatedAt();
+    saveState();
+    renderMasterEditor();
+  }
+  document.getElementById("groupAddBtn").addEventListener("click", addMasterGroup);
+  document.getElementById("groupNewName").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); addMasterGroup(); }
   });
 
+  // Modals close
   document.getElementById("cancelEditBtn").addEventListener("click", closeEditModal);
-  document.getElementById("editModal").addEventListener("click", (e) => {
-    if (e.target.id === "editModal") closeEditModal();
-  });
-
-  document.getElementById("cancelGroupBtn").addEventListener("click", closeGroupModal);
-  document.getElementById("groupModal").addEventListener("click", (e) => {
-    if (e.target.id === "groupModal") closeGroupModal();
-  });
-
+  document.getElementById("editModal").addEventListener("click", (e) => { if (e.target.id === "editModal") closeEditModal(); });
+  document.getElementById("cancelGroupEditBtn").addEventListener("click", closeGroupEditModal);
+  document.getElementById("groupModal").addEventListener("click", (e) => { if (e.target.id === "groupModal") closeGroupEditModal(); });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (modalContext) closeEditModal();
-      if (groupModalId) closeGroupModal();
+      if (editingGroupId) closeGroupEditModal();
     }
   });
 
+  // Save Item Edit
   document.getElementById("saveEditBtn").addEventListener("click", () => {
     if (!modalContext) return;
     const name = document.getElementById("editNameInput").value.trim();
     const qty = Math.max(1, parseInt(document.getElementById("editQtyInput").value, 10) || 1);
     const rawOpts = document.getElementById("editOptionsInput").value;
-    const options = Array.from(new Set(
-      rawOpts.split(/[,、]/).map((s) => s.trim()).filter(Boolean)
-    ));
+    const options = Array.from(new Set(rawOpts.split(/[,、]/).map((s) => s.trim()).filter(Boolean)));
     const needsCharge = document.getElementById("editNeedsChargeInput").checked;
     if (!name) return;
 
@@ -4499,101 +4175,96 @@
         item.name = name;
         item.qty = qty;
         item.options = options;
-        if (!options.includes(item.selectedOption)) {
-          item.selectedOption = options[0] || "";
-        }
+        if (!options.includes(item.selectedOption)) item.selectedOption = options[0] || "";
         item.needsCharge = needsCharge;
       }
       closeEditModal();
       saveState();
       renderChecklist();
     } else {
-      const grp = getGroupById(state.activeMasterGroupId);
-      const list = grp ? grp.items : null;
-      if (list && list[modalContext.idOrIndex]) {
-        const conflict = list.find((x, i) => i !== modalContext.idOrIndex && x.name === name);
-        if (conflict) {
-          alert("同じ道具名がすでにこの区分に登録されています。");
-          return;
-        }
-        const prev = list[modalContext.idOrIndex];
-        const nextEntry = { id: prev.id || generateId("itm"), name, qty, needsCharge };
-        if (options.length > 0) {
-          nextEntry.options = options;
-          nextEntry.selectedOption = options.includes(prev.selectedOption) ? prev.selectedOption : options[0];
-        }
-        list[modalContext.idOrIndex] = nextEntry;
-        touchMasterTimestamp();
+      const srcGrp = getGroupById(state.activeMasterGroupId);
+      const targetGroupId = document.getElementById("editGroupSelect").value;
+      const dstGrp = getGroupById(targetGroupId) || srcGrp;
+      if (!srcGrp || !dstGrp || !srcGrp.items[modalContext.idOrIndex]) return;
+
+      const isMoving = dstGrp.id !== srcGrp.id;
+      const conflict = dstGrp.items.find((x, i) => (isMoving || i !== modalContext.idOrIndex) && x.name === name);
+      if (conflict) {
+        alert(`移動先「${dstGrp.name}」に同じ道具名がすでに登録されています。`);
+        return;
       }
+
+      const prev = srcGrp.items[modalContext.idOrIndex];
+      const nextEntry = { id: prev.id || genId("itm"), name, qty, needsCharge };
+      if (options.length > 0) {
+        nextEntry.options = options;
+        nextEntry.selectedOption = options.includes(prev.selectedOption) ? prev.selectedOption : options[0];
+      }
+
+      if (isMoving) {
+        srcGrp.items.splice(modalContext.idOrIndex, 1);
+        dstGrp.items.push(nextEntry);
+      } else {
+        srcGrp.items[modalContext.idOrIndex] = nextEntry;
+      }
+      touchMasterUpdatedAt();
       closeEditModal();
       saveState();
-      renderMasterItemsEditor();
+      renderMasterEditor();
     }
   });
 
-  document.getElementById("saveGroupBtn").addEventListener("click", () => {
-    if (!groupModalId) return;
-    const grp = getGroupById(groupModalId);
-    if (!grp) {
-      closeGroupModal();
-      return;
-    }
-    const nextName = document.getElementById("editGroupNameInput").value.trim();
+  // Save Group Edit
+  document.getElementById("saveGroupEditBtn").addEventListener("click", () => {
+    if (!editingGroupId) return;
+    const grp = getGroupById(editingGroupId);
+    if (!grp) return;
+    const nextName = document.getElementById("groupEditNameInput").value.trim();
+    const nextType = document.getElementById("groupEditTypeSelect").value;
     if (!nextName) return;
 
-    const dup = state.master.groups.find((g) => g.id !== grp.id && g.name === nextName);
-    if (dup) {
-      alert("同じ名称の区分がすでに登録されています。");
+    if (state.masterData.groups.some((g) => g.id !== grp.id && g.name === nextName && g.type === nextType)) {
+      alert("同じ区分名・種別がすでに存在します。");
       return;
     }
 
+    const oldType = grp.type;
     grp.name = nextName;
-    // Update live source labels inside any currently open checklist
-    state.items.forEach((it) => {
-      it.sources.forEach((src) => {
-        if (src.groupId === grp.id) src.label = nextName;
-      });
-    });
-
-    if (grp.type !== "common") {
-      const nextType = document.getElementById("editGroupTypeSelect").value === "condition" ? "condition" : "industry";
-      if (nextType !== grp.type) {
-        if (grp.type === "condition" && nextType === "industry") {
-          const wasSel = state.selectedConditionIds.includes(grp.id);
-          state.selectedConditionIds = state.selectedConditionIds.filter((id) => id !== grp.id);
-          if (wasSel && !state.selectedIndustryIds.includes(grp.id)) {
-            state.selectedIndustryIds.push(grp.id);
-          }
-        } else if (grp.type === "industry" && nextType === "condition") {
-          const wasSel = state.selectedIndustryIds.includes(grp.id);
-          state.selectedIndustryIds = state.selectedIndustryIds.filter((id) => id !== grp.id);
-          if (wasSel && !state.selectedConditionIds.includes(grp.id)) {
-            state.selectedConditionIds.push(grp.id);
-          }
-        }
-        grp.type = nextType;
-        state.master.groups = normalizeGroupOrdering(state.master.groups);
+    grp.type = nextType;
+    if (oldType !== nextType) {
+      const wasSelected = state.selectedCommonIds.includes(grp.id)
+        || state.selectedConditionIds.includes(grp.id)
+        || state.selectedIndustryIds.includes(grp.id);
+      state.selectedCommonIds = state.selectedCommonIds.filter((id) => id !== grp.id);
+      state.selectedConditionIds = state.selectedConditionIds.filter((id) => id !== grp.id);
+      state.selectedIndustryIds = state.selectedIndustryIds.filter((id) => id !== grp.id);
+      if (wasSelected) {
+        if (nextType === "common") state.selectedCommonIds.push(grp.id);
+        else if (nextType === "condition") state.selectedConditionIds.push(grp.id);
+        else state.selectedIndustryIds.push(grp.id);
       }
     }
-
-    touchMasterTimestamp();
-    closeGroupModal();
+    touchMasterUpdatedAt();
+    closeGroupEditModal();
     saveState();
-    renderMasterView();
+    renderMasterEditor();
   });
 
+  // JSON Export (v2 schema, versioned + dated filename)
   document.getElementById("exportJsonBtn").addEventListener("click", () => {
-    const clean = sanitizeV2Master(state.master) || cloneDefaultMaster();
-    clean.updatedAt = new Date().toISOString();
-    const blob = new Blob([JSON.stringify(clean, null, 2)], { type: "application/json" });
+    touchMasterUpdatedAt();
+    const clean = sanitizeMasterData(state.masterData, false) || cloneDefaultMaster();
+    const filename = `dougu_checklist_master_v${APP_VERSION}_${todayCompactJP()}.json`;
+    const blob = new Blob([JSON.stringify(clean, null, 2) + "\n"], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "dougu_checklist_master_v2.json";
+    a.download = filename;
     a.click();
     URL.revokeObjectURL(url);
   });
 
+  // JSON Import (supports both v2 groups array and v1 flat object)
   document.getElementById("importJsonBtn").addEventListener("click", () => {
     document.getElementById("importFileInput").click();
   });
@@ -4605,30 +4276,33 @@
     reader.onload = (ev) => {
       try {
         const imported = JSON.parse(ev.target.result);
-        let converted = null;
-        let isLegacyV1 = false;
-        if (imported && imported.schemaVersion === 2 && Array.isArray(imported.groups)) {
-          converted = sanitizeV2Master(imported);
-        } else if (isLegacyFlatMasterObject(imported)) {
-          converted = convertLegacyFlatMaster(imported);
-          isLegacyV1 = true;
+        const wasV2 = isV2MasterObject(imported);
+        const { hasWeight, hasLegacyNames } = detectLegacyInRaw(imported);
+
+        let applyMigration = hasWeight;
+        if (!applyMigration && hasLegacyNames) {
+          applyMigration = confirm(
+            "旧名称（予備バッテリー・油性マーカー・ペン・マーカー・ポール等）が含まれています。\n"
+            + "統一名称へ自動変換して読み込みますか？\n"
+            + "（キャンセルするとJSON内の名称をそのまま読み込みます）"
+          );
         }
-        if (!converted) {
-          alert("JSONファイルの構造が正しくありません（schemaVersion: 2 の groups 配列形式、または旧形式の区分マップが必要です）。");
+
+        const sanitized = sanitizeMasterData(imported, applyMigration);
+        if (!sanitized) {
+          alert("JSONファイルの構造が正しくありません（v2のgroups配列形式、またはv1の区分別配列形式が必要です）。");
           return;
         }
-        const indCount = converted.groups.filter((g) => g.type === "industry").length;
-        const condCount = converted.groups.filter((g) => g.type === "condition").length;
-        const itemCount = converted.groups.reduce((sum, g) => sum + g.items.length, 0);
-        const msg = (isLegacyV1 ? "旧形式（v1）JSONを検出しました。新形式（v2）へ自動変換して読み込みます。\n" : "")
-          + `現在のマスタを「業種 ${indCount}件・条件 ${condCount}件・計 ${itemCount}品目」で上書きしますか？`;
-        if (!confirm(msg)) return;
 
-        state.master = converted;
-        ensureSelectionIntegrity();
+        state.masterData = sanitized;
+        pruneSelections();
         saveState();
-        renderMasterView();
-        alert(isLegacyV1 ? "旧形式JSONを新形式（v2）へ変換して読み込みました。" : "マスタデータ（v2）を読み込みました。");
+        renderMasterEditor();
+
+        const itemTotal = sanitized.groups.reduce((s, g) => s + g.items.length, 0);
+        const fmtMsg = wasV2 ? "v2形式" : "v1形式→v2形式変換";
+        const extra = hasWeight ? "（重量データ除外・旧名称移行済み）" : (applyMigration ? "（旧名称を統一名称へ変換済み）" : "");
+        alert(`マスタを読み込みました（${fmtMsg}：${sanitized.groups.length}区分・計${itemTotal}品目）${extra}`);
       } catch (err) {
         alert("JSONファイルの形式が正しくありません。");
       }
@@ -4638,25 +4312,24 @@
   });
 
   document.getElementById("resetMasterBtn").addEventListener("click", () => {
-    if (confirm("業種・工種・条件および道具マスタをすべて初期状態に戻しますか？")) {
-      state.master = cloneDefaultMaster();
-      ensureSelectionIntegrity();
+    if (confirm(`マスタデータを初期状態（v${APP_VERSION}・14区分155品目・「胴長」含む）に戻しますか？`)) {
+      state.masterData = cloneDefaultMaster();
+      state.selectedCommonIds = ["grp_common"];
+      state.selectedConditionIds = [];
+      state.selectedIndustryIds = [];
+      state.activeMasterGroupId = "grp_common";
       saveState();
-      renderMasterView();
+      renderMasterEditor();
     }
   });
 
+  // Theme Toggle
   function applyTheme(theme) {
     const isDark = theme === "dark";
-    if (isDark) {
-      document.documentElement.setAttribute("data-theme", "dark");
-    } else {
-      document.documentElement.removeAttribute("data-theme");
-    }
+    if (isDark) document.documentElement.setAttribute("data-theme", "dark");
+    else document.documentElement.removeAttribute("data-theme");
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) {
-      metaTheme.setAttribute("content", isDark ? "#1e293b" : "#1e40af");
-    }
+    if (metaTheme) metaTheme.setAttribute("content", isDark ? "#1e293b" : "#1e40af");
     const btn = document.getElementById("themeToggleBtn");
     if (btn) {
       btn.setAttribute("aria-pressed", String(isDark));
@@ -4665,22 +4338,14 @@
       btn.setAttribute("title", label);
     }
   }
-
   function loadTheme() {
-    try {
-      return localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light";
-    } catch (e) {
-      return "light";
-    }
+    try { return localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light"; }
+    catch (e) { return "light"; }
   }
-
   document.getElementById("themeToggleBtn").addEventListener("click", () => {
-    const isDarkNow = document.documentElement.getAttribute("data-theme") === "dark";
-    const next = isDarkNow ? "light" : "dark";
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
     applyTheme(next);
-    try {
-      localStorage.setItem(THEME_KEY, next);
-    } catch (e) {}
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
   });
 
   applyTheme(loadTheme());
