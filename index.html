@@ -1122,6 +1122,11 @@
         font-size: 7.3pt;
       }
 
+      .print-checker-space {
+        display: inline-block;
+        width: 30mm;
+      }
+
       .print-filter-note {
         font-weight: 700;
         color: #000;
@@ -1137,12 +1142,12 @@
         text-align: center;
       }
 
-      .col-check { width: 8mm; }
-      .col-name { width: auto; text-align: left !important; padding-left: 4pt !important; }
-      .col-src { width: 25mm; }
-      .col-qty { width: 9mm; }
-      .col-charge { width: 11mm; }
-      .col-note { width: 42mm; }
+      .col-check { width: 6.5mm; }
+      .col-name { width: auto; text-align: left !important; padding-left: 3.5pt !important; }
+      .col-src { width: 22mm; }
+      .col-qty { width: 7.5mm; }
+      .col-charge { width: 9.5mm; }
+      .col-note { width: 48mm; }
 
       .print-table tbody tr {
         break-inside: avoid;
@@ -2169,8 +2174,8 @@
     else if (projectName.length > 28) projectFontPt = 7.5;
     else if (projectName.length > 18) projectFontPt = 8.4;
     const projectHtml = projectName
-      ? `<span class="print-project-inline" style="font-size:${projectFontPt}pt;">${escapeHtml(projectName)}</span>`
-      : '<span class="print-project-inline"></span>';
+      ? `<span class="print-project-inline" style="font-size:${projectFontPt}pt;">（業務名）${escapeHtml(projectName)}</span>`
+      : `<span class="print-project-inline" style="font-size:${projectFontPt}pt;">（業務名）</span>`;
 
     const dateFormatted = formatDateJP(state.workDate);
     const dateHtml = dateFormatted
@@ -2228,7 +2233,7 @@
                   <span class="print-date-inline">実施日：${dateHtml}</span>
                   <span class="print-scope-inline">対象区分：${escapeHtml(scopeText)}${filterNoteHtml}</span>
                 </div>
-                <span class="print-submeta-right">積込確認者：＿＿＿＿＿＿　最終確認：<span class="print-checkbox" style="width:8pt;height:8pt;margin-left:1.5pt;"></span></span>
+                <span class="print-submeta-right">積込確認者：<span class="print-checker-space"></span>最終確認：<span class="print-checkbox" style="width:8pt;height:8pt;margin-left:1.5pt;"></span></span>
               </div>
             </th>
           </tr>
@@ -2265,13 +2270,6 @@
       return;
     }
     const projectName = (state.projectName || "").trim();
-    if (!projectName) {
-      const proceed = confirm("業務名が未入力です。手書き記入欄付きで印刷しますか？\n（キャンセルすると業務名を入力できます）");
-      if (!proceed) {
-        document.getElementById("projectNameInput").focus();
-        return;
-      }
-    }
     renderPrintSheet();
     const safeProject = sanitizeFilenamePart(projectName);
     document.title = safeProject ? `${BASE_TITLE}_${safeProject}` : BASE_TITLE;
