@@ -30,11 +30,11 @@
 
 ├── assets/ # アプリアイコン画像
 
-│ ├── apple-touch-icon.png
+│ ├── apple-touch-icon-v1.png
 
-│ ├── icon-192.png
+│ ├── icon-192-v1.png
 
-│ └── icon-512.png
+│ └── icon-512-v1.png
 
 └── archive/ # 旧バージョン退避
 
