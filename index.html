@@ -746,7 +746,16 @@
 
     /* Quantity 0 styling (visible on screen for re-editing, excluded from print) */
     .swipe-row.is-zero .swipe-content {
-      opacity: 0.58;
+      opacity: 1;
+      background: var(--surface-subtle);
+    }
+    .swipe-row.is-zero .item-label,
+    .swipe-row.is-zero .item-sub {
+      opacity: 0.62;
+    }
+    .swipe-row:not(.is-open) .swipe-actions {
+      visibility: hidden;
+      pointer-events: none;
     }
     .swipe-row.is-zero .item-label {
       text-decoration: line-through;
@@ -2437,11 +2446,17 @@
   }
 
   // Left-swipe handlers for checklist
+  function setRowOpen(contentEl, open) {
+    const rowEl = contentEl.closest(".swipe-row");
+    contentEl.dataset.open = open ? "true" : "false";
+    contentEl.style.transform = open ? `translateX(-${ACTION_WIDTH}px)` : "translateX(0px)";
+    if (rowEl) rowEl.classList.toggle("is-open", open);
+    openRowEl = open ? contentEl : (openRowEl === contentEl ? null : openRowEl);
+  }
+
   function closeOpenRow(exceptContent = null) {
     if (openRowEl && openRowEl !== exceptContent) {
-      openRowEl.style.transform = "translateX(0px)";
-      openRowEl.dataset.open = "false";
-      openRowEl = null;
+      setRowOpen(openRowEl, false);
     }
   }
 
@@ -2472,15 +2487,9 @@
     const { el, isHorizontal, currentX } = activeDrag;
     el.classList.remove("dragging");
     if (isHorizontal) {
-      if (currentX <= -ACTION_WIDTH * 0.4) {
-        el.style.transform = `translateX(-${ACTION_WIDTH}px)`;
-        el.dataset.open = "true";
-        openRowEl = el;
-      } else {
-        el.style.transform = "translateX(0px)";
-        el.dataset.open = "false";
-        if (openRowEl === el) openRowEl = null;
-      }
+      setRowOpen(el, currentX <= -ACTION_WIDTH * 0.4);
+    } else {
+      setRowOpen(el, el.dataset.open === "true");
     }
     activeDrag = null;
   }
@@ -2490,7 +2499,7 @@
 
   function attachLeftSwipe(contentEl) {
     contentEl.addEventListener("touchstart", (e) => {
-      if (["INPUT", "BUTTON", "SELECT", "OPTION"].includes(e.target.tagName)) return;
+      if (e.target.closest("input, button, select, option, .qty-control, .charge-btn")) return;
       if (e.touches.length === 1) startDrag(contentEl, e.touches[0].clientX, e.touches[0].clientY);
     }, { passive: true });
     contentEl.addEventListener("touchmove", (e) => {
@@ -2503,10 +2512,6 @@
     });
     contentEl.addEventListener("touchcancel", () => {
       if (activeDrag && activeDrag.el === contentEl) endDrag();
-    });
-    contentEl.addEventListener("mousedown", (e) => {
-      if (["INPUT", "BUTTON", "SELECT", "OPTION"].includes(e.target.tagName)) return;
-      startDrag(contentEl, e.clientX, e.clientY);
     });
   }
 
