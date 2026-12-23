@@ -11,7 +11,7 @@
   - normalizeItem / buildChecklist / 数量入力欄（min="0"） / 増減ボタン（− で 0 まで減らせる）を更新。
   - 既存データの parseInt(entry.qty, 10) || 1 による 0→1 強制変換を修正。
 - **マスタ・アセット構成の整理**
-  - アイコン画像（icon-192.png, icon-512.png, apple-touch-icon.png）を assets/ ディレクトリへ移動。
+  - アイコン画像（icon-192-v1.png, icon-512-v1.png, apple-touch-icon-v1.png）を assets/ ディレクトリへ移動。
   - 旧バージョンの HTML ファイル（index_v2.1_20261218.html）を archive/ ディレクトリへ移動。
   - README.md と CHANGELOG.md を作成。
 
