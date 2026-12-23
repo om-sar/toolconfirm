@@ -241,31 +241,6 @@
       padding-bottom: 100px;
     }
 
-    /* PC限定の追従コントロールエリア */
-    .sticky-controls {
-      position: sticky;
-      top: 53px;
-      z-index: 20;
-      background-color: var(--bg);
-      padding-top: 8px;
-      padding-bottom: 6px;
-      margin-top: -8px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    /* スマホ（画面幅768px以下）では追従を無効化 */
-    @media (max-width: 768px) {
-      .sticky-controls {
-        position: static;
-        padding-top: 0;
-        padding-bottom: 0;
-        margin-top: 0;
-        margin-bottom: 0;
-        border-bottom: none;
-      }
-    }
-
     .section-title {
       font-size: 0.88rem;
       font-weight: 700;
@@ -771,16 +746,7 @@
 
     /* Quantity 0 styling (visible on screen for re-editing, excluded from print) */
     .swipe-row.is-zero .swipe-content {
-      opacity: 1;
-      background: var(--surface-subtle);
-    }
-    .swipe-row.is-zero .item-label,
-    .swipe-row.is-zero .item-sub {
-      opacity: 0.62;
-    }
-    .swipe-row:not(.is-open) .swipe-actions {
-      visibility: hidden;
-      pointer-events: none;
+      opacity: 0.58;
     }
     .swipe-row.is-zero .item-label {
       text-decoration: line-through;
@@ -1204,7 +1170,6 @@
         print-color-adjust: exact;
       }
       header, main, .sticky-footer, .modal-backdrop { display: none !important; }
-      .sticky-controls { position: static !important; border-bottom: none !important; }
       #printSheet {
         display: block !important;
         width: 100%;
@@ -1213,7 +1178,8 @@
       }
       .print-table {
         width: 100%;
-        border-collapse: collapse;
+        border-collapse: separate;
+        border-spacing: 0;
         table-layout: fixed;
       }
       .print-table thead { display: table-header-group; }
@@ -1225,12 +1191,24 @@
         background: #fff !important;
       }
       .print-title-row {
-        display: flex;
-        align-items: baseline;
-        gap: 8pt;
+        display: table;
+        width: 100%;
         margin-bottom: 2.5pt;
         border-bottom: 1.2pt solid #000;
         padding-bottom: 2pt;
+      }
+      .print-title-row > span {
+        display: table-cell;
+        vertical-align: baseline;
+      }
+      .print-doc-title {
+        width: 1%;
+        padding-right: 8pt;
+      }
+      .print-meta-right {
+        width: 1%;
+        text-align: right;
+        padding-left: 8pt;
       }
       .print-doc-title {
         font-size: 11.5pt;
@@ -1255,20 +1233,25 @@
         flex-shrink: 0;
       }
       .print-submeta-row {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 8pt;
+        display: table;
+        width: 100%;
         font-size: 7.4pt;
         margin-bottom: 2.5pt;
         padding: 0 1pt;
       }
       .print-submeta-left {
-        display: flex;
-        align-items: baseline;
-        gap: 8pt;
-        flex: 1;
-        min-width: 0;
+        display: table-cell;
+        vertical-align: baseline;
+        padding-right: 8pt;
+      }
+      .print-submeta-left .print-date-inline {
+        margin-right: 8pt;
+      }
+      .print-submeta-right {
+        display: table-cell;
+        vertical-align: baseline;
+        text-align: right;
+        width: 1%;
       }
       .print-date-inline { white-space: nowrap; flex-shrink: 0; }
       .print-scope-inline {
@@ -1287,12 +1270,18 @@
       .print-col-head th {
         background: #e5e7eb !important;
         color: #000 !important;
-        border: 0.8pt solid #000;
+        border-top: 0.8pt solid #000;
+        border-bottom: 0.8pt solid #000;
+        border-left: 0.8pt solid #000;
+        border-right: none;
         padding: 2.5pt 1.5pt;
         font-size: 7.4pt;
         font-weight: 700;
         text-align: center;
         white-space: nowrap;
+      }
+      .print-col-head th:last-child {
+        border-right: 0.8pt solid #000;
       }
       col.col-check { width: 7.5mm; }
       col.col-name { width: auto; }
@@ -1313,10 +1302,16 @@
         page-break-inside: avoid;
       }
       .print-table tbody td {
-        border: 0.6pt solid #000;
+        border-top: none;
+        border-bottom: 0.6pt solid #000;
+        border-left: 0.6pt solid #000;
+        border-right: none;
         padding: 3.5pt 4pt;
         vertical-align: middle;
         word-break: break-word;
+      }
+      .print-table tbody td:last-child {
+        border-right: 0.6pt solid #000;
       }
       .print-cell-center {
         text-align: center;
@@ -1431,48 +1426,46 @@
 
 <!-- Step 2: Checklist View -->
 <main id="listView" class="container hidden">
-  <div class="sticky-controls">
-    <div class="job-meta-card">
-      <div class="job-meta-grid">
-        <div class="meta-field">
-          <label for="projectNameInput">業務名（印刷ヘッダーに全ページ表示）</label>
-          <div class="meta-input-wrap">
-            <input id="projectNameInput" type="text" placeholder="例：〇〇橋 点検・測量業務" />
-            <button id="clearProjectBtn" class="clear-meta-btn" type="button" title="業務名をクリア">クリア</button>
-          </div>
-        </div>
-        <div class="meta-field">
-          <label for="workDateInput">実施日（任意）</label>
-          <input id="workDateInput" type="date" />
+  <div class="job-meta-card">
+    <div class="job-meta-grid">
+      <div class="meta-field">
+        <label for="projectNameInput">業務名（印刷ヘッダーに全ページ表示）</label>
+        <div class="meta-input-wrap">
+          <input id="projectNameInput" type="text" placeholder="例：〇〇橋 点検・測量業務" />
+          <button id="clearProjectBtn" class="clear-meta-btn" type="button" title="業務名をクリア">クリア</button>
         </div>
       </div>
-    </div>
-
-    <div class="summary-bar">
-      <div id="selectedTags" class="selected-tags"></div>
-      <div class="progress-row">
-        <span id="progressText">積載完了: 0 / 0</span>
-        <div class="stat-pills">
-          <span id="chargeProgressText" class="pill charge-pill">⚡充電確認: 0 / 0</span>
-        </div>
-        <button id="uncheckAllBtn" type="button" style="background:none;border:none;color:var(--primary);font-weight:700;cursor:pointer;padding:0;">全解除</button>
+      <div class="meta-field">
+        <label for="workDateInput">実施日（任意）</label>
+        <input id="workDateInput" type="date" />
       </div>
     </div>
+  </div>
 
-    <div class="add-bar">
-      <input id="newItemInput" type="text" placeholder="現場追加の道具名..." />
-      <input id="newItemQty" type="number" min="0" value="1" title="数量（0で印刷対象外）" />
-      <button id="addItemBtn" type="button">追加</button>
-    </div>
-
-    <div class="toolbar-row">
-      <div class="filter-group">
-        <button id="hideCheckedBtn" class="filter-btn" type="button">未積載のみ</button>
-        <button id="onlyChargeBtn" class="filter-btn charge-filter" type="button">要充電のみ</button>
-        <button id="printBtn" class="print-action-btn" type="button">印刷 / PDF</button>
+  <div class="summary-bar">
+    <div id="selectedTags" class="selected-tags"></div>
+    <div class="progress-row">
+      <span id="progressText">積載完了: 0 / 0</span>
+      <div class="stat-pills">
+        <span id="chargeProgressText" class="pill charge-pill">⚡充電確認: 0 / 0</span>
       </div>
-      <p class="hint-text">※左スワイプで編集・削除／数量0は印刷対象外</p>
+      <button id="uncheckAllBtn" type="button" style="background:none;border:none;color:var(--primary);font-weight:700;cursor:pointer;padding:0;">全解除</button>
     </div>
+  </div>
+
+  <div class="add-bar">
+    <input id="newItemInput" type="text" placeholder="現場追加の道具名..." />
+    <input id="newItemQty" type="number" min="0" value="1" title="数量（0で印刷対象外）" />
+    <button id="addItemBtn" type="button">追加</button>
+  </div>
+
+  <div class="toolbar-row">
+    <div class="filter-group">
+      <button id="hideCheckedBtn" class="filter-btn" type="button">未積載のみ</button>
+      <button id="onlyChargeBtn" class="filter-btn charge-filter" type="button">要充電のみ</button>
+      <button id="printBtn" class="print-action-btn" type="button">印刷 / PDF</button>
+    </div>
+    <p class="hint-text">※左スワイプで編集・削除／数量0は印刷対象外</p>
   </div>
 
   <div id="checklist" class="checklist"></div>
@@ -2474,17 +2467,11 @@
   }
 
   // Left-swipe handlers for checklist
-  function setRowOpen(contentEl, open) {
-    const rowEl = contentEl.closest(".swipe-row");
-    contentEl.dataset.open = open ? "true" : "false";
-    contentEl.style.transform = open ? `translateX(-${ACTION_WIDTH}px)` : "translateX(0px)";
-    if (rowEl) rowEl.classList.toggle("is-open", open);
-    openRowEl = open ? contentEl : (openRowEl === contentEl ? null : openRowEl);
-  }
-
   function closeOpenRow(exceptContent = null) {
     if (openRowEl && openRowEl !== exceptContent) {
-      setRowOpen(openRowEl, false);
+      openRowEl.style.transform = "translateX(0px)";
+      openRowEl.dataset.open = "false";
+      openRowEl = null;
     }
   }
 
@@ -2515,9 +2502,15 @@
     const { el, isHorizontal, currentX } = activeDrag;
     el.classList.remove("dragging");
     if (isHorizontal) {
-      setRowOpen(el, currentX <= -ACTION_WIDTH * 0.4);
-    } else {
-      setRowOpen(el, el.dataset.open === "true");
+      if (currentX <= -ACTION_WIDTH * 0.4) {
+        el.style.transform = `translateX(-${ACTION_WIDTH}px)`;
+        el.dataset.open = "true";
+        openRowEl = el;
+      } else {
+        el.style.transform = "translateX(0px)";
+        el.dataset.open = "false";
+        if (openRowEl === el) openRowEl = null;
+      }
     }
     activeDrag = null;
   }
@@ -2527,7 +2520,7 @@
 
   function attachLeftSwipe(contentEl) {
     contentEl.addEventListener("touchstart", (e) => {
-      if (e.target.closest("input, button, select, option, .qty-control, .charge-btn")) return;
+      if (["INPUT", "BUTTON", "SELECT", "OPTION"].includes(e.target.tagName)) return;
       if (e.touches.length === 1) startDrag(contentEl, e.touches[0].clientX, e.touches[0].clientY);
     }, { passive: true });
     contentEl.addEventListener("touchmove", (e) => {
@@ -2540,6 +2533,10 @@
     });
     contentEl.addEventListener("touchcancel", () => {
       if (activeDrag && activeDrag.el === contentEl) endDrag();
+    });
+    contentEl.addEventListener("mousedown", (e) => {
+      if (["INPUT", "BUTTON", "SELECT", "OPTION"].includes(e.target.tagName)) return;
+      startDrag(contentEl, e.clientX, e.clientY);
     });
   }
 
@@ -2596,7 +2593,6 @@
     const scopeText = scopeLabels.length > 0 ? scopeLabels.join("／") : "未選択";
     const notes = [];
     if (state.hideChecked || state.onlyCharge) notes.push("フィルタ無視・数量1以上を出力");
-    if (excludedCount > 0) notes.push(`数量0の${excludedCount}品目を除外`);
     const filterNoteHtml = notes.length > 0 ? ` <span class="print-filter-note">※${notes.join("／")}</span>` : "";
 
     const rowsHtml = printableItems.length === 0
@@ -2666,12 +2662,13 @@
       <div class="print-footer-memo">
         <div class="print-memo-title">特記事項・追加品・不足メモ</div>
       </div>
-      <div class="print-memo-note">※各ページ上部の業務名を確認のうえ使用してください。⚡マークの品目は前日充電確認対象です。数量0の品目は印刷から除外されています。</div>
+      <div class="print-memo-note">※各ページ上部の業務名を確認のうえ使用してください。⚡マークの品目は前日充電確認対象です。</div>
     `;
   }
 
   function sanitizeFilenamePart(str) {
-    return String(str || "").replace(/[\\/:*?"<>|\r\n]+/g, "_").trim().slice(0, 60);
+    return String(str || "").replace(/[\/:*?"<>|
+]+/g, "_").trim().slice(0, 60);
   }
 
   function handlePrint() {
@@ -3490,7 +3487,8 @@
     touchMasterUpdatedAt();
     const clean = sanitizeMasterData(state.masterData, false) || cloneDefaultMaster();
     const filename = `dougu_checklist_master_v${APP_VERSION}_${todayCompactJP()}.json`;
-    const blob = new Blob([JSON.stringify(clean, null, 2) + "\n"], { type: "application/json;charset=utf-8" });
+    const blob = new Blob([JSON.stringify(clean, null, 2) + "
+"], { type: "application/json;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -3519,8 +3517,10 @@
         let applyMigration = hasWeight;
         if (!applyMigration && hasLegacyNames) {
           applyMigration = confirm(
-            "旧名称（予備バッテリー・油性マーカー・ペン・マーカー・ポール等）が含まれています。\n"
-            + "統一名称へ自動変換して読み込みますか？\n"
+            "旧名称（予備バッテリー・油性マーカー・ペン・マーカー・ポール等）が含まれています。
+"
+            + "統一名称へ自動変換して読み込みますか？
+"
             + "（キャンセルするとJSON内の名称をそのまま読み込みます）"
           );
         }
