@@ -3457,8 +3457,7 @@
     touchMasterUpdatedAt();
     const clean = sanitizeMasterData(state.masterData, false) || cloneDefaultMaster();
     const filename = `dougu_checklist_master_v${APP_VERSION}_${todayCompactJP()}.json`;
-    const blob = new Blob([JSON.stringify(clean, null, 2) + "
-"], { type: "application/json;charset=utf-8" });
+    const blob = new Blob([JSON.stringify(clean, null, 2) + "\n"], { type: "application/json;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
