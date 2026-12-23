@@ -2638,8 +2638,7 @@
   }
 
   function sanitizeFilenamePart(str) {
-    return String(str || "").replace(/[\/:*?"<>|
-]+/g, "_").trim().slice(0, 60);
+    return String(str || "").replace(/[\\/:*?"<>|\r\n]+/g, "_").trim().slice(0, 60);
   }
 
   function handlePrint() {
