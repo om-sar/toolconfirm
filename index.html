@@ -403,6 +403,28 @@
       cursor: not-allowed;
     }
 
+
+    .list-sticky-controls {
+      background: var(--bg);
+    }
+
+    @media (min-width: 768px) {
+      .list-sticky-controls {
+        position: sticky;
+        top: 56px;
+        z-index: 20;
+        background: var(--bg);
+        padding-top: 10px;
+        margin-top: -10px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 8px;
+      }
+      .list-sticky-controls .toolbar-row {
+        margin-bottom: 2px;
+      }
+    }
+
     /* Checklist View */
     .job-meta-card {
       background: var(--card);
@@ -1432,6 +1454,7 @@
 
 <!-- Step 2: Checklist View -->
 <main id="listView" class="container hidden">
+  <div class="list-sticky-controls">
   <div class="job-meta-card">
     <div class="job-meta-grid">
       <div class="meta-field">
@@ -1473,6 +1496,8 @@
     </div>
     <p class="hint-text">※左スワイプで編集・削除／数量0は印刷対象外</p>
   </div>
+
+    </div>
 
   <div id="checklist" class="checklist"></div>
 </main>
