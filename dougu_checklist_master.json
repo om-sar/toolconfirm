@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "dataVersion": "2.1",
-  "updatedAt": "2026-12-18T11:20:00+09:00",
+  "dataVersion": "2.2",
+  "updatedAt": "2026-12-23T10:58:05+09:00",
   "groups": [
     {
       "id": "grp_common",
@@ -9,8 +9,26 @@
       "type": "common",
       "items": [
         {
+          "id": "itm_c08",
+          "name": "資料一式",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_c11",
+          "name": "デジカメ",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
           "id": "itm_c01",
           "name": "ヘルメット",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_mxzh7z4a_yoia7",
+          "name": "ゴーグル（保護メガネ）",
           "qty": 1,
           "needsCharge": false
         },
@@ -21,20 +39,32 @@
           "needsCharge": false
         },
         {
+          "id": "itm_c05",
+          "name": "安全帯（フルハーネス）",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
           "id": "itm_c03",
           "name": "コンベックス",
           "qty": 1,
           "needsCharge": false
         },
         {
-          "id": "itm_c04",
-          "name": "脚立",
+          "id": "itm_c13",
+          "name": "巻き尺",
           "qty": 1,
           "needsCharge": false
         },
         {
-          "id": "itm_c05",
-          "name": "安全帯（フルハーネス）",
+          "id": "itm_c09",
+          "name": "マーカー",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_mxzh1ydk_n3a6q",
+          "name": "マーキングテープ（蛍光色）",
           "qty": 1,
           "needsCharge": false
         },
@@ -51,14 +81,8 @@
           "needsCharge": false
         },
         {
-          "id": "itm_c08",
-          "name": "資料一式",
-          "qty": 1,
-          "needsCharge": false
-        },
-        {
-          "id": "itm_c09",
-          "name": "マーカー",
+          "id": "itm_c04",
+          "name": "脚立",
           "qty": 1,
           "needsCharge": false
         },
@@ -69,32 +93,20 @@
           "needsCharge": false
         },
         {
-          "id": "itm_c11",
-          "name": "デジカメ",
-          "qty": 1,
-          "needsCharge": true
-        },
-        {
           "id": "itm_c12",
           "name": "無線機",
           "qty": 1,
           "needsCharge": true
         },
         {
-          "id": "itm_c13",
-          "name": "巻き尺",
+          "id": "itm_c19",
+          "name": "インパクト",
           "qty": 1,
-          "needsCharge": false
+          "needsCharge": true
         },
         {
           "id": "itm_c14",
           "name": "ガムテープ",
-          "qty": 1,
-          "needsCharge": false
-        },
-        {
-          "id": "itm_c15",
-          "name": "電池（単3・単4各種）",
           "qty": 1,
           "needsCharge": false
         },
@@ -105,22 +117,10 @@
           "needsCharge": false
         },
         {
-          "id": "itm_c17",
-          "name": "iPad",
-          "qty": 1,
-          "needsCharge": true
-        },
-        {
           "id": "itm_c18",
           "name": "名刺",
           "qty": 1,
           "needsCharge": false
-        },
-        {
-          "id": "itm_c19",
-          "name": "インパクト",
-          "qty": 1,
-          "needsCharge": true
         }
       ]
     },
@@ -129,6 +129,12 @@
       "name": "水上・河川",
       "type": "condition",
       "items": [
+        {
+          "id": "itm_cw03",
+          "name": "胴長",
+          "qty": 1,
+          "needsCharge": false
+        },
         {
           "id": "itm_cw01",
           "name": "ライフジャケット",
@@ -140,12 +146,6 @@
           "name": "水中ライト（計4台あり）",
           "qty": 1,
           "needsCharge": true
-        },
-        {
-          "id": "itm_cw03",
-          "name": "胴長",
-          "qty": 1,
-          "needsCharge": false
         }
       ]
     },
@@ -200,9 +200,33 @@
         },
         {
           "id": "itm_ict02",
-          "name": "タフパッド",
+          "name": "SX10コントローラ（タフパッド）",
           "qty": 1,
           "needsCharge": true
+        },
+        {
+          "id": "itm_ict09",
+          "name": "X7",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_ict10",
+          "name": "X7用タブレット",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_ict11",
+          "name": "X7用三脚",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
+          "id": "itm_ict12",
+          "name": "X7用ターゲット",
+          "qty": 1,
+          "needsCharge": false
         },
         {
           "id": "itm_ict03",
@@ -239,30 +263,6 @@
           "name": "Stencil（手持棒・バッテリー）",
           "qty": 1,
           "needsCharge": true
-        },
-        {
-          "id": "itm_ict09",
-          "name": "X7",
-          "qty": 1,
-          "needsCharge": true
-        },
-        {
-          "id": "itm_ict10",
-          "name": "X7用タブレット",
-          "qty": 1,
-          "needsCharge": true
-        },
-        {
-          "id": "itm_ict11",
-          "name": "X7用三脚",
-          "qty": 1,
-          "needsCharge": false
-        },
-        {
-          "id": "itm_ict12",
-          "name": "X7用ターゲット",
-          "qty": 1,
-          "needsCharge": false
         }
       ]
     },
@@ -311,33 +311,9 @@
           "needsCharge": false
         },
         {
-          "id": "itm_res05",
-          "name": "ビデオカメラ",
-          "qty": 1,
-          "needsCharge": true
-        },
-        {
           "id": "itm_res06",
           "name": "バッテリー",
           "qty": 2,
-          "needsCharge": true
-        },
-        {
-          "id": "itm_res07",
-          "name": "レーザー式距離計",
-          "qty": 1,
-          "needsCharge": false
-        },
-        {
-          "id": "itm_res08",
-          "name": "DJI Pocket 2",
-          "qty": 1,
-          "needsCharge": true
-        },
-        {
-          "id": "itm_res09",
-          "name": "モバイルバッテリー",
-          "qty": 1,
           "needsCharge": true
         },
         {
@@ -351,6 +327,30 @@
             "ロング・ショート両方"
           ],
           "selectedOption": "ロング・ショート両方"
+        },
+        {
+          "id": "itm_res07",
+          "name": "レーザー式距離計",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_res05",
+          "name": "ビデオカメラ",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_res08",
+          "name": "DJI Pocket 2",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
+          "id": "itm_res09",
+          "name": "モバイルバッテリー",
+          "qty": 1,
+          "needsCharge": true
         },
         {
           "id": "itm_res11",
@@ -403,7 +403,7 @@
         },
         {
           "id": "itm_gs02",
-          "name": "iPad",
+          "name": "GS8000コントローラ（iPad Pro）",
           "qty": 1,
           "needsCharge": true
         },
@@ -432,8 +432,8 @@
           "needsCharge": false
         },
         {
-          "id": "itm_gs06",
-          "name": "コンベックス",
+          "id": "itm_mxzh0mlj_nfivs",
+          "name": "竹製目串（芝生用）",
           "qty": 1,
           "needsCharge": false
         }
@@ -487,12 +487,6 @@
           "needsCharge": false
         },
         {
-          "id": "itm_ndt07",
-          "name": "コンベックス",
-          "qty": 1,
-          "needsCharge": false
-        },
-        {
           "id": "itm_ndt08",
           "name": "赤外線カメラ（FLIR）",
           "qty": 1,
@@ -540,24 +534,6 @@
           "name": "ヘッドライト予備電池",
           "qty": 1,
           "needsCharge": false
-        },
-        {
-          "id": "itm_ins07",
-          "name": "チョークケース",
-          "qty": 1,
-          "needsCharge": false
-        },
-        {
-          "id": "itm_ins08",
-          "name": "マーカー",
-          "qty": 1,
-          "needsCharge": false
-        },
-        {
-          "id": "itm_ins09",
-          "name": "デジカメ・バッテリー",
-          "qty": 1,
-          "needsCharge": true
         },
         {
           "id": "itm_ins10",
@@ -618,7 +594,7 @@
           "id": "itm_bim06",
           "name": "レーザー式距離計",
           "qty": 1,
-          "needsCharge": false
+          "needsCharge": true
         }
       ]
     },
@@ -757,6 +733,12 @@
           "selectedOption": "Matrice300 RTK"
         },
         {
+          "id": "itm_drn06",
+          "name": "ドローンバッテリー",
+          "qty": 4,
+          "needsCharge": true
+        },
+        {
           "id": "itm_drn02",
           "name": "カメラ",
           "qty": 1,
@@ -770,6 +752,12 @@
             "X3 (M600用)"
           ],
           "selectedOption": "H20T"
+        },
+        {
+          "id": "itm_drn09",
+          "name": "microSD",
+          "qty": 2,
+          "needsCharge": false
         },
         {
           "id": "itm_drn03",
@@ -790,12 +778,6 @@
           "needsCharge": true
         },
         {
-          "id": "itm_drn06",
-          "name": "ドローンバッテリー",
-          "qty": 4,
-          "needsCharge": true
-        },
-        {
           "id": "itm_drn07",
           "name": "WB37 バッテリー",
           "qty": 2,
@@ -805,12 +787,6 @@
           "id": "itm_drn08",
           "name": "離着陸マット",
           "qty": 1,
-          "needsCharge": false
-        },
-        {
-          "id": "itm_drn09",
-          "name": "microSD",
-          "qty": 2,
           "needsCharge": false
         },
         {
@@ -840,12 +816,6 @@
         {
           "id": "itm_drn14",
           "name": "バッテリー充電器（3口電源コード・変換タップ）",
-          "qty": 1,
-          "needsCharge": false
-        },
-        {
-          "id": "itm_drn15",
-          "name": "サングラス",
           "qty": 1,
           "needsCharge": false
         },
@@ -889,7 +859,7 @@
           "id": "itm_drn22",
           "name": "レーザー搭載機",
           "qty": 1,
-          "needsCharge": false,
+          "needsCharge": true,
           "options": [
             "使用しない",
             "TDOT",
@@ -904,8 +874,14 @@
           "needsCharge": true
         },
         {
+          "id": "itm_mxzhe22d_6c1xy",
+          "name": "R10（GNSS）",
+          "qty": 1,
+          "needsCharge": true
+        },
+        {
           "id": "itm_drn24",
-          "name": "R10用 整準台と三脚",
+          "name": "R10（GNSS）用 整準台と三脚",
           "qty": 1,
           "needsCharge": false
         },
@@ -929,20 +905,20 @@
           "needsCharge": true
         },
         {
+          "id": "itm_srv04",
+          "name": "C5三脚",
+          "qty": 1,
+          "needsCharge": false
+        },
+        {
           "id": "itm_srv02",
-          "name": "R10（GPS）",
+          "name": "R10（GNSS）",
           "qty": 1,
           "needsCharge": true
         },
         {
           "id": "itm_srv03",
-          "name": "R10（GPS）用三脚",
-          "qty": 1,
-          "needsCharge": false
-        },
-        {
-          "id": "itm_srv04",
-          "name": "C5三脚",
+          "name": "R10（GNSS）用三脚",
           "qty": 1,
           "needsCharge": false
         },
@@ -1068,12 +1044,6 @@
           "needsCharge": false
         },
         {
-          "id": "itm_mon04",
-          "name": "インパクト",
-          "qty": 1,
-          "needsCharge": true
-        },
-        {
           "id": "itm_mon05",
           "name": "ソケット・スパナ・モンキーレンチ",
           "qty": 1,
@@ -1082,18 +1052,6 @@
         {
           "id": "itm_mon06",
           "name": "燃料（混合油）・携行缶",
-          "qty": 1,
-          "needsCharge": false
-        },
-        {
-          "id": "itm_mon07",
-          "name": "無線機",
-          "qty": 1,
-          "needsCharge": true
-        },
-        {
-          "id": "itm_mon08",
-          "name": "安全帯（フルハーネス）",
           "qty": 1,
           "needsCharge": false
         },
