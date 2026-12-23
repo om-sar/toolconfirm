@@ -125,6 +125,7 @@
 
     body {
       margin: 0;
+      padding-top: 56px;
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
       background-color: var(--bg);
       color: var(--text);
@@ -133,8 +134,10 @@
     }
 
     header {
-      position: sticky;
+      position: fixed;
       top: 0;
+      left: 0;
+      right: 0;
       z-index: 30;
       background: var(--header-bg);
       border-bottom: 1px solid var(--header-border);
@@ -745,8 +748,11 @@
     }
 
     /* Quantity 0 styling (visible on screen for re-editing, excluded from print) */
-    .swipe-row.is-zero .swipe-content {
-      opacity: 0.58;
+    .swipe-row.is-zero .item-main,
+    .swipe-row.is-zero .charge-btn,
+    .swipe-row.is-zero .qty-control,
+    .swipe-row.is-zero input[type="checkbox"] {
+      opacity: 0.55;
     }
     .swipe-row.is-zero .item-label {
       text-decoration: line-through;
