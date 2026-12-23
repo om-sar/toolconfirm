@@ -241,6 +241,31 @@
       padding-bottom: 100px;
     }
 
+    /* PC限定の追従コントロールエリア */
+    .sticky-controls {
+      position: sticky;
+      top: 53px;
+      z-index: 20;
+      background-color: var(--bg);
+      padding-top: 8px;
+      padding-bottom: 6px;
+      margin-top: -8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* スマホ（画面幅768px以下）では追従を無効化 */
+    @media (max-width: 768px) {
+      .sticky-controls {
+        position: static;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-top: 0;
+        margin-bottom: 0;
+        border-bottom: none;
+      }
+    }
+
     .section-title {
       font-size: 0.88rem;
       font-weight: 700;
@@ -1179,6 +1204,7 @@
         print-color-adjust: exact;
       }
       header, main, .sticky-footer, .modal-backdrop { display: none !important; }
+      .sticky-controls { position: static !important; border-bottom: none !important; }
       #printSheet {
         display: block !important;
         width: 100%;
@@ -1405,46 +1431,48 @@
 
 <!-- Step 2: Checklist View -->
 <main id="listView" class="container hidden">
-  <div class="job-meta-card">
-    <div class="job-meta-grid">
-      <div class="meta-field">
-        <label for="projectNameInput">業務名（印刷ヘッダーに全ページ表示）</label>
-        <div class="meta-input-wrap">
-          <input id="projectNameInput" type="text" placeholder="例：〇〇橋 点検・測量業務" />
-          <button id="clearProjectBtn" class="clear-meta-btn" type="button" title="業務名をクリア">クリア</button>
+  <div class="sticky-controls">
+    <div class="job-meta-card">
+      <div class="job-meta-grid">
+        <div class="meta-field">
+          <label for="projectNameInput">業務名（印刷ヘッダーに全ページ表示）</label>
+          <div class="meta-input-wrap">
+            <input id="projectNameInput" type="text" placeholder="例：〇〇橋 点検・測量業務" />
+            <button id="clearProjectBtn" class="clear-meta-btn" type="button" title="業務名をクリア">クリア</button>
+          </div>
+        </div>
+        <div class="meta-field">
+          <label for="workDateInput">実施日（任意）</label>
+          <input id="workDateInput" type="date" />
         </div>
       </div>
-      <div class="meta-field">
-        <label for="workDateInput">実施日（任意）</label>
-        <input id="workDateInput" type="date" />
+    </div>
+
+    <div class="summary-bar">
+      <div id="selectedTags" class="selected-tags"></div>
+      <div class="progress-row">
+        <span id="progressText">積載完了: 0 / 0</span>
+        <div class="stat-pills">
+          <span id="chargeProgressText" class="pill charge-pill">⚡充電確認: 0 / 0</span>
+        </div>
+        <button id="uncheckAllBtn" type="button" style="background:none;border:none;color:var(--primary);font-weight:700;cursor:pointer;padding:0;">全解除</button>
       </div>
     </div>
-  </div>
 
-  <div class="summary-bar">
-    <div id="selectedTags" class="selected-tags"></div>
-    <div class="progress-row">
-      <span id="progressText">積載完了: 0 / 0</span>
-      <div class="stat-pills">
-        <span id="chargeProgressText" class="pill charge-pill">⚡充電確認: 0 / 0</span>
+    <div class="add-bar">
+      <input id="newItemInput" type="text" placeholder="現場追加の道具名..." />
+      <input id="newItemQty" type="number" min="0" value="1" title="数量（0で印刷対象外）" />
+      <button id="addItemBtn" type="button">追加</button>
+    </div>
+
+    <div class="toolbar-row">
+      <div class="filter-group">
+        <button id="hideCheckedBtn" class="filter-btn" type="button">未積載のみ</button>
+        <button id="onlyChargeBtn" class="filter-btn charge-filter" type="button">要充電のみ</button>
+        <button id="printBtn" class="print-action-btn" type="button">印刷 / PDF</button>
       </div>
-      <button id="uncheckAllBtn" type="button" style="background:none;border:none;color:var(--primary);font-weight:700;cursor:pointer;padding:0;">全解除</button>
+      <p class="hint-text">※左スワイプで編集・削除／数量0は印刷対象外</p>
     </div>
-  </div>
-
-  <div class="add-bar">
-    <input id="newItemInput" type="text" placeholder="現場追加の道具名..." />
-    <input id="newItemQty" type="number" min="0" value="1" title="数量（0で印刷対象外）" />
-    <button id="addItemBtn" type="button">追加</button>
-  </div>
-
-  <div class="toolbar-row">
-    <div class="filter-group">
-      <button id="hideCheckedBtn" class="filter-btn" type="button">未積載のみ</button>
-      <button id="onlyChargeBtn" class="filter-btn charge-filter" type="button">要充電のみ</button>
-      <button id="printBtn" class="print-action-btn" type="button">印刷 / PDF</button>
-    </div>
-    <p class="hint-text">※左スワイプで編集・削除／数量0は印刷対象外</p>
   </div>
 
   <div id="checklist" class="checklist"></div>
